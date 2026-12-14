@@ -85,9 +85,9 @@ document.getElementById("langBtn").addEventListener("click",()=>{alert("النس
 #sg-admin button{padding:9px 14px;border:0;border-radius:9px;background:#a6f36a;color:#102014;font:800 13px Cairo;margin:4px}
 #sg-admin .sg-secondary{background:#263b2c;color:#eaffec}#sg-admin .sg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}#sg-admin .sg-card{background:#17271d;border:1px solid #ffffff18;border-radius:13px;padding:14px;margin:8px 0}#sg-admin .sg-muted{color:#a5b8aa;font-size:13px}#sg-admin .sg-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#sg-admin table{width:100%;border-collapse:collapse;font-size:13px}#sg-admin td,#sg-admin th{padding:9px;border-bottom:1px solid #ffffff20;text-align:right}
 </style>
-<button id="sg-admin-open" type="button">إدارة الموقع ⚙</button>
+<button id="sg-admin-open" type="button" onclick="document.getElementById('sg-admin').style.display='block';return false;">إدارة الموقع ⚙</button>
 <div id="sg-admin" dir="rtl"><div class="sg-wrap">
-<div class="sg-row"><div><div style="font:900 24px Manrope;color:#a6f36a">ShopGlow Admin</div><div class="sg-muted">لوحة إدارة المتاجر والباقات والطلبات</div></div><button class="sg-secondary" id="sg-close">إغلاق ✕</button></div>
+<div class="sg-row"><div><div style="font:900 24px Manrope;color:#a6f36a">ShopGlow Admin</div><div class="sg-muted">لوحة إدارة المتاجر والباقات والطلبات</div></div><button class="sg-secondary" id="sg-close" type="button" onclick="document.getElementById('sg-admin').style.display='none';return false;">إغلاق ✕</button></div>
 <div id="sg-auth" style="max-width:430px;margin:35px auto">
 <h2>تسجيل دخول المدير</h2><p class="sg-muted">استخدم حساب المدير الذي ستنشئه في Supabase.</p>
 <label>البريد الإلكتروني</label><input id="sg-email" type="email" autocomplete="username" placeholder="admin@example.com">
