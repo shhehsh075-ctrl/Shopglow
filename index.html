@@ -148,10 +148,10 @@ document.getElementById("langBtn").addEventListener("click",()=>{alert("النس
 <div id="sg-admin" dir="rtl"><div class="sg-wrap">
 <div class="sg-row"><div><div style="font:900 24px Manrope;color:#a6f36a">ShopGlow Admin</div><div class="sg-muted">لوحة إدارة المتاجر والباقات والطلبات</div></div><button class="sg-secondary" id="sg-close" type="button" onclick="document.getElementById('sg-admin').style.display='none';return false;">إغلاق ✕</button></div>
 <div id="sg-auth" style="max-width:430px;margin:35px auto">
-<h2>تسجيل دخول المدير</h2><p class="sg-muted">استخدم حساب المدير الذي ستنشئه في Supabase.</p>
+<h2>تسجيل دخول المدير</h2><p class="sg-muted">الدخول متاح للحسابات التي تم اعتمادها كمدير فقط.</p>
 <label>البريد الإلكتروني</label><input id="sg-email" type="email" autocomplete="username" placeholder="admin@example.com">
 <label>كلمة المرور</label><input id="sg-pass" type="password" autocomplete="current-password" placeholder="كلمة المرور">
-<button id="sg-login">تسجيل الدخول</button><button class="sg-secondary" id="sg-signup">إنشاء حساب مدير</button><p id="sg-auth-msg" class="sg-muted"></p>
+<button id="sg-login">تسجيل الدخول</button><p id="sg-auth-msg" class="sg-muted"></p>
 </div>
 <div id="sg-dashboard" style="display:none">
 <div class="sg-row"><h2 id="sg-welcome">لوحة التحكم</h2><button class="sg-secondary" id="sg-logout">تسجيل الخروج</button></div>
@@ -179,7 +179,7 @@ const {data:profile,error}=await db.from("admin_profiles").select("role").eq("us
 if(error||!profile){$("sg-auth-msg").textContent="الحساب مسجل، لكن لم يتم تفعيله كمدير بعد. أرسل بريد الحساب لمسؤول النظام لتفعيل الصلاحية.";await db.auth.signOut();return;}
 $("sg-auth").style.display="none";$("sg-dashboard").style.display="block";await load();}
 $("sg-login").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("sg-email").value,password:$("sg-pass").value});$("sg-auth-msg").textContent=error?error.message:"تم تسجيل الدخول.";if(!error)await check();};
-$("sg-signup").onclick=async()=>{const {data,error}=await db.auth.signUp({email:$("sg-email").value,password:$("sg-pass").value});$("sg-auth-msg").textContent=error?error.message:"تم إنشاء الحساب. أكّد بريدك الإلكتروني إن طُلب منك ذلك، ثم أرسل البريد لتفعيل صلاحية المدير.";};
+
 $("sg-logout").onclick=async()=>{await db.auth.signOut();await check();};
 async function load(){for(const [table,count,list] of [["stores","sg-count-stores","sg-stores-list"],["portfolio_projects","sg-count-portfolio","sg-portfolio-list"],["service_packages","sg-count-packages","sg-packages-list"],["orders","sg-count-orders","sg-orders-list"]]){const {data,error}=await db.from(table).select("*").order("created_at",{ascending:false});if(error){show(error.message);continue;}$ (count).textContent=data.length;
 if(table==="orders")$(list).innerHTML=data.map(o=>'<div class="sg-card"><b>'+esc(o.customer_name)+'</b> — '+esc(o.customer_phone)+'<p class="sg-muted">'+esc(o.message)+' | الحالة: '+esc(o.status)+'</p><select data-order="'+o.id+'"><option value="new">جديد</option><option value="contacted">تم التواصل</option><option value="in_progress">قيد التنفيذ</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option></select><button data-save-order="'+o.id+'">حفظ الحالة</button></div>').join("")||"لا توجد طلبات";
