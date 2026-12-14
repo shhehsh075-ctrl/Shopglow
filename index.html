@@ -38,24 +38,84 @@
  .hero-actions .btn{width:100%;min-height:56px}
  .hero-note{gap:10px 16px;font-size:11px;margin-top:25px}
 }
-</style>
+
+/* Reference-inspired ShopGlow landing layout */
+header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
+.nav{height:82px}
+.brand{font-size:28px}
+.brand-mark{width:43px;height:43px}
+.menu-toggle{display:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;width:54px;height:54px;border-radius:17px;font-size:25px}
+.hero{min-height:790px;padding:65px 0 125px;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;overflow:hidden;text-align:center;background:#18222a url('https://www.dlrgroup.com/media/73_21114_00_N42_weblg-aspect-ratio-4-3-1-1536x1152.jpg') center 48%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,14,23,.52),rgba(10,14,23,.46) 40%,rgba(5,12,11,.78))}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,10,18,.16),transparent 50%,rgba(5,10,18,.16))}
+.hero-content{max-width:900px;margin:auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#f2f5f1;font-size:15px;font-weight:700;margin-bottom:22px;text-shadow:0 2px 12px #000}
+.hero-dot{width:9px;height:9px;background:var(--green);border-radius:50%;box-shadow:0 0 15px var(--green)}
+.hero-kicker{color:#c9ff9b;font-size:clamp(18px,3vw,27px);font-weight:800;margin:0 0 8px;text-shadow:0 2px 12px #000}
+.hero h1{font-size:clamp(46px,7vw,78px);line-height:1.2;letter-spacing:-1.4px;margin:8px 0 20px;color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.5)}
+.hero h1 em{color:var(--green);font-style:normal}
+.hero-copy{max-width:720px;margin:0 auto 34px;color:#f3f4f1;font-size:clamp(16px,2vw,20px);line-height:2;text-shadow:0 2px 12px #000}
+.hero-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:690px;margin:0 auto}
+.hero-tiles a{min-height:76px;border:1px solid rgba(255,255,255,.52);border-radius:48px;background:rgba(255,255,255,.10);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:18px;font-weight:800;transition:.2s}
+.hero-tiles a span{color:var(--green);font-size:20px}
+.hero-tiles a:hover{background:rgba(166,243,106,.2);border-color:var(--green);transform:translateY(-2px)}
+.quick-start-wrap{position:relative;z-index:4;margin-top:-74px;padding-bottom:25px}
+.quick-start{background:#fff;color:#19221c;border-radius:24px;padding:24px;box-shadow:0 18px 55px rgba(0,0,0,.2);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;align-items:center;gap:12px}
+.quick-start-title{display:flex;flex-direction:column;gap:3px;font-weight:900;font-size:17px}
+.quick-start-title small{font-size:12px;font-weight:500;color:#758078}
+.quick-start>a:not(.quick-contact){display:flex;align-items:center;gap:9px;justify-content:space-between;padding:16px 12px;border:1px solid #e0e5e1;border-radius:15px;font-weight:700;font-size:14px}
+.quick-start>a b{color:#79b94c;font:800 12px Manrope}
+.quick-start>a i{font-style:normal;color:#77b64a}
+.quick-start .quick-contact{background:var(--green);color:#142015;padding:16px 20px;border-radius:14px;font-weight:900;white-space:nowrap}
+@media(max-width:900px){.links{display:none}.menu-toggle{display:block}.nav{height:76px}.nav-cta{display:none}.quick-start{grid-template-columns:1fr 1fr}.quick-start-title{grid-column:1/-1}.quick-start .quick-contact{grid-column:1/-1;text-align:center}}
+@media(max-width:650px){
+ .nav{height:70px}.brand{font-size:24px}.brand-mark{width:40px;height:40px}.menu-toggle{width:48px;height:48px;border-radius:15px}
+ .hero{min-height:calc(100svh - 70px);padding:44px 0 112px;background-position:center center}
+ .hero-content{width:calc(100% - 30px)}
+ .hero-eyebrow{font-size:12px;margin-bottom:19px}
+ .hero-kicker{font-size:18px}
+ .hero h1{font-size:clamp(40px,10vw,54px);margin:8px 0 16px;letter-spacing:-.8px}
+ .hero-copy{font-size:14px;line-height:2;margin-bottom:27px}
+ .hero-tiles{gap:11px}
+ .hero-tiles a{min-height:66px;font-size:14px;padding:8px 10px}
+ .quick-start-wrap{margin-top:-65px;padding-bottom:20px}
+ .quick-start{padding:16px;border-radius:20px;gap:9px}
+ .quick-start-title{font-size:15px}
+ .quick-start>a:not(.quick-contact){padding:14px 10px;font-size:12px}
+ .quick-start .quick-contact{padding:13px}
+}
+
+@media(max-width:900px){.links.mobile-open{display:flex;position:absolute;top:76px;right:14px;left:14px;z-index:40;flex-direction:column;gap:0;padding:10px 18px;background:#0b1711;border:1px solid rgba(255,255,255,.15);border-radius:16px;box-shadow:0 15px 35px #0008}.links.mobile-open a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}.links.mobile-open a:last-child{border:0}}</style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="ShopGlow"><span class="brand-mark">S</span><span>Shop<span>Glow</span></span></a>
 <nav class="links"><a href="#sg-portfolio-section">معرض الأعمال</a><a href="#services">خدماتنا</a><a href="#offer">العرض المميز</a><a href="#pricing">الباقات</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></nav>
-<div class="nav-actions"><button class="lang" id="langBtn" type="button">EN</button><a class="btn btn-primary" href="https://wa.me/201002656943?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85">ابدأ مشروعك ↗</a></div>
+<div class="nav-actions"><button class="lang" id="langBtn" type="button">EN</button><a class="btn btn-primary nav-cta" href="https://wa.me/201002656943?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85">ابدأ مشروعك ↗</a></div><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" type="button">☰</button>
 </div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow"><i class="dot"></i> حلول تجارة إلكترونية للسعودية وأمريكا</div>
-<h1>حوّل فكرتك إلى متجر<br><em>يستحق أن يُرى.</em></h1>
-<p class="hero-copy">نبني متاجر إلكترونية وصفحات هبوط تجمع بين التصميم الاحترافي وتجربة الاستخدام السلسة، لتبدأ البيع بثقة وتمنح علامتك التجارية حضورًا رقميًا أقوى.</p>
-<div class="hero-actions"><a class="btn btn-primary" href="#pricing">استكشف الباقات <span>←</span></a><a class="btn btn-outline" href="https://wa.me/201002656943?text=مرحباً، أريد استشارة لمشروعي">تحدث مع فريقنا</a></div>
-<div class="hero-note"><span>✓ تصميم متجاوب مع الجوال</span><span>✓ تسليم واضح ومنظم</span><span>✓ دعم بعد التسليم</span></div></div>
-<div class="visual"><div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-tag">SHOPGLOW / DIGITAL COMMERCE</div></div><div class="mock-title">Your Store. Your Story.</div><div class="mock-sub">تجربة تسوق مصممة حول علامتك التجارية</div><div class="mock-cards"><div class="mock-card"><span class="mock-icon">✦</span><span class="mock-label">متجر إلكتروني متكامل</span><span class="mock-price">SHOPIFY</span></div><div class="mock-card"><span class="mock-icon">◈</span><span class="mock-label">صفحات هبوط عالية الوضوح</span><span class="mock-price">LANDING PAGES</span></div><div class="mock-card"><span class="mock-icon">⌘</span><span class="mock-label">تجربة مستخدم محسّنة</span><span class="mock-price">UX / UI</span></div><div class="mock-card"><span class="mock-icon">↗</span><span class="mock-label">جاهزية للنمو والتوسع</span><span class="mock-price">GROWTH READY</span></div></div><div class="float-chip">✦ نبني حضورك الرقمي باحتراف</div></div>
-</div></section>
+<section class="hero">
+ <div class="wrap hero-content">
+  <div class="hero-eyebrow"><span class="hero-dot"></span> حلول التجارة الإلكترونية للسعودية وأمريكا</div>
+  <p class="hero-kicker">من الفكرة إلى متجر احترافي</p>
+  <h1>خلّي علامتك التجارية<br><em>تستحق أن تُرى.</em></h1>
+  <p class="hero-copy">نصمم ونجهز متجرك الإلكتروني وصفحات الهبوط بهوية مميزة وتجربة استخدام سلسة، لتبدأ مشروعك بثقة وتظهر علامتك بالشكل الذي تستحقه.</p>
+  <div class="hero-tiles">
+   <a href="#services">استكشف خدماتنا <span>↗</span></a>
+   <a href="#pricing">تصفح الباقات <span>↗</span></a>
+   <a href="#sg-portfolio-section">شاهد أعمالنا <span>↗</span></a>
+   <a href="https://wa.me/201002656943?text=مرحباً، أريد استشارة لمشروعي">تواصل مع الفريق <span>↗</span></a>
+  </div>
+ </div>
+</section>
+<div class="quick-start-wrap"><div class="wrap"><div class="quick-start">
+ <div class="quick-start-title"><span>ابدأ مشروعك مع ShopGlow</span><small>اختار الخدمة المناسبة وخلّينا نبدأ</small></div>
+ <a href="#services"><b>01</b><span>متجر إلكتروني</span><i>←</i></a>
+ <a href="#services"><b>02</b><span>صفحة هبوط</span><i>←</i></a>
+ <a href="#services"><b>03</b><span>هوية وتصميم</span><i>←</i></a>
+ <a class="quick-contact" href="https://wa.me/201002656943?text=مرحباً، أريد بدء مشروع مع ShopGlow">ابدأ الآن ↗</a>
+</div></div></div>
 
 <style>
 #sg-portfolio-section .sgp-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
@@ -249,5 +309,9 @@ document.getElementById("saBtn").addEventListener("click",()=>{market="SA";rende
  const observer=new MutationObserver(()=>{if(lang==="en")translate(document.body)});
  observer.observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+
+<script>
+(()=>{const b=document.getElementById('menuToggle');if(!b)return;const n=document.querySelector('.links');b.addEventListener('click',()=>{const open=n.classList.toggle('mobile-open');b.textContent=open?'×':'☰';b.setAttribute('aria-expanded',String(open));});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('mobile-open');b.textContent='☰';b.setAttribute('aria-expanded','false');}));})();
 </script>
 </body></html>
