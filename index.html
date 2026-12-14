@@ -132,7 +132,98 @@ US:[
 let market="SA";
 function renderPlans(){document.getElementById("plans").innerHTML=plans[market].map(p=>'<article class="plan '+(p.featured?'featured':'')+'">'+(p.featured?'<span class="popular">الأكثر طلبًا</span>':'')+'<h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="plan-price">'+p.price+' <small style="font-size:13px">'+p.currency+'</small></div><ul>'+p.features.map(f=>'<li>'+f+'</li>').join("")+'</ul><a class="btn '+(p.featured?'btn-primary':'btn-outline')+'" href="https://wa.me/201002656943?text='+encodeURIComponent("مرحباً، أريد الاستفسار عن باقة "+p.name+" بسعر "+p.price+" "+p.currency)+'">اطلب الباقة</a></article>').join("");document.getElementById("saBtn").classList.toggle("active",market==="SA");document.getElementById("usBtn").classList.toggle("active",market==="US");document.getElementById("offerPrice").textContent=market==="SA"?"899 SAR":"249 USD";document.getElementById("offerAlt").textContent=market==="SA"?"السوق الأمريكي: 249 USD":"السوق السعودي: 899 SAR"}
 document.getElementById("saBtn").addEventListener("click",()=>{market="SA";renderPlans()});document.getElementById("usBtn").addEventListener("click",()=>{market="US";renderPlans()});document.getElementById("year").textContent=new Date().getFullYear();renderPlans();
-document.getElementById("langBtn").addEventListener("click",()=>{alert("النسخة الإنجليزية الكاملة قيد الإعداد. يمكنك التواصل معنا عبر واتساب.");});
+
 </script>
 
+
+<script>
+(function(){
+ const dict = {
+ "معرض الأعمال":"Portfolio","خدماتنا":"Services","العرض المميز":"Special Offer","الباقات":"Pricing","طريقة العمل":"How It Works","الأسئلة":"FAQ","ابدأ مشروعك ↗":"Start Your Project ↗",
+ "حلول تجارة إلكترونية للسعودية وأمريكا":"E-commerce solutions for Saudi Arabia & the USA",
+ "حوّل فكرتك إلى متجر":"Turn Your Idea Into a Store","يستحق أن يُرى.":"That Deserves to Be Seen.",
+ "نبني متاجر إلكترونية وصفحات هبوط تجمع بين التصميم الاحترافي وتجربة الاستخدام السلسة، لتبدأ البيع بثقة وتمنح علامتك التجارية حضورًا رقميًا أقوى.":"We build online stores and landing pages that combine professional design with seamless user experiences—helping you sell with confidence and strengthen your brand's digital presence.",
+ "استكشف الباقات":"Explore Packages","تحدث مع فريقنا":"Talk to Our Team","تصميم متجاوب مع الجوال":"Mobile-responsive design","تسليم واضح ومنظم":"Clear, organized handover","دعم بعد التسليم":"Post-launch support",
+ "تجربة تسوق مصممة حول علامتك التجارية":"A shopping experience built around your brand",
+ "متجر إلكتروني متكامل":"Complete Online Store","صفحات هبوط عالية الوضوح":"High-converting Landing Pages","تجربة مستخدم محسّنة":"Optimized User Experience","جاهزية للنمو والتوسع":"Built to Scale","✦ نبني حضورك الرقمي باحتراف":"✦ We build your digital presence",
+ "نماذج أعمال":"OUR WORK","معرض المتاجر والمشاريع":"Stores & Projects Portfolio","تصفح نماذج مختارة من المتاجر حسب المجال وصانع العمل.":"Explore selected stores and projects by category and creator.",
+ "ابحث عن متجر أو مجال...":"Search stores or categories...","كل صناع الأعمال":"All Creators","كل المجالات":"All Categories",
+ "أزياء":"Fashion","تجميل":"Beauty","رياضة ولياقة":"Sports & Fitness","لايف ستايل":"Lifestyle","منزل ولايف ستايل":"Home & Lifestyle","تجارة إلكترونية":"E-commerce","جمال وأزياء":"Beauty & Fashion","رقمي وتجاري":"Digital & Business","أزياء ولايف ستايل":"Fashion & Lifestyle","تعليم ومؤسسات":"Education & Institutions","مؤسسات":"Organizations","سياحة وسفر":"Travel & Tourism","أجهزة منزلية":"Home Appliances","عافية ولايف ستايل":"Wellness & Lifestyle","طعام وطهي":"Food & Cooking","ملابس":"Clothing","عقارات":"Real Estate",
+ "متجر":"Store","مشروع":"Project","زيارة المتجر ↗":"Visit Store ↗","عرض المشروع ↗":"View Project ↗","لا توجد نتائج مطابقة.":"No matching results.",
+ "بعض المواقع قد تمنع العرض داخل نافذة المعاينة؛ استخدم زر «زيارة المتجر» لفتح الموقع في تبويب مستقل.":"Some websites block embedded previews. Use the visit button to open the website in a new tab.",
+ "ماذا نقدم؟":"WHAT WE DO","كل ما تحتاجه لإطلاق تجارتك":"Everything You Need to Launch Your Business","من أول تصور للتصميم وحتى متجر جاهز لاستقبال عملائك.":"From the initial design concept to a store ready to welcome your customers.",
+ "متاجر Shopify":"Shopify Stores","إنشاء وتجهيز متجر احترافي بهوية علامتك، وصفحات منظمة وتجربة شراء سهلة.":"Build and set up a professional store with your brand identity, organized pages, and a seamless checkout experience.",
+ "صفحات الهبوط":"Landing Pages","صفحات مركزة لعرض منتجك أو خدمتك وتحويل زياراتك إلى استفسارات وطلبات.":"Focused pages that showcase your product or service and turn visits into inquiries and orders.",
+ "تصميم واجهات UI/UX":"UI/UX Design","واجهات واضحة ومتناسقة، مع اهتمام بالتفاصيل وسهولة الاستخدام على كل الأجهزة.":"Clear, consistent interfaces designed with attention to detail and usability across devices.",
+ "إعداد المنتجات":"Product Setup","تنظيم الأقسام والمنتجات والصور والوصف وصفحات المنتج بشكل مرتب.":"Organize collections, products, images, descriptions, and product pages.",
+ "ربط واتساب":"WhatsApp Integration","تسهيل تواصل العملاء وإرسال استفساراتهم وطلباتهم مباشرة عبر واتساب.":"Make it easy for customers to contact you and send inquiries or orders through WhatsApp.",
+ "تهيئة المتجر":"Store Configuration","إعداد القوائم والسلة والكوبونات وخيارات الشحن والدفع المتاحة حسب المنصة.":"Configure navigation, cart, discount codes, and available shipping and payment options.",
+ "عرض إطلاق خاص":"SPECIAL LAUNCH OFFER","ابدأ بمتجر Shopify متكامل":"Launch with a Complete Shopify Store","باقة إطلاق تساعدك تبدأ بشكل احترافي، مع تجهيز المتجر ورفع المنتجات وتسليم الملكية.":"A launch package to help you get started professionally, including store setup, product uploads, and ownership handover.",
+ "تصميم واجهة المتجر":"Storefront design","رفع حتى 30 منتجًا":"Upload up to 30 products","الصفحات والأقسام الأساسية":"Core pages and collections","إعداد السلة والكوبونات":"Cart and discount setup","خيارات الشحن والدفع المتاحة":"Available shipping and payment options","دعم فني لمدة 14 يومًا":"14 days of technical support","اشتراك Shopify لمدة شهرين":"Two months of Shopify subscription","اختبار المتجر قبل التسليم":"Store testing before handover",
+ "السعر الخاص للسوق السعودي":"Special price for Saudi Arabia","السوق الأمريكي: 249 USD":"US market: 249 USD","السوق السعودي: 899 SAR":"Saudi market: 899 SAR","اطلب العرض الآن ↗":"Get This Offer ↗",
+ "خطط واضحة":"CLEAR PLANS","اختر الباقة المناسبة لطموحك":"Choose the Package That Fits Your Goals","باقات موجهة للسوق السعودي والأمريكي. تواصل معنا لتأكيد نطاق المشروع قبل البدء.":"Packages for the Saudi and US markets. Contact us to confirm the project scope before getting started.",
+ "السوق السعودي · SAR":"Saudi Market · SAR","السوق الأمريكي · USD":"US Market · USD","الأكثر طلبًا":"MOST POPULAR","اطلب الباقة":"Get This Package",
+ "الأسعار لا تشمل الدومين أو القوالب والتطبيقات المدفوعة أو ميزانية الإعلانات، ما لم يُذكر خلاف ذلك في العرض.":"Prices exclude domain names, paid themes and apps, and advertising budgets unless stated otherwise in the proposal.",
+ "انطلاق المتجر":"Store Launch","تأسيس متجر إلكتروني متكامل جاهز لاستقبال الطلبات.":"Set up a complete online store, ready to receive orders.",
+ "تصميم متجر احترافي":"Professional store design","إعداد الصفحات والأقسام":"Pages and collections setup","تهيئة المنتجات والسلة":"Product and cart setup","إعدادات الشحن والدفع المتاحة":"Available shipping and payment settings",
+ "النمو الاحترافي":"Professional Growth","تجربة مخصصة وخصائص إضافية لعلامتك التجارية.":"A tailored experience with additional features for your brand.",
+ "كل مميزات باقة الانطلاق":"Everything in Store Launch","تصميم مخصص للهوية":"Custom brand design","تحسين تجربة المستخدم":"User experience improvements","إعدادات وتكاملات إضافية":"Additional settings and integrations",
+ "المتجر والتطبيق":"Store & App","حل تجارة إلكترونية يجمع المتجر وتطبيق الجوال.":"An e-commerce solution combining an online store and mobile app.",
+ "متجر إلكتروني متكامل":"Complete online store","تطبيق جوال مرتبط بالمتجر":"Connected mobile app","تجربة موحدة للعميل":"Unified customer experience","اختبار وتسليم المشروع":"Project testing and handover",
+ "خطوات بسيطة":"SIMPLE STEPS","من الفكرة إلى الإطلاق":"From Idea to Launch","عملية واضحة تساعدك تعرف ما الذي سيحدث في كل مرحلة.":"A clear process so you know what to expect at every stage.",
+ "نفهم مشروعك":"Understand Your Business","نحدد نشاطك والجمهور والمنصة والهدف من المتجر.":"We identify your business, audience, platform, and store goals.",
+ "نحدد النطاق":"Define the Scope","نتفق على الصفحات والخصائص والجدول والتكلفة.":"We agree on pages, features, timeline, and cost.",
+ "نصمم وننفذ":"Design & Build","يبدأ فريق التنفيذ في بناء المتجر ومراجعة التفاصيل.":"Our team builds the store and reviews the details.",
+ "نراجع ونسلّم":"Review & Handover","نختبر العمل ونسلّمك المشروع مع توضيح طريقة إدارته.":"We test the work and hand over the project with guidance on managing it.",
+ "أسئلة شائعة":"FREQUENTLY ASKED QUESTIONS","قبل ما تبدأ":"Before You Get Started",
+ "هل أحتاج أكون خبيرًا في Shopify؟":"Do I need to be a Shopify expert?","لا. نجهز المتجر ونوضح لك أساسيات إدارته بعد التسليم.":"No. We set up your store and explain the basics of managing it after handover.",
+ "هل المتجر يعمل على الهاتف؟":"Will the store work on mobile?","نعم، نراعي توافق التصميم مع الهواتف والأجهزة اللوحية وأجهزة الكمبيوتر.":"Yes. We make sure the design works across phones, tablets, and computers.",
+ "هل تشمل الباقات الدومين والتطبيقات المدفوعة؟":"Do packages include a domain and paid apps?","لا، إلا إذا تم توضيح ذلك صراحة في عرض السعر. الاشتراكات والخدمات الخارجية تكون منفصلة عادةً.":"No, unless explicitly stated in the proposal. Subscriptions and third-party services are generally billed separately.",
+ "هل يمكن تنفيذ طلبات مخصصة؟":"Can you handle custom requests?","نعم، أرسل تفاصيل مشروعك عبر واتساب وسنراجع المتطلبات ونحدد نطاق التنفيذ والتكلفة.":"Yes. Send your project details via WhatsApp and we'll review the requirements, scope, and cost.",
+ "كيف أبدأ؟":"How do I get started?","اختر الباقة أو تواصل معنا مباشرة، وسنناقش تفاصيل مشروعك والخطوات التالية.":"Choose a package or contact us directly. We'll discuss your project and the next steps.",
+ "جاهز تبدأ؟":"READY TO START?","خلّينا نبني متجرك القادم":"Let's Build Your Next Store","شاركنا فكرتك، وسنساعدك تحدد الحل المناسب لنشاطك والسوق الذي تستهدفه.":"Share your idea and we'll help you find the right solution for your business and target market.",
+ "تواصل مع ShopGlow على واتساب ↗":"Contact ShopGlow on WhatsApp ↗","جميع الحقوق محفوظة.":"All rights reserved."
+ };
+ const keys=Object.keys(dict).sort((a,b)=>b.length-a.length);
+ const originalText=new WeakMap();
+ function translate(root){
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let n;
+  while(n=walker.nextNode()){
+   if(!originalText.has(n)) originalText.set(n,n.nodeValue);
+   let value=originalText.get(n);
+   if(document.documentElement.lang==="en"){
+    for(const k of keys) value=value.split(k).join(dict[k]);
+   }
+   n.nodeValue=value;
+  }
+  root.querySelectorAll("[placeholder]").forEach(el=>{
+   const ar=el.getAttribute("data-ar-placeholder")||el.getAttribute("placeholder");
+   if(!el.hasAttribute("data-ar-placeholder"))el.setAttribute("data-ar-placeholder",ar);
+   el.setAttribute("placeholder",document.documentElement.lang==="en"?(dict[ar]||ar):ar);
+  });
+  root.querySelectorAll("[aria-label]").forEach(el=>{
+   const ar=el.getAttribute("data-ar-label")||el.getAttribute("aria-label");
+   if(!el.hasAttribute("data-ar-label"))el.setAttribute("data-ar-label",ar);
+   el.setAttribute("aria-label",document.documentElement.lang==="en"?(dict[ar]||ar):ar);
+  });
+ }
+ let lang="ar";
+ function setLanguage(next){
+  lang=next;
+  document.documentElement.lang=next;
+  document.documentElement.dir=next==="en"?"ltr":"rtl";
+  document.getElementById("langBtn").textContent=next==="en"?"عربي":"EN";
+  document.title=next==="en"?"ShopGlow | Your Store Starts Here":"ShopGlow | متجرك يبدأ من هنا";
+  document.querySelector('meta[name="description"]').content=next==="en"?"ShopGlow — We build professional Shopify stores and landing pages for the Saudi and US markets.":"ShopGlow — نصمم ونجهز متجرك الإلكتروني باحتراف للسوق السعودي والأمريكي.";
+  document.body.style.fontFamily=next==="en"?"Manrope, sans-serif":"'Cairo', sans-serif";
+  translate(document.body);
+  if(typeof renderPlans==="function")renderPlans();
+  translate(document.body);
+ }
+ document.getElementById("langBtn").addEventListener("click",()=>setLanguage(lang==="ar"?"en":"ar"));
+ const observer=new MutationObserver(()=>{if(lang==="en")translate(document.body)});
+ observer.observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
