@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ShopGlow | منصة عرض المتاجر الإلكترونية والباقات</title>
+  <meta name="claude:search" content="ShopGlow: Arabic and English landing page for an online store building service. Visitors browse demo stores, compare Shopify store packages in Saudi riyals or US dollars, and send an order through WhatsApp. Dark theme with green and blue accents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1626;
+      --surface-2: #152036;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --gold: #f59e0b;
+      --radius: 18px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #041016;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #059669);
+      border-color: transparent;
+      color: #03130d;
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.16), transparent 42%),
+        radial-gradient(circle at 15% 25%, rgba(56, 189, 248, 0.14), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 24px;
+      max-width: 66ch;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Sections */
+    section.block-section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.45rem, 2.7vw, 2.1rem);
+      font-weight: 800;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 62ch;
+      margin-top: 6px;
+    }
+
+    /* Controls & Filter Builder */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      outline: none;
+      font-size: 0.92rem;
+    }
+
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-inline-end: 4px;
+    }
+
+    .chip {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #03140e;
+    }
+
+    /* Cards Grid */
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .store-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .store-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .cat-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .demo-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .store-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .store-desc {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .store-url {
+      font-size: 0.78rem;
+      color: var(--accent-2);
+      word-break: break-all;
+      margin-top: 6px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Packages & Market Switcher */
+    .packages-section {
+      transition: background 0.35s ease;
+    }
+
+    .packages-section.market-sa {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(245, 158, 11, 0.13), transparent 45%),
+        var(--bg);
+    }
+
+    .packages-section.market-us {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.2), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
+        var(--bg);
+    }
+
+    .market-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+      gap: 6px;
+    }
+
+    .market-btn {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .market-btn.active.sa {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03150f;
+    }
+
+    .market-btn.active.us {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #ffffff;
+    }
+
+    /* Pinned Offer Card */
+    .pinned-offer {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(21, 32, 54, 0.96));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 22px;
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .pinned-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pinned-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price-box {
+      text-align: end;
+    }
+
+    .price-main {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #6ee7b7;
+    }
+
+    .price-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .feat-item {
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feat-check {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .exclusions-box {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #fca5a5;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .pkg-card.featured {
+      border-color: var(--accent-2);
+      box-shadow: 0 20px 44px rgba(37, 99, 235, 0.18);
+    }
+
+    .pkg-price {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--accent-2);
+      margin: 10px 0 4px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 800;
+    }
+
+    /* Order Form */
+    .order-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .disclaimer-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0;
+      background: #050811;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Admin Bar & Modals */
+    .admin-bar {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      inset-inline: 16px;
+      z-index: 60;
+      background: #0f172a;
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .admin-bar.open {
+      display: block;
+    }
+
+    .admin-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 15, 0.82);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(920px, 96vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-sm {
+      width: min(520px, 96vw);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 62vh;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #ffffff;
+      margin: 0 auto;
+      display: block;
+      transition: width 0.25s ease;
+    }
+
+    .preview-frame.mobile {
+      width: 390px;
+      max-width: 100%;
+    }
+
+    .code-area {
+      width: 100%;
+      min-height: 260px;
+      background: #04070e;
+      color: #a7f3d0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      inset-inline-end: 20px;
+      z-index: 95;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-end: 22px;
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.42);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .order-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-box {
+        text-align: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">SG</span>
+        <span data-i18n="brandName">ShopGlow</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#demo-stores" data-i18n="navDemo">المتاجر التجريبية</a>
+        <a href="#portfolio" data-i18n="navPortfolio">البورتفوليو</a>
+        <a href="#all-stores" data-i18n="navAll">كل المتاجر</a>
+        <a href="#packages" data-i18n="navPackages">الباقات والعروض</a>
+        <a href="#order-section" data-i18n="navOrder">اطلب متجرك</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-sm" id="langToggleBtn" onclick="toggleLanguage()">EN</button>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/201002656943" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42z"/>
+          </svg>
+          <span>01002656943</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-tag" data-i18n="heroBadge">منصة متكاملة لعرض المتاجر والباقات</div>
+        <h1 data-i18n="heroTitle">إطلاق متاجر إلكترونية احترافية للسوق السعودي والأمريكي</h1>
+        <p data-i18n="heroDesc">
+          تصفح جميع المتاجر والمشاريع التجريبية الحية عبر صانعي الأعمال، قارن بين الباقات والعروض المثبتة بالريال السعودي والدولار الأمريكي، واطلب متجرك مباشرة عبر المنصة أو واتساب.
+        </p>
+        <div class="hero-cta">
+          <a href="#demo-stores" class="btn btn-primary" data-i18n="ctaDemos">استعرض المتاجر التجريبية</a>
+          <a href="#packages" class="btn" data-i18n="ctaPackages">قارن الباقات والعروض</a>
+          <a href="https://wa.me/201002656943" target="_blank" rel="noopener noreferrer" class="btn btn-wa" data-i18n="ctaWa">تواصل واتساب (01002656943)</a>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num" id="statStoresCount">21</div>
+          <div class="stat-label" data-i18n="statStores">متجر ومشروع متاح</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-i18n="statOwners">صناع أعمال وبورتفوليو</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">SAR / USD</div>
+          <div class="stat-label" data-i18n="statMarkets">تبديل فوري للسوق السعودي والأمريكي</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">AR / EN</div>
+          <div class="stat-label" data-i18n="statLang">دعم كامل للغتين والاتجاه</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Dedicated Demo Stores Section (All Stores Included) -->
+  <section id="demo-stores" class="block-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="demoSectionTitle">قسم المتاجر التجريبية (جميع المتاجر)</h2>
+          <p class="section-sub" data-i18n="demoSectionSub">
+            جميع المتاجر والمشاريع متاحة هنا كنماذج تجريبية للمعاينة الفورية داخل نافذة تفاعلية أو فتح الرابط المباشر أو طلب متجر مشابه.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="controls-top">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="search" id="demoSearchInput" oninput="renderDemoStores()" placeholder="ابحث باسم المتجر أو المجال أو صاحب العمل..." />
+          </div>
+        </div>
+
+        <div class="filter-row" id="demoOwnerFilters"></div>
+        <div class="filter-row" id="demoCategoryFilters"></div>
+      </div>
+
+      <div class="stores-grid" id="demoStoresGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. Portfolio Section Grouped by Owners -->
+  <section id="portfolio" class="block-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="portfolioTitle">معرض البورتفوليو حسب صناع الأعمال</h2>
+          <p class="section-sub" data-i18n="portfolioSub">
+            تصفية وتنظيم المشاريع والمتاجر الخاصة بـ mohamed Ataa و Abdullah Hussein و Osama Fares.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="filter-row" id="portfolioOwnerFilters"></div>
+        <div class="filter-row" id="portfolioCategoryFilters"></div>
+      </div>
+
+      <div class="stores-grid" id="portfolioStoresGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. All Stores Dedicated Section -->
+  <section id="all-stores" class="block-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="allStoresTitle">قسم كل المتاجر</h2>
+          <p class="section-sub" data-i18n="allStoresSub">
+            دليل شامل وموحد لكافة المتاجر والمشاريع المضافة مع إمكانية البحث السريع والمعاينة أو فتح الرابط.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-panel">
+        <div class="controls-top">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="search" id="allSearchInput" oninput="renderAllStores()" placeholder="ابحث في كل المتاجر..." />
+          </div>
+        </div>
+        <div class="filter-row" id="allOwnerFilters"></div>
+      </div>
+
+      <div class="stores-grid" id="allStoresGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Packages, Pinned Offer & Saudi/US Market Switcher -->
+  <section id="packages" class="block-section packages-section market-sa">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="packagesTitle">الباقات والعروض حسب السوق</h2>
+          <p class="section-sub" data-i18n="packagesSub">
+            بدّل بين السوق السعودي والسوق الأمريكي لتحديث الأسعار والهوية البصرية وخيارات الطلب تلقائياً.
+          </p>
+        </div>
+
+        <div class="market-switch" role="group" aria-label="Market Switcher">
+          <button type="button" id="marketBtnSA" class="market-btn sa active" onclick="setMarket('SA')" data-i18n="marketSA">
+            السوق السعودي (SAR)
+          </button>
+          <button type="button" id="marketBtnUS" class="market-btn us" onclick="setMarket('US')" data-i18n="marketUS">
+            السوق الأمريكي (USD)
+          </button>
+        </div>
+      </div>
+
+      <!-- Pinned Offer Card -->
+      <div class="pinned-offer">
+        <div class="pinned-top">
+          <div>
+            <div class="pinned-badge" data-i18n="pinnedBadge">عرض مثبت • باقة إطلاق متجر Shopify المتكاملة</div>
+            <h3 style="font-size: 1.35rem; font-weight: 800;" data-i18n="pinnedTitle">عرض إنشاء وتجهيز متجر Shopify كامل</h3>
+            <p class="section-sub" data-i18n="pinnedDesc">
+              تجهيز متجر متكامل من الصفر مع رفع 30 منتجًا، نقل الملكية، دعم فني 14 يومًا، واشتراك Shopify لمدة شهرين.
+            </p>
+          </div>
+          <div class="price-box">
+            <div class="price-main" id="pinnedPriceDisplay">899 ريال</div>
+            <div class="price-sub" id="pinnedPriceAlt">السوق الأمريكي: 249 دولار ($249 USD)</div>
+          </div>
+        </div>
+
+        <div class="features-grid" id="pinnedFeaturesGrid"></div>
+
+        <div class="exclusions-box" data-i18n="pinnedExclusions">
+          غير شامل: الدومين، القوالب والتطبيقات المدفوعة، التسويق والإعلانات والتحليلات.
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="selectOfferForOrder()" data-i18n="orderPinnedBtn">
+            اطلب العرض المثبت الآن
+          </button>
+          <a id="pinnedWaLink" href="https://wa.me/201002656943?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D8%AB%D8%A8%D8%AA%20(899%20%D8%B1%D9%8A%D8%A7%D9%84)" target="_blank" rel="noopener noreferrer" class="btn btn-wa" data-i18n="waOrderBtn">
+            حجز العرض عبر واتساب
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Market Packages -->
+      <div class="packages-grid" id="packagesGrid"></div>
+
+      <!-- Comparison Table -->
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="tblFeature">البند / الميزة</th>
+              <th data-i18n="tblPinned">العرض المثبت (Shopify)</th>
+              <th data-i18n="tblP1">انطلاق المتجر</th>
+              <th data-i18n="tblP2">النمو الاحترافي</th>
+              <th data-i18n="tblP3">المتجر والتطبيق</th>
+            </tr>
+          </thead>
+          <tbody id="comparisonTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Order Form & Disclaimer -->
+  <section id="order-section" class="block-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="orderTitle">طلب مشروع أو متجر جديد</h2>
+          <p class="section-sub" data-i18n="orderSub">
+            اختر الباقة أو العرض المطلوب وسيتم إرسال طلبك مباشرة وحفظه في سجل الطلبات.
+          </p>
+        </div>
+      </div>
+
+      <div class="order-grid">
+        <form class="form-card" id="orderForm" onsubmit="submitOrder(event)">
+          <div class="form-group">
+            <label for="clientName" data-i18n="lblName">الاسم الكامل</label>
+            <input type="text" id="clientName" required placeholder="مثال: أحمد محمود" />
+          </div>
+          <div class="form-group">
+            <label for="clientPhone" data-i18n="lblPhone">رقم الهاتف / واتساب</label>
+            <input type="text" id="clientPhone" required placeholder="01002656943" />
+          </div>
+          <div class="form-group">
+            <label for="orderMarket" data-i18n="lblMarket">السوق المستهدف</label>
+            <select id="orderMarket" onchange="setMarket(this.value)">
+              <option value="SA">السوق السعودي (SAR)</option>
+              <option value="US">السوق الأمريكي (USD)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="orderPackage" data-i18n="lblPkg">الباقة / العرض</label>
+            <select id="orderPackage"></select>
+          </div>
+          <div class="form-group">
+            <label for="orderNotes" data-i18n="lblNotes">تفاصيل المتجر أو الملاحظات</label>
+            <textarea id="orderNotes" rows="3" placeholder="اكتب اسم النشاط التجاري أو رابط متجر مشابه أعجبك..."></textarea>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary" data-i18n="submitOrderBtn">إرسال الطلب</button>
+            <a href="https://wa.me/201002656943" target="_blank" rel="noopener noreferrer" class="btn btn-wa" data-i18n="directWaBtn">تواصل مباشر واتساب</a>
+          </div>
+        </form>
+
+        <div class="disclaimer-box">
+          <h3 style="font-weight: 800; margin-bottom: 8px;" data-i18n="discTitle">تنويه مهم</h3>
+          <p data-i18n="discBody">
+            المتاجر المعروضة في البورتفوليو وقسم المتاجر التجريبية هي نماذج أعمال ومشاريع مرجعية للعرض والمعاينة. الأسعار المعلنة تتغير حسب السوق المختار (السعودي بالريال أو الأمريكي بالدولار)، والعرض المثبت لا يشمل الدومين أو القوالب والتطبيقات المدفوعة أو التسويق والإعلانات والتحليلات إلا إذا تم الاتفاق على خلاف ذلك.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text);">ShopGlow</strong> — <span data-i18n="footerCopy">جميع الحقوق محفوظة © 2026</span>
+      </div>
+      <div style="display: flex; gap: 14px; align-items: center; flex-wrap: wrap;">
+        <a href="https://wa.me/201002656943" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">
+          WhatsApp: 01002656943
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a class="wa-float" href="https://wa.me/201002656943" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 01002656943">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.05 0C5.49 0 .15 5.34.15 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.72 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42z"/>
+    </svg>
+  </a>
+
+  <!-- Admin Bottom Bar (disabled in public version) -->
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <div>
+        <strong style="color: #6ee7b7;">وضع الإدارة نشط</strong>
+        <span style="color: var(--muted); font-size: 0.84rem; margin-inline-start: 8px;">
+          إجمالي المتاجر: <strong id="adminTotalStores">0</strong> | الطلبات: <strong id="adminTotalOrders">0</strong>
+        </span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openAddStoreModal()">+ إضافة متجر</button>
+        <button type="button" class="btn btn-sm" onclick="openExportCodeModal()">تصدير كود DEFAULT_STORES</button>
+        <button type="button" class="btn btn-sm" onclick="resetBuiltInStores()">استعادة المتاجر الافتراضية</button>
+        <button type="button" class="btn btn-sm" onclick="openOrdersModal()">عرض الطلبات</button>
+        <button type="button" class="btn btn-sm" onclick="lockAdmin()">قفل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Preview Modal -->
+  <div class="modal-backdrop" id="previewModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="previewTitle" style="font-weight: 800;">معاينة المتجر</h3>
+          <div id="previewUrlText" style="font-size: 0.8rem; color: var(--accent-2); direction: ltr; text-align: left;"></div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm" id="deskViewBtn" onclick="setPreviewDevice('desktop')">Desktop</button>
+          <button type="button" class="btn btn-sm" id="mobViewBtn" onclick="setPreviewDevice('mobile')">Mobile</button>
+          <a id="previewExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">فتح الرابط</a>
+          <button type="button" class="btn btn-sm" onclick="closeModal('previewModal')">✕</button>
+        </div>
+      </div>
+      <iframe id="previewIframe" class="preview-frame" src="about:blank" title="Store Live Preview"></iframe>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h3 style="font-weight: 800;">تسجيل دخول لوحة الإدارة</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('adminLoginModal')">✕</button>
+      </div>
+      <form onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminPassInput">كلمة المرور</label>
+          <input type="password" id="adminPassInput" required placeholder="أدخل كلمة المرور" />
+        </div>
+        <div id="adminLoginError" style="color: #f87171; font-size: 0.84rem; margin-bottom: 10px;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Store Modal -->
+  <div class="modal-backdrop" id="storeFormModal">
+    <div class="modal-box modal-sm">
+      <div class="modal-head">
+        <h3 id="storeFormTitle" style="font-weight: 800;">إضافة متجر جديد</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('storeFormModal')">✕</button>
+      </div>
+      <form onsubmit="saveStoreItem(event)">
+        <input type="hidden" id="editStoreId" />
+        <div class="form-group">
+          <label for="storeNameInput">اسم المتجر</label>
+          <input type="text" id="storeNameInput" required />
+        </div>
+        <div class="form-group">
+          <label for="storeOwnerInput">صاحب العمل / البورتفوليو</label>
+          <select id="storeOwnerInput">
+            <option value="mohamed Ataa">mohamed Ataa</option>
+            <option value="Abdullah Hussein">Abdullah Hussein</option>
+            <option value="Osama Fares">Osama Fares</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="storeCategoryInput">التصنيف</label>
+          <input type="text" id="storeCategoryInput" value="E-Commerce" required />
+        </div>
+        <div class="form-group">
+          <label for="storeUrlInput">الرابط (URL)</label>
+          <input type="url" id="storeUrlInput" required placeholder="https://example.com" />
+        </div>
+        <div class="form-group">
+          <label for="storeDescInput">وصف مختصر</label>
+          <textarea id="storeDescInput" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">حفظ المتجر</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Export DEFAULT_STORES Modal -->
+  <div class="modal-backdrop" id="exportCodeModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-weight: 800;">تصدير كود DEFAULT_STORES للتثبيت الدائم</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('exportCodeModal')">✕</button>
+      </div>
+      <p class="section-sub" style="margin-bottom: 12px;">
+        انسخ الكود التالي واستبدل به مصفوفة <code>DEFAULT_STORES</code> داخل ملف <code>index.html</code> قبل رفعه على الاستضافة لتظهر كل التعديلات لجميع الزوار.
+      </p>
+      <textarea id="exportCodeArea" class="code-area" readonly></textarea>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="copyExportCode()">نسخ الكود</button>
+        <button type="button" class="btn btn-sm" onclick="downloadExportFile('default-stores.js', getDefaultStoresSnippet())">تحميل ملف .js</button>
+        <button type="button" class="btn btn-sm" onclick="downloadExportFile('stores-data.json', JSON.stringify(state.stores, null, 2))">تحميل ملف .json</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Orders Modal -->
+  <div class="modal-backdrop" id="ordersModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-weight: 800;">سجل الطلبات المسجلة</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal('ordersModal')">✕</button>
+      </div>
+      <div id="ordersListContainer"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    const ADMIN_PASS = null; // الإدارة معطلة في النسخة المنشورة
+    const WHATSAPP_NUMBER = '201002656943';
+    const STORAGE_KEYS = {
+      stores: 'shopglow_stores_v1',
+      orders: 'shopglow_orders_v1',
+      market: 'shopglow_market_v1',
+      lang: 'shopglow_lang_v1'
+    };
+
+    const DEFAULT_STORES = [
+      // mohamed Ataa
+      { id: 'ma-1', name: '2T-Boutique', owner: 'mohamed Ataa', category: 'Fashion & Boutique', url: 'https://2t-boutique.com/', desc: 'متجر أزياء وبوتيك عصري بتجربة تسوق سلسة.' },
+      { id: 'ma-2', name: 'Miss Pretty Cosmetics', owner: 'mohamed Ataa', category: 'Beauty & Cosmetics', url: 'https://missprettycosmetics.com/', desc: 'متجر مستحضرات تجميل وعناية شخصية.' },
+      { id: 'ma-3', name: 'Nebri Fit', owner: 'mohamed Ataa', category: 'Sports & Fitness', url: 'https://omarataa.com/', desc: 'مشروع ضمن بورتفوليو omarataa.com للياقة والملابس الرياضية.' },
+      { id: 'ma-4', name: 'By Nadines', owner: 'mohamed Ataa', category: 'Fashion & Boutique', url: 'https://omarataa.com/', desc: 'علامة أزياء ضمن مشاريع omarataa.com.' },
+      { id: 'ma-5', name: 'Buscar Brand', owner: 'mohamed Ataa', category: 'Lifestyle & Brand', url: 'https://omarataa.com/', desc: 'هوية ومتجر ضمن مشاريع omarataa.com.' },
+      { id: 'ma-6', name: 'Awlait', owner: 'mohamed Ataa', category: 'Food & Lifestyle', url: 'https://omarataa.com/', desc: 'مشروع ضمن بورتفوليو omarataa.com.' },
+      { id: 'ma-7', name: 'Saritaa Store', owner: 'mohamed Ataa', category: 'E-Commerce', url: 'https://omarataa.com/', desc: 'متجر إلكتروني ضمن بورتفوليو omarataa.com.' },
+      { id: 'ma-8', name: 'Miss J Shop', owner: 'mohamed Ataa', category: 'Beauty & Fashion', url: 'https://omarataa.com/', desc: 'متجر ضمن بورتفوليو omarataa.com.' },
+      { id: 'ma-9', name: 'Trendy You 55', owner: 'mohamed Ataa', category: 'Fashion & Boutique', url: 'https://omarataa.com/', desc: 'متجر أزياء عصرية ضمن omarataa.com.' },
+      { id: 'ma-10', name: 'Azurine Eg', owner: 'mohamed Ataa', category: 'E-Commerce', url: 'https://omarataa.com/', desc: 'متجر ضمن مشاريع omarataa.com.' },
+
+      // Abdullah Hussein
+      { id: 'ah-1', name: 'EpicAdv', owner: 'Abdullah Hussein', category: 'Digital & Commerce', url: 'https://epicadv.com/', desc: 'منصة ومتجر ضمن أعمال Abdullah Hussein.' },
+      { id: 'ah-2', name: 'Nathalie', owner: 'Abdullah Hussein', category: 'Fashion & Lifestyle', url: 'https://nathalie.com/', desc: 'مشروع ضمن بورتفوليو Abdullah Hussein.' },
+      { id: 'ah-3', name: 'Regents College of Business', owner: 'Abdullah Hussein', category: 'Education & Corporate', url: 'https://regentsbusiness.edu/', desc: 'بوابة ومشروع ضمن بورتفوليو Abdullah Hussein.' },
+      { id: 'ah-4', name: 'ACCMA', owner: 'Abdullah Hussein', category: 'Corporate & Organization', url: 'https://accma.org/', desc: 'منصة مؤسسية ضمن بورتفوليو Abdullah Hussein.' },
+      { id: 'ah-5', name: 'Viamor Tourism', owner: 'Abdullah Hussein', category: 'Travel & Tourism', url: 'https://viamortourism.com/', desc: 'منصة سياحة وسفر ضمن بورتفوليو Abdullah Hussein.' },
+      { id: 'ah-6', name: 'Home Appliances Store', owner: 'Abdullah Hussein', category: 'Home Appliances', url: 'https://homeappliances-demo.com/', desc: 'متجر أجهزة منزلية ضمن بورتفوليو Abdullah Hussein.' },
+
+      // Osama Fares
+      { id: 'of-1', name: 'Real Sage', owner: 'Osama Fares', category: 'Wellness & Lifestyle', url: 'https://real-sage-kappa.vercel.app/', desc: 'متجر ومشروع Real Sage ضمن أعمال Osama Fares.' },
+      { id: 'of-2', name: "Osama's Culinary Canvas", owner: 'Osama Fares', category: 'Food & Culinary', url: 'https://osama-s-culinary-canvas.vercel.app/', desc: 'معرض ومشروع طهي وتجربة غذائية لـ Osama Fares.' },
+      { id: 'of-3', name: 'Zone Hoodie Showcase', owner: 'Osama Fares', category: 'Fashion & Apparel', url: 'https://zone-hoodie-showcase.vercel.app/', desc: 'عرض متجر هوديز وأزياء شبابية لـ Osama Fares.' },
+      { id: 'of-4', name: 'Lashes20', owner: 'Osama Fares', category: 'Beauty & Cosmetics', url: 'https://lashes20.com/', desc: 'متجر Lashes20 للتجميل والعناية ضمن أعمال Osama Fares.' },
+      { id: 'of-5', name: 'Alrashudi', owner: 'Osama Fares', category: 'Saudi Retail', url: 'https://alrashudi.sa/', desc: 'متجر Alrashudi للسوق السعودي ضمن أعمال Osama Fares.' }
+    ];
+
+    const PINNED_FEATURES = [
+      'إنشاء متجر Shopify كامل',
+      'تصميم واجهة احترافية',
+      'رفع 30 منتجًا',
+      'تصميم صفحات المنتجات',
+      'إنشاء الصفحات الأساسية',
+      'إعداد الأقسام والقوائم',
+      'إعداد سلة التسوق',
+      'إعداد الكوبونات والخصومات',
+      'ربط حسابات التواصل الاجتماعي',
+      'إعداد خيارات الشحن والدفع المتاحة',
+      'اختبار المتجر قبل التسليم',
+      'نقل ملكية المتجر للعميل',
+      'دعم فني لمدة 14 يومًا',
+      'اشتراك Shopify لمدة شهرين'
+    ];
+
+    const PACKAGES_BY_MARKET = {
+      SA: [
+        {
+          id: 'p1',
+          name: 'انطلاق المتجر',
+          price: '5,000 ريال',
+          desc: 'تأسيس متجر إلكتروني متكامل جاهز لاستقبال الطلبات في السوق السعودي.',
+          featured: false
+        },
+        {
+          id: 'p2',
+          name: 'النمو الاحترافي',
+          price: '7,000 ريال',
+          desc: 'تصميم مخصص وتحسين تحويلات وإعدادات متقدمة للنمو السريع.',
+          featured: true
+        },
+        {
+          id: 'p3',
+          name: 'المتجر والتطبيق',
+          price: '10,000 ريال',
+          desc: 'حل متكامل يجمع بين المتجر الإلكتروني وتطبيق الجوال.',
+          featured: false
+        }
+      ],
+      US: [
+        {
+          id: 'p1',
+          name: 'انطلاق المتجر (Store Launch)',
+          price: '2,499 دولار',
+          subPrice: '$2,499 USD',
+          desc: 'Complete storefront setup tailored for the US market.',
+          featured: false
+        },
+        {
+          id: 'p2',
+          name: 'النمو الاحترافي (Pro Growth)',
+          price: '4,999 دولار',
+          subPrice: '$4,999 USD',
+          desc: 'Conversion-focused storefront design and growth integrations.',
+          featured: true
+        },
+        {
+          id: 'p3',
+          name: 'المتجر والتطبيق (Store & App)',
+          price: '8,999 دولار',
+          subPrice: '$8,999 USD',
+          desc: 'Full commerce storefront paired with a mobile shopping app.',
+          featured: false
+        }
+      ]
+    };
+
+    const I18N = {
+      ar: {
+        brandName: 'ShopGlow',
+        navDemo: 'المتاجر التجريبية',
+        navPortfolio: 'البورتفوليو',
+        navAll: 'كل المتاجر',
+        navPackages: 'الباقات والعروض',
+        navOrder: 'اطلب متجرك',
+        adminBtn: 'لوحة الإدارة',
+        heroBadge: 'منصة متكاملة لعرض المتاجر والباقات',
+        heroTitle: 'إطلاق متاجر إلكترونية احترافية للسوق السعودي والأمريكي',
+        heroDesc: 'تصفح جميع المتاجر والمشاريع التجريبية الحية عبر صانعي الأعمال، قارن بين الباقات والعروض المثبتة بالريال السعودي والدولار الأمريكي، واطلب متجرك مباشرة عبر المنصة أو واتساب.',
+        ctaDemos: 'استعرض المتاجر التجريبية',
+        ctaPackages: 'قارن الباقات والعروض',
+        ctaWa: 'تواصل واتساب (01002656943)',
+        statStores: 'متجر ومشروع متاح',
+        statOwners: 'صناع أعمال وبورتفوليو',
+        statMarkets: 'تبديل فوري للسوق السعودي والأمريكي',
+        statLang: 'دعم كامل للغتين والاتجاه',
+        demoSectionTitle: 'قسم المتاجر التجريبية (جميع المتاجر)',
+        demoSectionSub: 'جميع المتاجر والمشاريع متاحة هنا كنماذج تجريبية للمعاينة الفورية داخل نافذة تفاعلية أو فتح الرابط المباشر أو طلب متجر مشابه.',
+        portfolioTitle: 'معرض البورتفوليو حسب صناع الأعمال',
+        portfolioSub: 'تصفية وتنظيم المشاريع والمتاجر الخاصة بـ mohamed Ataa و Abdullah Hussein و Osama Fares.',
+        allStoresTitle: 'قسم كل المتاجر',
+        allStoresSub: 'دليل شامل وموحد لكافة المتاجر والمشاريع المضافة مع إمكانية البحث السريع والمعاينة أو فتح الرابط.',
+        packagesTitle: 'الباقات والعروض حسب السوق',
+        packagesSub: 'بدّل بين السوق السعودي والسوق الأمريكي لتحديث الأسعار والهوية البصرية وخيارات الطلب تلقائياً.',
+        marketSA: 'السوق السعودي (SAR)',
+        marketUS: 'السوق الأمريكي (USD)',
+        pinnedBadge: 'عرض مثبت • باقة إطلاق متجر Shopify المتكاملة',
+        pinnedTitle: 'عرض إنشاء وتجهيز متجر Shopify كامل',
+        pinnedDesc: 'تجهيز متجر متكامل من الصفر مع رفع 30 منتجًا، نقل الملكية، دعم فني 14 يومًا، واشتراك Shopify لمدة شهرين.',
+        pinnedExclusions: 'غير شامل: الدومين، القوالب والتطبيقات المدفوعة، التسويق والإعلانات والتحليلات.',
+        orderPinnedBtn: 'اطلب العرض المثبت الآن',
+        waOrderBtn: 'حجز العرض عبر واتساب',
+        tblFeature: 'البند / الميزة',
+        tblPinned: 'العرض المثبت (Shopify)',
+        tblP1: 'انطلاق المتجر',
+        tblP2: 'النمو الاحترافي',
+        tblP3: 'المتجر والتطبيق',
+        orderTitle: 'طلب مشروع أو متجر جديد',
+        orderSub: 'اختر الباقة أو العرض المطلوب وسيتم إرسال طلبك مباشرة وحفظه في سجل الطلبات.',
+        lblName: 'الاسم الكامل',
+        lblPhone: 'رقم الهاتف / واتساب',
+        lblMarket: 'السوق المستهدف',
+        lblPkg: 'الباقة / العرض',
+        lblNotes: 'تفاصيل المتجر أو الملاحظات',
+        submitOrderBtn: 'إرسال الطلب',
+        directWaBtn: 'تواصل مباشر واتساب',
+        discTitle: 'تنويه مهم',
+        discBody: 'المتاجر المعروضة في البورتفوليو وقسم المتاجر التجريبية هي نماذج أعمال ومشاريع مرجعية للعرض والمعاينة. الأسعار المعلنة تتغير حسب السوق المختار (السعودي بالريال أو الأمريكي بالدولار)، والعرض المثبت لا يشمل الدومين أو القوالب والتطبيقات المدفوعة أو التسويق والإعلانات والتحليلات إلا إذا تم الاتفاق على خلاف ذلك.',
+        footerCopy: 'جميع الحقوق محفوظة © 2026',
+        previewBtn: 'معاينة حية',
+        openBtn: 'فتح المتجر',
+        similarBtn: 'اطلب مشابه',
+        selectPkgBtn: 'اختر الباقة'
+      },
+      en: {
+        brandName: 'ShopGlow',
+        navDemo: 'Demo Stores',
+        navPortfolio: 'Portfolio',
+        navAll: 'All Stores',
+        navPackages: 'Packages & Offers',
+        navOrder: 'Order Now',
+        adminBtn: 'Admin Panel',
+        heroBadge: 'Store Showcase & Packages Platform',
+        heroTitle: 'Launch E-Commerce Stores for Saudi & US Markets',
+        heroDesc: 'Explore all demo stores and portfolio projects across creators, compare Saudi SAR and US USD packages and the pinned Shopify offer, and order directly or via WhatsApp.',
+        ctaDemos: 'Explore Demo Stores',
+        ctaPackages: 'Compare Packages',
+        ctaWa: 'WhatsApp (01002656943)',
+        statStores: 'Available Stores & Projects',
+        statOwners: 'Creators & Portfolios',
+        statMarkets: 'Instant SAR & USD Market Switch',
+        statLang: 'Full Bilingual & RTL/LTR Support',
+        demoSectionTitle: 'Demo Stores Section (All Stores)',
+        demoSectionSub: 'All stores and projects are available here as live interactive demos for instant preview, direct launch, or ordering a similar store.',
+        portfolioTitle: 'Portfolio Showcase by Creator',
+        portfolioSub: 'Filter and browse projects and stores by mohamed Ataa, Abdullah Hussein, and Osama Fares.',
+        allStoresTitle: 'All Stores Directory',
+        allStoresSub: 'Complete unified directory of all stores and projects with search, live preview, and direct links.',
+        packagesTitle: 'Market Packages & Pinned Offer',
+        packagesSub: 'Switch between Saudi Arabia and US markets to update prices, styling, and order options automatically.',
+        marketSA: 'Saudi Market (SAR)',
+        marketUS: 'US Market (USD)',
+        pinnedBadge: 'Pinned Offer • Complete Shopify Store Launch',
+        pinnedTitle: 'Complete Shopify Store Setup Offer',
+        pinnedDesc: 'End-to-end store setup with 30 uploaded products, ownership transfer, 14-day support, and 2 months Shopify subscription.',
+        pinnedExclusions: 'Excluded: Domain, paid themes & apps, marketing, ads, and analytics.',
+        orderPinnedBtn: 'Order Pinned Offer',
+        waOrderBtn: 'Book via WhatsApp',
+        tblFeature: 'Feature / Item',
+        tblPinned: 'Pinned Offer (Shopify)',
+        tblP1: 'Store Launch',
+        tblP2: 'Pro Growth',
+        tblP3: 'Store & App',
+        orderTitle: 'Request a Store or Package',
+        orderSub: 'Select your market and package or pinned offer to submit and log your request.',
+        lblName: 'Full Name',
+        lblPhone: 'Phone / WhatsApp',
+        lblMarket: 'Target Market',
+        lblPkg: 'Package / Offer',
+        lblNotes: 'Store Details or Notes',
+        submitOrderBtn: 'Submit Order',
+        directWaBtn: 'Direct WhatsApp',
+        discTitle: 'Important Notice',
+        discBody: 'Portfolio and demo stores are showcase and reference examples. Pricing adapts to the selected market (SAR for Saudi Arabia, USD for the US), and the pinned offer excludes domain, paid themes/apps, marketing, ads, and analytics unless agreed otherwise.',
+        footerCopy: 'All rights reserved © 2026',
+        previewBtn: 'Live Preview',
+        openBtn: 'Open Store',
+        similarBtn: 'Order Similar',
+        selectPkgBtn: 'Select Package'
+      }
+    };
+
+    const state = {
+      stores: loadStores(),
+      orders: loadOrders(),
+      market: localStorage.getItem(STORAGE_KEYS.market) === 'US' ? 'US' : 'SA',
+      lang: localStorage.getItem(STORAGE_KEYS.lang) === 'en' ? 'en' : 'ar',
+      adminUnlocked: false,
+      demoOwner: 'ALL',
+      demoCategory: 'ALL',
+      portfolioOwner: 'ALL',
+      portfolioCategory: 'ALL',
+      allOwner: 'ALL'
+    };
+
+    function loadStores() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.stores);
+        if (!raw) return [...DEFAULT_STORES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_STORES];
+      } catch (_) {
+        return [...DEFAULT_STORES];
+      }
+    }
+
+    function saveStores() {
+      localStorage.setItem(STORAGE_KEYS.stores, JSON.stringify(state.stores));
+    }
+
+    function loadOrders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.orders);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(state.orders));
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.ar[key] || key;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem(STORAGE_KEYS.lang, state.lang);
+      applyLanguage();
+    }
+
+    function applyLanguage() {
+      const html = document.documentElement;
+      html.lang = state.lang;
+      html.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+      document.getElementById('langToggleBtn').textContent = state.lang === 'ar' ? 'EN' : 'عربي';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (I18N[state.lang][key]) el.textContent = I18N[state.lang][key];
+      });
+
+      renderAllViews();
+    }
+
+    function getUniqueOwners() {
+      const base = ['mohamed Ataa', 'Abdullah Hussein', 'Osama Fares'];
+      const extra = state.stores.map(s => s.owner).filter(Boolean);
+      return [...new Set([...base, ...extra])];
+    }
+
+    function getUniqueCategories() {
+      return [...new Set(state.stores.map(s => s.category).filter(Boolean))];
+    }
+
+    function buildStoreCardHTML(store, options = {}) {
+      const isDemo = options.showDemoBadge !== false;
+      const safeName = escapeHTML(store.name);
+      const safeOwner = escapeHTML(store.owner);
+      const safeCat = escapeHTML(store.category || 'Store');
+      const safeDesc = escapeHTML(store.desc || '');
+      const safeUrl = escapeHTML(store.url);
+
+      const adminControls = state.adminUnlocked
+        ? `<button type="button" class="btn btn-sm" onclick="openEditStoreModal('${escapeHTML(store.id)}')">تعديل</button>
+           <button type="button" class="btn btn-sm" onclick="deleteStoreItem('${escapeHTML(store.id)}')">حذف</button>`
+        : '';
+
+      return `
+        <article class="store-card">
+          <div>
+            <div class="card-meta">
+              <span class="owner-badge">${safeOwner}</span>
+              <span class="cat-badge">${safeCat}</span>
+              ${isDemo ? `<span class="demo-badge">LIVE DEMO</span>` : ''}
+            </div>
+            <h3 class="store-title">${safeName}</h3>
+            ${safeDesc ? `<p class="store-desc">${safeDesc}</p>` : ''}
+            <div class="store-url">${safeUrl}</div>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openStorePreview('${escapeHTML(store.id)}')">${t('previewBtn')}</button>
+            <a class="btn btn-sm" href="${safeUrl}" target="_blank" rel="noopener noreferrer">${t('openBtn')}</a>
+            <button type="button" class="btn btn-sm" onclick="orderSimilarStore('${safeName}')">${t('similarBtn')}</button>
+            ${adminControls}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDemoStores() {
+      const q = (document.getElementById('demoSearchInput')?.value || '').trim().toLowerCase();
+      const owners = ['ALL', ...getUniqueOwners()];
+      const categories = ['ALL', ...getUniqueCategories()];
+
+      document.getElementById('demoOwnerFilters').innerHTML =
+        `<span class="filter-label">${state.lang === 'ar' ? 'المالك:' : 'Owner:'}</span>` +
+        owners.map(o => `<button type="button" class="chip ${state.demoOwner === o ? 'active' : ''}" onclick="state.demoOwner='${escapeAttr(o)}';renderDemoStores();">${o === 'ALL' ? (state.lang === 'ar' ? 'الكل' : 'All') : escapeHTML(o)}</button>`).join('');
+
+      document.getElementById('demoCategoryFilters').innerHTML =
+        `<span class="filter-label">${state.lang === 'ar' ? 'التصنيف:' : 'Category:'}</span>` +
+        categories.map(c => `<button type="button" class="chip ${state.demoCategory === c ? 'active' : ''}" onclick="state.demoCategory='${escapeAttr(c)}';renderDemoStores();">${c === 'ALL' ? (state.lang === 'ar' ? 'الكل' : 'All') : escapeHTML(c)}</button>`).join('');
+
+      const list = state.stores.filter(s => {
+        const matchOwner = state.demoOwner === 'ALL' || s.owner === state.demoOwner;
+        const matchCat = state.demoCategory === 'ALL' || s.category === state.demoCategory;
+        const matchQ = !q || `${s.name} ${s.owner} ${s.category} ${s.desc || ''} ${s.url}`.toLowerCase().includes(q);
+        return matchOwner && matchCat && matchQ;
+      });
+
+      document.getElementById('demoStoresGrid').innerHTML = list.length
+        ? list.map(s => buildStoreCardHTML(s, { showDemoBadge: true })).join('')
+        : `<p style="color: var(--muted);">لا توجد نتائج مطابقة.</p>`;
+    }
+
+    function renderPortfolioStores() {
+      const owners = ['ALL', ...getUniqueOwners()];
+      const categories = ['ALL', ...getUniqueCategories()];
+
+      document.getElementById('portfolioOwnerFilters').innerHTML =
+        `<span class="filter-label">${state.lang === 'ar' ? 'صانع الأعمال:' : 'Creator:'}</span>` +
+        owners.map(o => `<button type="button" class="chip ${state.portfolioOwner === o ? 'active' : ''}" onclick="state.portfolioOwner='${escapeAttr(o)}';renderPortfolioStores();">${o === 'ALL' ? (state.lang === 'ar' ? 'الكل' : 'All') : escapeHTML(o)}</button>`).join('');
+
+      document.getElementById('portfolioCategoryFilters').innerHTML =
+        `<span class="filter-label">${state.lang === 'ar' ? 'المجال:' : 'Field:'}</span>` +
+        categories.map(c => `<button type="button" class="chip ${state.portfolioCategory === c ? 'active' : ''}" onclick="state.portfolioCategory='${escapeAttr(c)}';renderPortfolioStores();">${c === 'ALL' ? (state.lang === 'ar' ? 'الكل' : 'All') : escapeHTML(c)}</button>`).join('');
+
+      const list = state.stores.filter(s => {
+        const matchOwner = state.portfolioOwner === 'ALL' || s.owner === state.portfolioOwner;
+        const matchCat = state.portfolioCategory === 'ALL' || s.category === state.portfolioCategory;
+        return matchOwner && matchCat;
+      });
+
+      document.getElementById('portfolioStoresGrid').innerHTML = list.map(s => buildStoreCardHTML(s, { showDemoBadge: false })).join('');
+    }
+
+    function renderAllStores() {
+      const q = (document.getElementById('allSearchInput')?.value || '').trim().toLowerCase();
+      const owners = ['ALL', ...getUniqueOwners()];
+
+      document.getElementById('allOwnerFilters').innerHTML =
+        `<span class="filter-label">${state.lang === 'ar' ? 'تصفية حسب المالك:' : 'Filter by Owner:'}</span>` +
+        owners.map(o => `<button type="button" class="chip ${state.allOwner === o ? 'active' : ''}" onclick="state.allOwner='${escapeAttr(o)}';renderAllStores();">${o === 'ALL' ? (state.lang === 'ar' ? 'جميع المتاجر' : 'All Stores') : escapeHTML(o)}</button>`).join('');
+
+      const list = state.stores.filter(s => {
+        const matchOwner = state.allOwner === 'ALL' || s.owner === state.allOwner;
+        const matchQ = !q || `${s.name} ${s.owner} ${s.category} ${s.desc || ''} ${s.url}`.toLowerCase().includes(q);
+        return matchOwner && matchQ;
+      });
+
+      document.getElementById('allStoresGrid').innerHTML = list.map(s => buildStoreCardHTML(s, { showDemoBadge: false })).join('');
+    }
+
+    function setMarket(market) {
+      state.market = market === 'US' ? 'US' : 'SA';
+      localStorage.setItem(STORAGE_KEYS.market, state.market);
+      renderPackagesAndOffer();
+    }
+
+    function renderPackagesAndOffer() {
+      const sec = document.getElementById('packages');
+      sec.classList.remove('market-sa', 'market-us');
+      sec.classList.add(state.market === 'US' ? 'market-us' : 'market-sa');
+
+      document.getElementById('marketBtnSA').classList.toggle('active', state.market === 'SA');
+      document.getElementById('marketBtnUS').classList.toggle('active', state.market === 'US');
+      document.getElementById('orderMarket').value = state.market;
+
+      const pinnedPriceEl = document.getElementById('pinnedPriceDisplay');
+      const pinnedAltEl = document.getElementById('pinnedPriceAlt');
+      const waLinkEl = document.getElementById('pinnedWaLink');
+
+      if (state.market === 'SA') {
+        pinnedPriceEl.textContent = '899 ريال';
+        pinnedAltEl.textContent = 'السوق الأمريكي: 249 دولار ($249 USD)';
+        waLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('مرحباً، أرغب في طلب العرض المثبت لإنشاء متجر Shopify كامل (899 ريال)')}`;
+      } else {
+        pinnedPriceEl.textContent = '249 دولار ($249)';
+        pinnedAltEl.textContent = 'السوق السعودي: 899 ريال';
+        waLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello, I would like to order the Pinned Shopify Store Offer ($249 / 249 دولار)')}`;
+      }
+
+      document.getElementById('pinnedFeaturesGrid').innerHTML = PINNED_FEATURES.map(feat => `
+        <div class="feat-item"><span class="feat-check">✓</span><span>${escapeHTML(feat)}</span></div>
+      `).join('');
+
+      const pkgs = PACKAGES_BY_MARKET[state.market];
+      document.getElementById('packagesGrid').innerHTML = pkgs.map(p => `
+        <div class="pkg-card ${p.featured ? 'featured' : ''}">
+          <div>
+            <h3 style="font-size: 1.2rem; font-weight: 800;">${escapeHTML(p.name)}</h3>
+            <div class="pkg-price">${escapeHTML(p.price)}</div>
+            ${p.subPrice ? `<div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">${escapeHTML(p.subPrice)}</div>` : ''}
+            <p style="color: var(--muted); font-size: 0.9rem;">${escapeHTML(p.desc)}</p>
+          </div>
+          <button type="button" class="btn ${p.featured ? 'btn-primary' : ''}" onclick="selectPackageForOrder('${escapeAttr(p.name)} - ${escapeAttr(p.price)}')">
+            ${t('selectPkgBtn')}
+          </button>
+        </div>
+      `).join('');
+
+      const pinnedPriceShort = state.market === 'SA' ? '899 ريال' : '249 دولار';
+      document.getElementById('comparisonTableBody').innerHTML = `
+        <tr>
+          <td>السعر في السوق الحالي (${state.market})</td>
+          <td><strong>${pinnedPriceShort}</strong></td>
+          <td><strong>${pkgs[0].price}</strong></td>
+          <td><strong>${pkgs[1].price}</strong></td>
+          <td><strong>${pkgs[2].price}</strong></td>
+        </tr>
+        <tr>
+          <td>نطاق التأسيس</td>
+          <td>متجر Shopify كامل + 30 منتج + شهرين اشتراك</td>
+          <td>متجر إلكتروني متكامل</td>
+          <td>متجر احترافي وتحسين نمو</td>
+          <td>متجر إلكتروني + تطبيق</td>
+        </tr>
+        <tr>
+          <td>الدعم الفني</td>
+          <td>14 يومًا + نقل ملكية كامل</td>
+          <td>دعم فني أساسي</td>
+          <td>دعم فني ممتد</td>
+          <td>أولوية دعم فني</td>
+        </tr>
+      `;
+
+      const selectEl = document.getElementById('orderPackage');
+      const currentVal = selectEl.value;
+      const pinnedLabel = `العرض المثبت (Shopify كامل - ${pinnedPriceShort})`;
+      const options = [pinnedLabel, ...pkgs.map(p => `${p.name} - ${p.price}`)];
+      selectEl.innerHTML = options.map(opt => `<option value="${escapeAttr(opt)}">${escapeHTML(opt)}</option>`).join('');
+      if (options.includes(currentVal)) selectEl.value = currentVal;
+    }
+
+    function selectOfferForOrder() {
+      const pinnedPriceShort = state.market === 'SA' ? '899 ريال' : '249 دولار';
+      document.getElementById('orderPackage').value = `العرض المثبت (Shopify كامل - ${pinnedPriceShort})`;
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectPackageForOrder(pkgText) {
+      document.getElementById('orderPackage').value = pkgText;
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function orderSimilarStore(storeName) {
+      const notes = document.getElementById('orderNotes');
+      notes.value = `أرغب في تنفيذ متجر مشابه لمتجر: ${storeName}`;
+      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+      showToast(`تم إضافة ${storeName} إلى ملاحظات الطلب`);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const order = {
+        id: 'ORD-' + Date.now().toString().slice(-6),
+        name: document.getElementById('clientName').value.trim(),
+        phone: document.getElementById('clientPhone').value.trim(),
+        market: document.getElementById('orderMarket').value,
+        pkg: document.getElementById('orderPackage').value,
+        notes: document.getElementById('orderNotes').value.trim(),
+        createdAt: new Date().toLocaleString('ar-EG')
+      };
+      state.orders.unshift(order);
+      saveOrders();
+      updateAdminCounters();
+
+      const marketLabel = order.market === 'SA' ? 'السوق السعودي (SAR)' : 'السوق الأمريكي (USD)';
+      const msg = state.lang === 'en'
+        ? ['New order from ShopGlow website', '', 'Order ID: ' + order.id, 'Name: ' + order.name, 'Phone: ' + order.phone, 'Market: ' + order.market, 'Package: ' + order.pkg, 'Notes: ' + (order.notes || '-')].join('\n')
+        : ['طلب جديد من موقع ShopGlow', '', 'رقم الطلب: ' + order.id, 'الاسم: ' + order.name, 'الهاتف: ' + order.phone, 'السوق: ' + marketLabel, 'الباقة: ' + order.pkg, 'ملاحظات: ' + (order.notes || '-')].join('\n');
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      e.target.reset();
+      showToast(state.lang === 'en' ? 'Opening WhatsApp to send your order...' : 'جاري فتح واتساب لإرسال طلبك...');
+      const w = window.open(waUrl, '_blank', 'noopener');
+      if (!w) window.location.href = waUrl;
+    }
+
+    // Preview Modal
+    function openStorePreview(id) {
+      const store = state.stores.find(s => s.id === id);
+      if (!store) return;
+      document.getElementById('previewTitle').textContent = `${store.name} (${store.owner})`;
+      document.getElementById('previewUrlText').textContent = store.url;
+      document.getElementById('previewExternalLink').href = store.url;
+      document.getElementById('previewIframe').src = store.url;
+      setPreviewDevice('desktop');
+      document.getElementById('previewModal').classList.add('open');
+    }
+
+    function setPreviewDevice(mode) {
+      const frame = document.getElementById('previewIframe');
+      frame.classList.toggle('mobile', mode === 'mobile');
+      document.getElementById('deskViewBtn').classList.toggle('btn-primary', mode === 'desktop');
+      document.getElementById('mobViewBtn').classList.toggle('btn-primary', mode === 'mobile');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'previewModal') {
+        document.getElementById('previewIframe').src = 'about:blank';
+      }
+    }
+
+    // Admin Controls
+    function openAdminModal() {
+      return; // معطلة في النسخة المنشورة
+      if (state.adminUnlocked) {
+        document.getElementById('adminBar').classList.add('open');
+        return;
+      }
+      document.getElementById('adminLoginError').textContent = '';
+      document.getElementById('adminPassInput').value = '';
+      document.getElementById('adminLoginModal').classList.add('open');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('adminPassInput').value;
+      if (pass !== ADMIN_PASS) {
+        document.getElementById('adminLoginError').textContent = 'كلمة المرور غير صحيحة';
+        return;
+      }
+      state.adminUnlocked = true;
+      closeModal('adminLoginModal');
+      document.getElementById('adminBar').classList.add('open');
+      updateAdminCounters();
+      renderAllViews();
+      showToast('تم فتح لوحة الإدارة');
+    }
+
+    function lockAdmin() {
+      state.adminUnlocked = false;
+      document.getElementById('adminBar').classList.remove('open');
+      renderAllViews();
+      showToast('تم قفل لوحة الإدارة');
+    }
+
+    function updateAdminCounters() {
+      document.getElementById('statStoresCount').textContent = String(state.stores.length);
+      document.getElementById('adminTotalStores').textContent = String(state.stores.length);
+      document.getElementById('adminTotalOrders').textContent = String(state.orders.length);
+    }
+
+    function openAddStoreModal() {
+      document.getElementById('storeFormTitle').textContent = 'إضافة متجر جديد';
+      document.getElementById('editStoreId').value = '';
+      document.getElementById('storeNameInput').value = '';
+      document.getElementById('storeOwnerInput').value = 'Osama Fares';
+      document.getElementById('storeCategoryInput').value = 'E-Commerce';
+      document.getElementById('storeUrlInput').value = '';
+      document.getElementById('storeDescInput').value = '';
+      document.getElementById('storeFormModal').classList.add('open');
+    }
+
+    function openEditStoreModal(id) {
+      const store = state.stores.find(s => s.id === id);
+      if (!store) return;
+      document.getElementById('storeFormTitle').textContent = 'تعديل بيانات المتجر';
+      document.getElementById('editStoreId').value = store.id;
+      document.getElementById('storeNameInput').value = store.name;
+      document.getElementById('storeOwnerInput').value = store.owner;
+      document.getElementById('storeCategoryInput').value = store.category;
+      document.getElementById('storeUrlInput').value = store.url;
+      document.getElementById('storeDescInput').value = store.desc || '';
+      document.getElementById('storeFormModal').classList.add('open');
+    }
+
+    function saveStoreItem(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('editStoreId').value;
+      const item = {
+        id: idVal || ('custom-' + Date.now()),
+        name: document.getElementById('storeNameInput').value.trim(),
+        owner: document.getElementById('storeOwnerInput').value,
+        category: document.getElementById('storeCategoryInput').value.trim() || 'E-Commerce',
+        url: document.getElementById('storeUrlInput').value.trim(),
+        desc: document.getElementById('storeDescInput').value.trim()
+      };
+
+      if (idVal) {
+        state.stores = state.stores.map(s => s.id === idVal ? item : s);
+      } else {
+        state.stores.push(item);
+      }
+
+      saveStores();
+      updateAdminCounters();
+      renderAllViews();
+      closeModal('storeFormModal');
+      showToast('تم حفظ المتجر');
+    }
+
+    function deleteStoreItem(id) {
+      state.stores = state.stores.filter(s => s.id !== id);
+      saveStores();
+      updateAdminCounters();
+      renderAllViews();
+      showToast('تم حذف المتجر');
+    }
+
+    function resetBuiltInStores() {
+      state.stores = [...DEFAULT_STORES];
+      saveStores();
+      updateAdminCounters();
+      renderAllViews();
+      showToast('تمت استعادة المتاجر الافتراضية');
+    }
+
+    function getDefaultStoresSnippet() {
+      return `const DEFAULT_STORES = ${JSON.stringify(state.stores, null, 2)};`;
+    }
+
+    function openExportCodeModal() {
+      document.getElementById('exportCodeArea').value = getDefaultStoresSnippet();
+      document.getElementById('exportCodeModal').classList.add('open');
+    }
+
+    function copyExportCode() {
+      const area = document.getElementById('exportCodeArea');
+      area.select();
+      navigator.clipboard?.writeText(area.value).catch(() => {});
+      showToast('تم نسخ الكود');
+    }
+
+    function downloadExportFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openOrdersModal() {
+      const container = document.getElementById('ordersListContainer');
+      if (!state.orders.length) {
+        container.innerHTML = `<p style="color: var(--muted);">لا توجد طلبات مسجلة حالياً.</p>`;
+      } else {
+        container.innerHTML = state.orders.map(o => `
+          <div style="border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 10px; background: var(--bg);">
+            <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <strong>${escapeHTML(o.id)} — ${escapeHTML(o.name)}</strong>
+              <span style="color: var(--muted); font-size: 0.8rem;">${escapeHTML(o.createdAt)}</span>
+            </div>
+            <div style="font-size: 0.86rem; color: var(--accent-2); margin-top: 4px;">${escapeHTML(o.phone)} | ${escapeHTML(o.market)} | ${escapeHTML(o.pkg)}</div>
+            ${o.notes ? `<div style="font-size: 0.85rem; color: var(--muted); margin-top: 4px;">${escapeHTML(o.notes)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+      document.getElementById('ordersModal').classList.add('open');
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+    }
+
+    function renderAllViews() {
+      updateAdminCounters();
+      renderDemoStores();
+      renderPortfolioStores();
+      renderAllStores();
+      renderPackagesAndOffer();
+    }
+
+    applyLanguage();
+  </script>
+</body>
+</html>
