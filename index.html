@@ -20,7 +20,7 @@
 <div class="topline"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="ShopGlow"><span class="brand-mark">S</span><span>Shop<span>Glow</span></span></a>
-<nav class="links"><a href="#services">خدماتنا</a><a href="#offer">العرض المميز</a><a href="#pricing">الباقات</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></nav>
+<nav class="links"><a href="#sg-portfolio-section">معرض الأعمال</a><a href="#services">خدماتنا</a><a href="#offer">العرض المميز</a><a href="#pricing">الباقات</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></nav>
 <div class="nav-actions"><button class="lang" id="langBtn" type="button">EN</button><a class="btn btn-primary" href="https://wa.me/201002656943?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85">ابدأ مشروعك ↗</a></div>
 </div></header>
 <main id="home">
@@ -32,6 +32,48 @@
 <div class="hero-note"><span>✓ تصميم متجاوب مع الجوال</span><span>✓ تسليم واضح ومنظم</span><span>✓ دعم بعد التسليم</span></div></div>
 <div class="visual"><div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-tag">SHOPGLOW / DIGITAL COMMERCE</div></div><div class="mock-title">Your Store. Your Story.</div><div class="mock-sub">تجربة تسوق مصممة حول علامتك التجارية</div><div class="mock-cards"><div class="mock-card"><span class="mock-icon">✦</span><span class="mock-label">متجر إلكتروني متكامل</span><span class="mock-price">SHOPIFY</span></div><div class="mock-card"><span class="mock-icon">◈</span><span class="mock-label">صفحات هبوط عالية الوضوح</span><span class="mock-price">LANDING PAGES</span></div><div class="mock-card"><span class="mock-icon">⌘</span><span class="mock-label">تجربة مستخدم محسّنة</span><span class="mock-price">UX / UI</span></div><div class="mock-card"><span class="mock-icon">↗</span><span class="mock-label">جاهزية للنمو والتوسع</span><span class="mock-price">GROWTH READY</span></div></div><div class="float-chip">✦ نبني حضورك الرقمي باحتراف</div></div>
 </div></section>
+
+<style>
+#sg-portfolio-section .sgp-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+#sg-portfolio-section .sgp-controls input,#sg-portfolio-section .sgp-controls select{background:#101d16;color:#f3fff5;border:1px solid #ffffff25;border-radius:10px;padding:12px;min-width:190px}
+#sg-portfolio-section .sgp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
+#sg-portfolio-section .sgp-card{background:#101d16;border:1px solid #ffffff1c;border-radius:16px;padding:19px;display:flex;flex-direction:column;gap:12px}
+#sg-portfolio-section .sgp-card h3{margin:0;color:#f3fff5;font-size:19px}
+#sg-portfolio-section .sgp-meta{color:#a6f36a;font-size:12px}
+#sg-portfolio-section .sgp-desc{color:#b9c8bd;font-size:14px;line-height:1.8;flex:1}
+#sg-portfolio-section .sgp-card a{color:#102014;background:#a6f36a;padding:10px 13px;border-radius:9px;text-decoration:none;text-align:center;font-weight:800}
+#sg-portfolio-section .sgp-note{color:#aab8ad;font-size:13px;margin-top:16px}
+</style>
+<section class="section" id="sg-portfolio-section"><div class="wrap">
+<div class="section-head"><span class="kicker">نماذج أعمال</span><h2>معرض المتاجر والمشاريع</h2><p>تصفح نماذج مختارة من المتاجر حسب المجال وصانع العمل.</p></div>
+<div class="sgp-controls">
+<input id="sgp-search" type="search" placeholder="ابحث عن متجر أو مجال..." aria-label="ابحث عن متجر أو مجال">
+<select id="sgp-owner" aria-label="فلترة حسب صانع العمل"><option value="">كل صناع الأعمال</option><option>mohamed Ataa</option><option>Osama Fares</option></select>
+<select id="sgp-category" aria-label="فلترة حسب المجال"><option value="">كل المجالات</option><option>أزياء</option><option>تجميل</option><option>تجارة سعودية</option></select>
+</div>
+<div class="sgp-grid" id="sgp-grid"></div>
+<p class="sgp-note">بعض المواقع قد تمنع العرض داخل نافذة المعاينة؛ استخدم زر «زيارة المتجر» لفتح الموقع في تبويب مستقل.</p>
+</div></section>
+<script>
+(()=>{
+const items=[
+{name:"2T-Boutique",owner:"mohamed Ataa",category:"أزياء",url:"https://2t-boutique.com/",desc:"متجر أزياء وبوتيك."},
+{name:"Miss Pretty Cosmetics",owner:"mohamed Ataa",category:"تجميل",url:"https://missprettycosmetics.com/",desc:"متجر مستحضرات تجميل وعناية."},
+{name:"Lashes20",owner:"Osama Fares",category:"تجميل",url:"https://lashes20.com/",desc:"متجر للتجميل والعناية."},
+{name:"Alrashudi",owner:"Osama Fares",category:"تجارة سعودية",url:"https://alrashudi.sa/",desc:"متجر إلكتروني للسوق السعودي."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function render(){
+const q=(document.getElementById("sgp-search").value||"").toLowerCase().trim();
+const owner=document.getElementById("sgp-owner").value,cat=document.getElementById("sgp-category").value;
+const list=items.filter(x=>(!owner||x.owner===owner)&&(!cat||x.category===cat)&&(!q||(x.name+" "+x.category+" "+x.owner+" "+x.desc).toLowerCase().includes(q)));
+document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>'<article class="sgp-card"><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">زيارة المتجر ↗</a></article>').join(""):'<p>لا توجد نتائج مطابقة.</p>';
+}
+["sgp-search","sgp-owner","sgp-category"].forEach(id=>document.getElementById(id).addEventListener(id==="sgp-search"?"input":"change",render));
+render();
+})();
+</script>
+
 <section class="section" id="services"><div class="wrap"><div class="section-head"><span class="kicker">ماذا نقدم؟</span><h2>كل ما تحتاجه لإطلاق تجارتك</h2><p>من أول تصور للتصميم وحتى متجر جاهز لاستقبال عملائك.</p></div>
 <div class="services">
 <article class="service"><div class="service-icon">▣</div><h3>متاجر Shopify</h3><p>إنشاء وتجهيز متجر احترافي بهوية علامتك، وصفحات منظمة وتجربة شراء سهلة.</p></article>
@@ -136,5 +178,13 @@ $("sg-add-port").onclick=async()=>{const {error}=await db.from("portfolio_projec
 $("sg-add-pack").onclick=async()=>{const {error}=await db.from("service_packages").insert({name:$("sg-pack-name").value,market:$("sg-pack-market").value,price:Number($("sg-pack-price").value),currency:$("sg-pack-currency").value,description:$("sg-pack-desc").value,features:$("sg-pack-features").value.split("\n").filter(Boolean)});show(error?.message||"تم حفظ الباقة");if(!error)load();};
 $("sg-refresh").onclick=load;db.auth.onAuthStateChange(()=>setTimeout(check,0));check();
 })();
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ const open=document.getElementById("sg-admin-open"),panel=document.getElementById("sg-admin"),close=document.getElementById("sg-close");
+ if(open&&panel){open.type="button";open.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();panel.style.display="block";panel.style.visibility="visible";});}
+ if(close&&panel){close.addEventListener("click",function(e){e.preventDefault();panel.style.display="none";});}
+});
 </script>
 </body></html>
