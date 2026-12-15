@@ -101,7 +101,7 @@ header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
 <div class="topline"></div>
 <header><div class="wrap nav">
 <a class="brand" href="#home" aria-label="ShopGlow"><span class="brand-mark">S</span><span>Shop<span>Glow</span></span></a>
-<nav class="links"><a href="#sg-portfolio-section">معرض الأعمال</a><a href="#services">خدماتنا</a><a href="#offer">العرض المميز</a><a href="#pricing">الباقات</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></nav>
+<nav class="links"><a href="portfolio.html">معرض الأعمال</a><a href="#services">خدماتنا</a><a href="#offer">العرض المميز</a><a href="#pricing">الباقات</a><a href="#process">طريقة العمل</a><a href="#faq">الأسئلة</a></nav>
 <div class="nav-actions"><button class="lang" id="langBtn" type="button">EN</button><a class="btn btn-primary nav-cta" href="https://wa.me/201002656943?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%D9%85">ابدأ مشروعك ↗</a></div><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" type="button">☰</button>
 </div></header>
 <main id="home">
@@ -114,7 +114,7 @@ header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
   <div class="hero-tiles">
    <a href="#services">استكشف خدماتنا <span>↗</span></a>
    <a href="#pricing">تصفح الباقات <span>↗</span></a>
-   <a href="#sg-portfolio-section">شاهد أعمالنا <span>↗</span></a>
+   <a href="portfolio.html">شاهد أعمالنا <span>↗</span></a>
    <a href="https://wa.me/201002656943?text=مرحباً، أريد استشارة لمشروعي">تواصل مع الفريق <span>↗</span></a>
   </div>
  </div>
@@ -127,64 +127,7 @@ header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
  <a class="quick-contact" href="https://wa.me/201002656943?text=مرحباً، أريد بدء مشروع مع ShopGlow">ابدأ الآن ↗</a>
 </div></div></div>
 
-<style>
-#sg-portfolio-section .sgp-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
-#sg-portfolio-section .sgp-controls input,#sg-portfolio-section .sgp-controls select{background:#101d16;color:#f3fff5;border:1px solid #ffffff25;border-radius:10px;padding:12px;min-width:190px}
-#sg-portfolio-section .sgp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
-#sg-portfolio-section .sgp-card{background:#101d16;border:1px solid #ffffff1c;border-radius:16px;padding:19px;display:flex;flex-direction:column;gap:12px}
-#sg-portfolio-section .sgp-card h3{margin:0;color:#f3fff5;font-size:19px}
-#sg-portfolio-section .sgp-meta{color:#a6f36a;font-size:12px}
-#sg-portfolio-section .sgp-desc{color:#b9c8bd;font-size:14px;line-height:1.8;flex:1}
-#sg-portfolio-section .sgp-card a{color:#102014;background:#a6f36a;padding:10px 13px;border-radius:9px;text-decoration:none;text-align:center;font-weight:800}
-#sg-portfolio-section .sgp-note{color:#aab8ad;font-size:13px;margin-top:16px}
-</style>
-<section class="section" id="sg-portfolio-section"><div class="wrap">
-<div class="section-head"><span class="kicker">نماذج أعمال</span><h2>معرض المتاجر والمشاريع</h2><p>تصفح نماذج مختارة من المتاجر حسب المجال وصانع العمل.</p></div>
-<div class="sgp-controls">
-<input id="sgp-search" type="search" placeholder="ابحث عن متجر أو مجال..." aria-label="ابحث عن متجر أو مجال">
-<select id="sgp-owner" aria-label="فلترة حسب صانع العمل"><option value="">كل صناع الأعمال</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option><option>Amira El Shoura</option></select>
-<select id="sgp-category" aria-label="فلترة حسب المجال"><option value="">كل المجالات</option><option>أزياء</option><option>تجميل</option><option>رياضة ولياقة</option><option>لايف ستايل</option><option>منزل ولايف ستايل</option><option>تجارة إلكترونية</option><option>جمال وأزياء</option><option>رقمي وتجاري</option><option>أزياء ولايف ستايل</option><option>تعليم ومؤسسات</option><option>مؤسسات</option><option>سياحة وسفر</option><option>أجهزة منزلية</option><option>عافية ولايف ستايل</option><option>طعام وطهي</option><option>ملابس</option><option>عقارات</option></select>
-</div>
-<div class="sgp-grid" id="sgp-grid"></div>
-<p class="sgp-note">بعض المواقع قد تمنع العرض داخل نافذة المعاينة؛ استخدم زر «زيارة المتجر» لفتح الموقع في تبويب مستقل.</p>
-</div></section>
-<script>
-(()=>{
-const items=[
-{name:"Abayati Talqi",owner:"Amira El Shoura",category:"أزياء",type:"store",url:"https://abayati-talqi.com/",desc:"متجر عبايات وأزياء."},
-{name:"2T-Boutique",owner:"Mohamed Ataa",category:"أزياء",type:"store",url:"https://2t-boutique.com/",desc:"متجر أزياء وبوتيك."},
-{name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",category:"تجميل",type:"store",url:"https://missprettycosmetics.com/",desc:"متجر مستحضرات تجميل وعناية."},
-{name:"Nebri Fit",owner:"Mohamed Ataa",category:"رياضة ولياقة",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع لياقة وملابس رياضية ضمن معرض أعمال المصمم."},
-{name:"By Nadines",owner:"Mohamed Ataa",category:"أزياء",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع علامة أزياء ضمن معرض الأعمال."},
-{name:"Buscar Brand",owner:"Mohamed Ataa",category:"لايف ستايل",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع علامة تجارية ضمن معرض الأعمال."},
-{name:"Awlait",owner:"Mohamed Ataa",category:"منزل ولايف ستايل",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع ضمن معرض أعمال المصمم."},
-{name:"Saritaa Store",owner:"Mohamed Ataa",category:"تجارة إلكترونية",type:"portfolio",url:"https://omarataa.com/",desc:"تصميم متجر ضمن معرض الأعمال؛ الرابط يفتح صفحة المعرض."},
-{name:"Miss J Shop",owner:"Mohamed Ataa",category:"جمال وأزياء",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع متجر ضمن معرض الأعمال؛ الرابط يفتح صفحة المعرض."},
-{name:"Trendy You 55",owner:"Mohamed Ataa",category:"أزياء",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع أزياء ضمن معرض الأعمال؛ الرابط يفتح صفحة المعرض."},
-{name:"Azurine Eg",owner:"Mohamed Ataa",category:"تجارة إلكترونية",type:"portfolio",url:"https://omarataa.com/",desc:"مشروع متجر ضمن معرض الأعمال؛ الرابط يفتح صفحة المعرض."},
-{name:"EpicAdv",owner:"Abdullah Hussein",category:"رقمي وتجاري",type:"portfolio",url:"https://epicadv.com/",desc:"مشروع رقمي ضمن أعمال Abdullah Hussein."},
-{name:"Nathalie",owner:"Abdullah Hussein",category:"أزياء ولايف ستايل",type:"portfolio",url:"https://nathalie.com/",desc:"مشروع ضمن معرض أعمال Abdullah Hussein."},
-{name:"Regents College of Business",owner:"Abdullah Hussein",category:"تعليم ومؤسسات",type:"portfolio",url:"https://regentsbusiness.edu/",desc:"موقع تعليمي ومؤسسي، وليس متجرًا."},
-{name:"ACCMA",owner:"Abdullah Hussein",category:"مؤسسات",type:"portfolio",url:"https://accma.org/",desc:"موقع جمعية/منظمة، وليس متجرًا."},
-{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"سياحة وسفر",type:"portfolio",url:"https://viamortourism.com/",desc:"مشروع سياحة وسفر ضمن معرض الأعمال."},
-{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"أجهزة منزلية",type:"portfolio",url:"https://homeappliances-demo.com/",desc:"رابط نموذج متجر أجهزة منزلية؛ يعرض كمشروع تجريبي."},
-{name:"Real Sage",owner:"Osama Fares",category:"عافية ولايف ستايل",type:"portfolio",url:"https://real-sage-kappa.vercel.app/",desc:"مشروع متجر/واجهة ضمن أعمال Osama Fares."},
-{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"طعام وطهي",type:"portfolio",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"معرض ومشروع طهي، وليس متجرًا تقليديًا."},
-{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"ملابس",type:"portfolio",url:"https://zone-hoodie-showcase.vercel.app/",desc:"واجهة عرض أزياء وهوديز ضمن معرض الأعمال."},
-{name:"Lashes20",owner:"Osama Fares",category:"تجميل",type:"portfolio",url:"https://lashes20.com/",desc:"مشروع تجميل ضمن أعمال Osama Fares؛ حالة المتجر تحتاج تحققًا."},
-{name:"Alrashudi",owner:"Osama Fares",category:"عقارات",type:"portfolio",url:"https://alrashudi.sa/",desc:"موقع عقاري، وليس متجر تجزئة."}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-function render(){
-const q=(document.getElementById("sgp-search").value||"").toLowerCase().trim();
-const owner=document.getElementById("sgp-owner").value,cat=document.getElementById("sgp-category").value;
-const list=items.filter(x=>(!owner||x.owner===owner)&&(!cat||x.category===cat)&&(!q||(x.name+" "+x.category+" "+x.owner+" "+x.desc).toLowerCase().includes(q)));
-document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>'<article class="sgp-card"><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+' · '+(x.type==="store"?"متجر":"مشروع")+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+(x.type==="store"?"زيارة المتجر ↗":"عرض المشروع ↗")+'</a></article>').join(""):'<p>لا توجد نتائج مطابقة.</p>';
-}
-["sgp-search","sgp-owner","sgp-category"].forEach(id=>document.getElementById(id).addEventListener(id==="sgp-search"?"input":"change",render));
-render();
-})();;
-</script>
+
 
 <section class="section" id="services"><div class="wrap"><div class="section-head"><span class="kicker">ماذا نقدم؟</span><h2>كل ما تحتاجه لإطلاق تجارتك</h2><p>من أول تصور للتصميم وحتى متجر جاهز لاستقبال عملائك.</p></div>
 <div class="services">
