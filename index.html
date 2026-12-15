@@ -121,6 +121,20 @@ header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
 .protection-note span{flex:1;min-width:220px;color:#e4ece5;font-size:14px;line-height:1.8}
 @media(max-width:900px){.protection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.protection-grid{grid-template-columns:1fr}.protection-card{padding:21px}.protection-note{align-items:stretch;flex-direction:column}.protection-note .btn{width:100%;justify-content:center}}
+
+/* Cinematic moving-photo hero layer */
+.hero{background-image:none!important;isolation:isolate}
+.hero-motion-layer{position:absolute;inset:-7%;z-index:-2;pointer-events:none;background-image:url('https://www.dlrgroup.com/media/73_21114_00_N42_weblg-aspect-ratio-4-3-1-1536x1152.jpg');background-size:cover;background-position:center 48%;background-repeat:no-repeat;transform:scale(1.06);will-change:transform,background-position;animation:shopGlowCinematic 24s ease-in-out infinite alternate}
+@keyframes shopGlowCinematic{
+ 0%{transform:scale(1.06) translate3d(-1.1%,.3%,0);background-position:48% 45%;filter:brightness(.96) saturate(1.02)}
+ 35%{transform:scale(1.13) translate3d(.5%,-.4%,0);background-position:52% 48%;filter:brightness(1.02) saturate(1.08)}
+ 70%{transform:scale(1.18) translate3d(1.1%,.5%,0);background-position:55% 52%;filter:brightness(.98) saturate(1.12)}
+ 100%{transform:scale(1.11) translate3d(-.4%,-.2%,0);background-position:50% 49%;filter:brightness(1.04) saturate(1.05)}
+}
+.hero:before{z-index:-1}
+.hero:after{z-index:-1}
+@media(max-width:650px){.hero-motion-layer{inset:-10%;background-position:center center;animation-duration:19s}}
+@media(prefers-reduced-motion:reduce){.hero-motion-layer{animation:none;transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -132,6 +146,7 @@ header{background:#07110d;border-bottom:1px solid rgba(255,255,255,.12)}
 </div></header>
 <main id="home">
 <section class="hero">
+ <div class="hero-motion-layer" aria-hidden="true"></div>
  <div class="hero-live-wordmark" aria-hidden="true"><span>SHOPGLOW</span></div>
  <div class="wrap hero-content">
   <div class="hero-eyebrow"><span class="hero-dot"></span> حلول التجارة الإلكترونية للسعودية وأمريكا</div>
