@@ -209,46 +209,50 @@ body{background:#080909;color:#f6f1e8}
 .cinema-stage.transitioning .scene-inside,.cinema-stage.transitioning .scene-room,.cinema-stage.transitioning .scene-neighborhood{animation:scene-reveal .9s both}
 @keyframes scene-reveal{from{opacity:0;transform:scale(1.12);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 @media(max-width:700px){.cinematic-world{padding:75px 0}.cinema-stage{height:760px;width:calc(100% - 20px);border-radius:18px}.scene-copy{left:7%;top:8%;max-width:80%}.scene-copy h3{font-size:38px}.cinema-house{right:3%;bottom:6%;width:92%;height:57%}.house-number{top:56%;right:5%;font-size:17px}.scene-inside,.scene-room,.scene-neighborhood{padding:8% 6%}.interior-copy h3,.neighborhood-copy h3{font-size:36px}.interior-rooms{grid-template-columns:1fr;gap:9px;margin-top:24px}.interior-room{min-height:125px;padding:15px}.room-icon{font-size:26px}.interior-room b{font-size:21px;margin:6px 0 3px}.interior-room i{margin-top:8px}.room-showcase{position:relative;top:auto;right:auto;width:100%;height:230px;margin-top:28px}.scene-room h3{font-size:39px;margin-top:15px}.scene-room>p{font-size:12px}.property-row{height:220px;gap:6px;margin-top:20px}.property-home{height:150px}.property-home:nth-child(2){height:175px}.property-home:nth-child(3){height:160px}.property-home strong{font-size:12px}.property-home small{font-size:7px}.property-caption{top:auto;bottom:75px;left:6%;right:6%;width:auto;padding:12px}.property-caption h4{font-size:19px;margin:5px 0}.property-caption p{font-size:10px;margin:4px 0}.cinema-back{bottom:17px;left:6%;padding:10px 14px}.cinema-progress{bottom:23px;right:15px}}
+
+/* Full-viewport real-time 3D environment replaces the former hero artwork */
+.lux-hero.three-world{height:100svh;min-height:680px;background:#080a0b;isolation:isolate}
+#shopglow3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2;touch-action:pan-y}
+.three-vignette{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#050708c9 0%,#05070865 38%,transparent 72%),linear-gradient(0deg,#050708bd,transparent 34%,#05070855)}
+.three-overlay{position:absolute;inset:0;pointer-events:none}
+.three-overlay button{pointer-events:auto;cursor:pointer}
+.three-intro{position:absolute;left:max(7vw,28px);top:28%;max-width:470px;pointer-events:auto;transition:opacity .7s,transform .7s}
+.three-intro>span,.three-room-menu>span,.three-room-info>span,.three-property-info>span{font-size:9px;letter-spacing:4px;color:#e0bd77}
+.three-intro h1{font:500 clamp(42px,6vw,78px)/1.02 'Playfair Display',Georgia,serif;color:#f8edda;margin:18px 0}
+.three-intro h1 em{font-style:normal;color:#d9b76e}
+.three-intro p,.three-room-menu p,.three-room-info p,.three-property-info p{color:#d0c4ae;font-size:13px;line-height:1.8}
+#threeEnter{margin-top:22px;padding:16px 23px;border:1px solid #e0bd77;background:#d8b56b;color:#17120a;border-radius:99px;font:600 10px 'DM Sans';letter-spacing:1.5px}
+#threeEnter b{margin-left:25px}
+.three-brand-mark{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);font:500 clamp(35px,7vw,90px)/1 'Playfair Display';letter-spacing:8px;color:#f4e8cd;text-shadow:0 0 32px #d8b56b55;pointer-events:none;white-space:nowrap;transition:opacity .5s}
+.three-brand-mark small{display:block;text-align:center;font:9px 'DM Sans';letter-spacing:5px;color:#d8bd83;margin-top:13px}
+.three-scroll-cue{position:absolute;bottom:0;right:7%;display:flex;align-items:center;gap:15px;writing-mode:vertical-rl;font:9px 'DM Sans';letter-spacing:3px;color:#e6d8bd}
+.three-scroll-cue i{width:1px;height:54px;background:#d8b56b}
+.three-room-menu,.three-room-info,.three-property-info{position:absolute;left:max(7vw,28px);top:18%;width:min(430px,86vw);padding:25px;border:1px solid #d8b56b66;border-radius:18px;background:#0a0c0c9c;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0008;pointer-events:auto;animation:threePanelIn .7s both}
+.three-room-menu h2,.three-room-info h2,.three-property-info h2{font:500 clamp(30px,4vw,48px) 'Playfair Display';color:#f7ebd5;margin:12px 0}
+.three-room-menu>div,.three-property-info>div{display:grid;gap:9px;margin-top:20px}
+.three-room-menu>div button,.three-property-info>div button{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:15px 17px;border:1px solid #d8b56b55;border-radius:10px;background:#ffffff0c;color:#f3e6ce;font:14px 'DM Sans';transition:.25s}
+.three-room-menu>div button:hover,.three-property-info>div button:hover{background:#d8b56b22;border-color:#d8b56b}
+.three-room-menu>div b{color:#d8b56b}
+.three-secondary{margin-top:22px;border:1px solid #d8b56b77;border-radius:99px;background:#ffffff0b;color:#f1dfbc;padding:12px 18px;font-size:11px}
+.three-room-info{top:auto;bottom:15%;max-width:400px}
+.three-property-info{top:15%;left:auto;right:6%;width:min(380px,88vw)}
+@keyframes threePanelIn{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:700px){.lux-hero.three-world{min-height:720px}.three-intro{top:18%;left:25px;right:25px}.three-intro h1{font-size:48px}.three-brand-mark{bottom:12%;font-size:42px;letter-spacing:4px}.three-brand-mark small{font-size:8px;letter-spacing:3px}.three-room-menu,.three-room-info{left:16px;top:14%;width:calc(100% - 32px);padding:19px}.three-room-info{top:auto;bottom:14%}.three-property-info{top:12%;right:16px;width:calc(100% - 32px);padding:19px}.three-scroll-cue{right:16px;font-size:8px}}
 </style><link rel="preload" as="image" href="/Shopglow/assets/shopglow-portrait.webp">
 </head>
 <body>
 <header class="lux-header"><div class="lux-nav"><a class="lux-brand" href="/Shopglow/" aria-label="ShopGlow home"><span class="lux-mark">S</span><span class="lux-brand-copy"><span class="lux-name">ShopGlow</span><span class="lux-sub">DIGITAL STUDIO</span></span></a><a class="lux-menu" href="#work" aria-label="Explore portfolio"><span></span><span></span><span></span></a></div></header>
-<main><section class="lux-hero"><div class="lux-hero-image" role="img" aria-label="ShopGlow original portrait artwork"></div><div class="lux-shade"></div><div class="lux-scroll"><span>SCROLL</span><i></i></div><a class="lux-hero-caption" href="#work"><span class="glow-word" aria-label="ShopGlow"><i>S</i><i>h</i><i>o</i><i>p</i><i>G</i><i>l</i><i>o</i><i>w</i></span><small>A CURATED COLLECTION OF DIGITAL EXPERIENCES</small></a></section><section class="world cinematic-world" id="world">
- <div class="cinema-heading"><span class="world-kicker">SHOPGLOW PRESENTS</span><h2>Enter a world<br><em>built for business.</em></h2><p>Start at the house. Explore the stores inside. Then step outside into real estate.</p></div>
- <div class="cinema-stage" id="cinemaStage" data-scene="outside">
-  <div class="cinema-sky"></div><div class="cinema-ground"></div>
-  <div class="scene-outside">
-   <div class="scene-copy"><span>SCENE 01 · THE HOUSE</span><h3>Welcome to<br>ShopGlow House.</h3><p>A home for brands, ideas, and experiences.</p><button class="cinema-btn" id="enterHouse">Enter the house <b>↗</b></button></div>
-   <div class="cinema-house"><div class="cinema-roof"></div><div class="cinema-building"><div class="building-window left"></div><div class="building-window right"></div><div class="building-door"><span>SHOPGLOW</span></div><div class="building-light"></div></div><div class="house-step"></div></div>
-   <span class="house-number">5759</span>
-  </div>
-  <div class="scene-inside" hidden>
-   <div class="interior-copy"><span>SCENE 02 · INSIDE THE HOUSE</span><h3>Choose your<br>next destination.</h3><p>Walk through the rooms. Each one represents a different business experience.</p></div>
-   <div class="interior-rooms">
-    <button class="interior-room fashion-room" data-enter-room="fashion"><span class="room-icon">✦</span><b>Fashion room</b><small>Clothing &amp; lifestyle</small><i>Enter room ↗</i></button>
-    <button class="interior-room coffee-room" data-enter-room="coffee"><span class="room-icon">♨</span><b>Coffee room</b><small>Café &amp; hospitality</small><i>Enter room ↗</i></button>
-    <button class="interior-room tech-room" data-enter-room="tech"><span class="room-icon">⌘</span><b>Technology room</b><small>Electronics &amp; gadgets</small><i>Enter room ↗</i></button>
-   </div>
-   <button class="cinema-back" id="leaveHouse">← Exit the house</button>
-  </div>
-  <div class="scene-room" hidden>
-   <span class="room-scene-kicker" id="roomKicker">SHOPGLOW · FASHION</span><h3 id="roomTitle">The fashion room</h3><p id="roomDescription">A complete clothing storefront experience.</p>
-   <div class="room-showcase" id="roomShowcase"><span>COLLECTION 01</span><strong>Designed to<br>stand out.</strong><small>PRODUCTS · COLLECTIONS · CHECKOUT</small></div>
-   <button class="cinema-back" id="backInside">← Back to the house</button>
-  </div>
-  <div class="scene-neighborhood" hidden>
-   <div class="neighborhood-copy"><span>SCENE 03 · BEYOND THE HOUSE</span><h3>Explore the<br>neighborhood.</h3><p>Now discover the property experiences around us.</p></div>
-   <div class="property-row">
-    <button class="property-home active" data-property="villa"><span class="property-roof"></span><span class="property-body"><i></i><i></i><b></b></span><strong>Modern villa</strong><small>Residential</small></button>
-    <button class="property-home" data-property="apartments"><span class="property-roof"></span><span class="property-body"><i></i><i></i><b></b></span><strong>City residences</strong><small>Apartments</small></button>
-    <button class="property-home" data-property="estate"><span class="property-roof"></span><span class="property-body"><i></i><i></i><b></b></span><strong>Garden estate</strong><small>Luxury homes</small></button>
-   </div>
-   <div class="property-caption" id="propertyCaption"><span>PROPERTY COLLECTION / 01</span><h4>Modern villa</h4><p>A contemporary property showcase with rich imagery, details, and inquiry journeys.</p></div>
-   <button class="cinema-back" id="returnHouse">← Return to ShopGlow House</button>
-  </div>
-  <div class="cinema-progress"><i class="active"></i><i></i><i></i></div>
+<main><section class="lux-hero three-world" id="experience" aria-label="Interactive 3D ShopGlow world">
+ <canvas id="shopglow3d" aria-label="3D interactive house and neighborhood"></canvas>
+ <div class="three-vignette"></div>
+ <div class="three-overlay">
+  <div class="three-intro" id="threeIntro"><span>SHOPGLOW · DIGITAL WORLDS</span><h1>Enter the<br><em>world of brands.</em></h1><p>A 3D journey through the industries we build for.</p><button id="threeEnter">ENTER THE HOUSE <b>↗</b></button></div>
+  <div class="three-room-menu" id="threeRoomMenu" hidden><span>INSIDE SHOPGLOW HOUSE</span><h2>Choose a room</h2><p>Explore the worlds behind each brand.</p><div><button data-room="fashion">Fashion &amp; Clothing <b>↗</b></button><button data-room="coffee">Coffee &amp; Café <b>↗</b></button><button data-room="tech">Technology <b>↗</b></button></div><button class="three-secondary" id="threeExit">← Exit the house</button></div>
+  <div class="three-room-info" id="threeRoomInfo" hidden><span id="threeRoomLabel">SHOPGLOW / FASHION</span><h2 id="threeRoomTitle">Fashion room</h2><p id="threeRoomText">Clothing and lifestyle storefronts.</p><button class="three-secondary" id="threeBackRooms">← Back to rooms</button></div>
+  <div class="three-property-info" id="threePropertyInfo" hidden><span>THE NEIGHBORHOOD</span><h2>Real estate experiences</h2><p>Explore residential properties beyond the house.</p><div><button data-property3d="villa">Modern villa</button><button data-property3d="apartments">City residences</button><button data-property3d="estate">Garden estate</button></div><button class="three-secondary" id="threeReturn">← Return to the house</button></div>
  </div>
- <div class="world-hint"><i></i> AN INTERACTIVE JOURNEY · SELECT TO EXPLORE</div>
+ <div class="three-brand-mark">SHOPGLOW <small>STORES &amp; BRANDING</small></div>
+ <div class="three-scroll-cue"><span>SCROLL TO EXPLORE</span><i></i></div>
 </section>
 <section class="section" id="work"><div class="wrap"><div class="section-head"><span class="eyebrow">The collection</span><h2>Selected <span>work.</span></h2><p>Explore stores and projects by creator or category.</p></div>
 <div class="controls"><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"><select id="owner" aria-label="Filter by creator"><option value="">All creators</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option></select><select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Clothing</option><option>Fashion</option><option>Fashion & Lifestyle</option><option>Beauty</option><option>Sports & Fitness</option><option>Lifestyle</option><option>Home & Lifestyle</option><option>E-commerce</option><option>Beauty & Fashion</option><option>Digital & Business</option><option>Education & Institutions</option><option>Organizations</option><option>Travel & Tourism</option><option>Home Appliances</option><option>Wellness & Lifestyle</option><option>Food & Cooking</option></select></div><div class="grid" id="projects"></div></div></section></main>
@@ -294,4 +298,57 @@ function render(){const q=$("search").value.toLowerCase().trim(),owner=$("owner"
  document.querySelectorAll('[data-property]').forEach(btn=>btn.onclick=()=>{document.querySelectorAll('[data-property]').forEach(x=>x.classList.toggle('active',x===btn));const d=properties[btn.dataset.property];document.querySelector('#propertyCaption span').textContent=d[0];document.querySelector('#propertyCaption h4').textContent=d[1];document.querySelector('#propertyCaption p').textContent=d[2];});
 })();
 </script>
-</body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+<script>
+(()=>{const canvas=document.getElementById('shopglow3d');if(!canvas||!window.THREE)return;
+const T=THREE,scene=new T.Scene();scene.background=new T.Color(0x101417);scene.fog=new T.FogExp2(0x101417,.018);
+const camera=new T.PerspectiveCamera(48,1,.1,180);camera.position.set(9,5,14);
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.outputColorSpace=T.SRGBColorSpace;
+scene.add(new T.HemisphereLight(0xb8c6d6,0x302316,2));
+const key=new T.DirectionalLight(0xffd99a,3.2);key.position.set(-6,12,8);key.castShadow=true;scene.add(key);
+const warm=new T.PointLight(0xe5a94e,32,24);warm.position.set(1,4,3);scene.add(warm);
+const mat=(c,r=.7,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const gold=mat(0xb28b4b,.32,.65),dark=mat(0x252523,.75),wall=mat(0x777064,.88),glass=new T.MeshPhysicalMaterial({color:0x78919a,metalness:.2,roughness:.12,transparent:true,opacity:.42});
+const floor=new T.Mesh(new T.PlaneGeometry(120,120),mat(0x24231f));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+const house=new T.Group();scene.add(house);
+function box(parent,w,h,d,x,y,z,material){const o=new T.Mesh(new T.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function roof(parent,w,h,d,x,y,z){const g=new T.Group();g.position.set(x,y,z);const a=new T.Mesh(new T.BoxGeometry(w/2,.22,d),dark);a.position.set(-w/4,h/4,0);a.rotation.z=-.58;g.add(a);const b=new T.Mesh(new T.BoxGeometry(w/2,.22,d),dark);b.position.set(w/4,h/4,0);b.rotation.z=.58;g.add(b);parent.add(g)}
+// Architectural facade, pitched roof, framed windows and recessed entrance.
+box(house,9,5.6,5,0,2.8,0,wall);roof(house,10,3.5,5.8,0,5.55,0);
+for(const x of [-3,3]){box(house,1.8,2.1,.12,x,3.2,2.57,gold);box(house,1.48,1.78,.08,x,3.2,2.67,glass);box(house,.07,1.8,.1,x,3.2,2.73,gold);box(house,1.5,.07,.1,x,3.2,2.73,gold)}
+box(house,1.55,3.1,.22,.15,1.55,2.62,dark);box(house,1.25,2.8,.12,.15,1.55,2.77,gold);box(house,1.12,2.62,.1,.15,1.55,2.85,mat(0x342719));
+for(let i=-1;i<=1;i++){box(house,.05,2.7,.04,.15+i*.36,1.55,2.92,gold)}
+box(house,2.3,.18,1.2,.15,.1,3.1,gold);
+const sign=box(house,2.5,.48,.12,0,6.4,2.1,dark);sign.material=gold;
+for(let i=0;i<4;i++){const p=new T.Mesh(new T.CylinderGeometry(.035,.035,1.8,8),gold);p.position.set(-4.3+i*2.85,1,2.8);house.add(p)}
+// Exterior landscaping.
+for(let i=0;i<12;i++){const x=(i%6-2.5)*2.5,z= i<6?5.5:-5.5;const trunk=new T.Mesh(new T.CylinderGeometry(.12,.18,1.3,7),mat(0x493625));trunk.position.set(x,.65,z);scene.add(trunk);const crown=new T.Mesh(new T.SphereGeometry(.8,9,7),mat(i%2?0x33463a:0x46513c));crown.position.set(x,1.75,z);crown.scale.y=1.2;scene.add(crown)}
+// Interior: open-plan rooms, warm lighting, furnishings, coffee counter and clothing rails.
+const interior=new T.Group();scene.add(interior);box(interior,12,.2,10,0,0,0,mat(0x756653));box(interior,12,5,.2,0,2.5,-5,wall);box(interior,.2,5,10,-6,2.5,0,wall);box(interior,.2,5,10,6,2.5,0,wall);
+for(const x of [-3,1])box(interior,.12,3.5,4,x,1.75,-1.2,gold);
+const rail=box(interior,3,.12,.12,-3,3.1,-.2,gold);for(let i=0;i<6;i++){const hanger= new T.Mesh(new T.TorusGeometry(.2,.035,6,12,Math.PI),gold);hanger.position.set(-4.1+i*.42,2.55,-.2);interior.add(hanger);box(interior,.42,1.1,.12,-4.1+i*.42,1.85,-.2,mat([0x8b5c4c,0x354b58,0x9d8a68,0x4e5143][i%4]))}
+box(interior,3.4,1,.9,2,1.05,-2.2,mat(0x4a3423));box(interior,3.6,.12,1,2,1.62,-2.2,gold);
+for(let i=0;i<3;i++){const cup=new T.Mesh(new T.CylinderGeometry(.16,.13,.35,16),mat(0xd9d0bd));cup.position.set(1+i*.8,1.85,-2.2);interior.add(cup)}
+for(let i=0;i<3;i++){const lamp=new T.PointLight(0xffc879,7,8);lamp.position.set(-4+i*4,4,1);interior.add(lamp)}
+// A small street of distinct properties beyond the main house.
+const neighborhood=new T.Group();scene.add(neighborhood);
+function property(x,z,w,h,colour,style){const g=new T.Group();g.position.set(x,0,z);box(g,w,h,w*.75,0,h/2,0,mat(colour));roof(g,w+1,h*.45,w*.8,0,h,0);for(let n=-1;n<=1;n+=2){box(g,w*.22,h*.25,.08,n*w*.22,h*.55,w*.38,glass);box(g,.05,h*.28,.1,n*w*.22,h*.55,w*.43,gold)}box(g,w*.18,h*.48,.12,0,h*.24,w*.39,dark);neighborhood.add(g)}
+property(-9,-1,5,4.8,0x8b8170);property(0,-5,6,6,0x777e80);property(9,-1,5,4.3,0x9b886e);
+const stars=new T.Group();for(let i=0;i<140;i++){const dot=new T.Mesh(new T.SphereGeometry(.025,5,5),mat(0xe5cf9e));dot.position.set((Math.random()-.5)*70,3+Math.random()*18,(Math.random()-.5)*65);stars.add(dot)}scene.add(stars);
+let mode='outside',targetPos=new T.Vector3(9,5,14),targetLook=new T.Vector3(0,2,0),desiredPos=targetPos.clone(),desiredLook=targetLook.clone();
+const panels=['threeIntro','threeRoomMenu','threeRoomInfo','threePropertyInfo'].map(id=>document.getElementById(id));
+function panel(id){panels.forEach(p=>p.hidden=p.id!==id)}
+function travel(m,pos,look){mode=m;desiredPos.copy(pos);desiredLook.copy(look);panel(m==='outside'?'threeIntro':m==='inside'?'threeRoomMenu':m==='room'?'threeRoomInfo':'threePropertyInfo');document.querySelector('.three-brand-mark').style.opacity=m==='outside'?'1':'.0'}
+document.getElementById('threeEnter').onclick=()=>travel('inside',new T.Vector3(0,2.6,7.4),new T.Vector3(0,2,0));
+document.getElementById('threeExit').onclick=()=>travel('neighborhood',new T.Vector3(17,9,21),new T.Vector3(0,2,0));
+document.getElementById('threeReturn').onclick=()=>travel('inside',new T.Vector3(0,2.6,7.4),new T.Vector3(0,2,0));
+document.getElementById('threeBackRooms').onclick=()=>travel('inside',new T.Vector3(0,2.6,7.4),new T.Vector3(0,2,0));
+const roomData={fashion:['SHOPGLOW / FASHION','Fashion & clothing','A walk-through clothing boutique with rails, collections, and product displays.'],coffee:['SHOPGLOW / COFFEE','Coffee & café','A warm café interior with a service counter, coffee bar, and seating.'],tech:['SHOPGLOW / TECHNOLOGY','Technology room','A modern showroom for devices, accessories, and digital products.']};
+document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>{const d=roomData[b.dataset.room];document.getElementById('threeRoomLabel').textContent=d[0];document.getElementById('threeRoomTitle').textContent=d[1];document.getElementById('threeRoomText').textContent=d[2];travel('room',new T.Vector3(b.dataset.room==='fashion'?-3: b.dataset.room==='coffee'?3:0,2.2,3.5),new T.Vector3(b.dataset.room==='fashion'?-3:b.dataset.room==='coffee'?3:0,1.8,-1));});
+const propertyData={villa:[new T.Vector3(-9,3,5),'Modern villa'],apartments:[new T.Vector3(0,3,-5),'City residences'],estate:[new T.Vector3(9,3,5),'Garden estate']};
+document.querySelectorAll('[data-property3d]').forEach(b=>b.onclick=()=>{const d=propertyData[b.dataset.property3d];desiredLook.copy(d[0]);desiredPos.copy(d[0].clone().add(new T.Vector3(7,4,9)));document.getElementById('threePropertyInfo').querySelector('h2').textContent=d[1]});
+let dragging=false,px=0,py=0;canvas.addEventListener('pointerdown',e=>{dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>dragging=false);canvas.addEventListener('pointermove',e=>{if(!dragging||mode==='room')return;const dx=e.clientX-px,dy=e.clientY-py;px=e.clientX;py=e.clientY;desiredPos.x-=dx*.018;desiredPos.y=Math.max(1.5,Math.min(13,desiredPos.y+dy*.014));});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}window.addEventListener('resize',resize);resize();
+const clock=new T.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();camera.position.lerp(desiredPos,.035);const look=camera.userData.look||(camera.userData.look=targetLook.clone());look.lerp(desiredLook,.045);camera.lookAt(look);house.position.y=Math.sin(t*.5)*.025;stars.rotation.y=t*.006;renderer.render(scene,camera)}animate();
+})();
+</script></body></html>
