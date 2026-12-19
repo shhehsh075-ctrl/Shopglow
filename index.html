@@ -52,9 +52,8 @@ body{background:#080909;color:#f6f1e8}
 .lux-menu span{width:27px;height:2px;background:#f6f1e8;display:block}
 .lux-menu:hover{border-color:#d8b96e;background:rgba(216,185,110,.09)}
 .lux-hero{height:100svh;min-height:650px;position:relative;overflow:hidden;background:#101112;isolation:isolate}
-.lux-hero-image{position:absolute;inset:0;z-index:-2;overflow:hidden;background:transparent}
-.lux-portrait{position:absolute;width:min(92vw,820px);height:94%;left:50%;top:51%;transform:translate(-50%,-50%);object-fit:contain;object-position:center;display:block;background:transparent;border:0;border-radius:0;outline:0;box-shadow:none;filter:brightness(.82) saturate(.82) contrast(1.04);opacity:.96;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 78% 78% at 50% 48%,#000 48%,rgba(0,0,0,.82) 66%,transparent 100%);mask-image:radial-gradient(ellipse 78% 78% at 50% 48%,#000 48%,rgba(0,0,0,.82) 66%,transparent 100%);animation:portrait-float 9s ease-in-out infinite}
-@keyframes portrait-float{0%,100%{top:51%}50%{top:49.5%}}
+.lux-hero-image{position:absolute;inset:0;z-index:-2;overflow:hidden;background-color:#090d0d;background-image:radial-gradient(ellipse at 50% 45%,rgba(190,153,83,.12),transparent 58%),url("/Shopglow/assets/shopglow-portrait.webp");background-repeat:no-repeat;background-position:center,center 48%;background-size:cover,min(100vw,92vh) auto;opacity:.9;mix-blend-mode:screen;animation:hero-art-float 12s ease-in-out infinite}
+@keyframes hero-art-float{0%,100%{background-position:center,center 48%}50%{background-position:center,center 51%}}
 .lux-shade{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,transparent 28%,rgba(5,7,8,.2) 75%),linear-gradient(180deg,rgba(5,7,8,.76) 0%,rgba(5,7,8,.12) 30%,rgba(5,7,8,.22) 62%,rgba(5,7,8,.88) 100%)}
 .lux-hero-caption{position:absolute;left:max(7vw,40px);bottom:16%;font:400 12px/2 'DM Sans',sans-serif;letter-spacing:4px;color:rgba(255,255,255,.72)}
 .lux-hero-caption b{font-weight:500;color:#d8b96e}
@@ -70,7 +69,7 @@ body{background:#080909;color:#f6f1e8}
 .lux-menu{width:62px;height:62px}
 .lux-menu span{width:24px}
 .lux-hero{min-height:690px}
-.lux-portrait{width:min(100vw,680px);height:86%;top:49%;object-position:center}
+.lux-hero-image{background-size:cover,min(100vw,76vh) auto;background-position:center,center 48%}
 @media(prefers-reduced-motion:reduce){.lux-portrait{animation:none}}
 .lux-hero-caption{left:26px;bottom:17%;font-size:10px;letter-spacing:3px}
 .lux-scroll{gap:18px}
@@ -106,7 +105,7 @@ body{background:#080909;color:#f6f1e8}
 </head>
 <body>
 <header class="lux-header"><div class="lux-nav"><a class="lux-brand" href="/Shopglow/" aria-label="ShopGlow home"><span class="lux-mark">S</span><span class="lux-brand-copy"><span class="lux-name">ShopGlow</span><span class="lux-sub">DIGITAL STUDIO</span></span></a><a class="lux-menu" href="#work" aria-label="Explore portfolio"><span></span><span></span><span></span></a></div></header>
-<main><section class="lux-hero"><div class="lux-hero-image"><img class="lux-portrait" src="/Shopglow/assets/shopglow-portrait.webp" alt="ShopGlow visual identity"></div><div class="lux-shade"></div><div class="lux-scroll"><span>SCROLL</span><i></i></div><a class="lux-hero-caption" href="#work"><span class="glow-word" aria-label="ShopGlow"><i>S</i><i>h</i><i>o</i><i>p</i><i>G</i><i>l</i><i>o</i><i>w</i></span><small>A CURATED COLLECTION OF DIGITAL EXPERIENCES</small></a></section><section class="section" id="work"><div class="wrap"><div class="section-head"><span class="eyebrow">The collection</span><h2>Selected <span>work.</span></h2><p>Explore stores and projects by creator or category.</p></div>
+<main><section class="lux-hero"><div class="lux-hero-image" role="img" aria-label="ShopGlow original portrait artwork"></div><div class="lux-shade"></div><div class="lux-scroll"><span>SCROLL</span><i></i></div><a class="lux-hero-caption" href="#work"><span class="glow-word" aria-label="ShopGlow"><i>S</i><i>h</i><i>o</i><i>p</i><i>G</i><i>l</i><i>o</i><i>w</i></span><small>A CURATED COLLECTION OF DIGITAL EXPERIENCES</small></a></section><section class="section" id="work"><div class="wrap"><div class="section-head"><span class="eyebrow">The collection</span><h2>Selected <span>work.</span></h2><p>Explore stores and projects by creator or category.</p></div>
 <div class="controls"><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"><select id="owner" aria-label="Filter by creator"><option value="">All creators</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option></select><select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Clothing</option><option>Fashion</option><option>Fashion & Lifestyle</option><option>Beauty</option><option>Sports & Fitness</option><option>Lifestyle</option><option>Home & Lifestyle</option><option>E-commerce</option><option>Beauty & Fashion</option><option>Digital & Business</option><option>Education & Institutions</option><option>Organizations</option><option>Travel & Tourism</option><option>Home Appliances</option><option>Wellness & Lifestyle</option><option>Food & Cooking</option></select></div><div class="grid" id="projects"></div></div></section></main>
 <footer class="footer"><div class="wrap footer-row"><a class="brand" href="/Shopglow/"><span class="brand-mark">S</span><span class="brand-name">Shop<span>Glow</span></span></a><span>© <span id="year"></span> ShopGlow · Stores &amp; Branding</span><span>Every project, one clear destination.</span></div></footer>
 <script>
