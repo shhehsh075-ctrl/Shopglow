@@ -17,6 +17,20 @@ header{position:sticky;top:0;z-index:5;background:#f4f3eee8;backdrop-filter:blur
 .cta{padding:0 0 90px}.cta-box{background:var(--blue);color:white;border-radius:25px;padding:52px;display:flex;align-items:center;justify-content:space-between;gap:25px}.cta-box h2{font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.07em;margin:12px 0}.cta-box p{font-size:12px;color:#dce2ff;max-width:420px}.button{display:inline-flex;background:var(--lime);color:var(--ink);border-radius:999px;padding:15px 20px;font-size:12px;font-weight:800;white-space:nowrap}.footer{border-top:1px solid var(--line);padding:30px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer small{font-size:10px;color:#777e88}.footer-links{display:flex;gap:20px;font-size:10px;font-weight:800}
 @media(max-width:760px){.wrap{width:calc(100% - 36px)}.nav{height:70px}nav{gap:13px;font-size:10px}.hero{padding:60px 0 30px}.founder{grid-template-columns:1fr;gap:35px;padding:30px 0 75px}.photo-frame{max-width:420px;margin:auto}.team,.values{padding:70px 0}.team-grid{grid-template-columns:1fr}.team-card{min-height:160px}.team-card h3{margin-top:24px}.values-grid{grid-template-columns:1fr;gap:30px}.cta-box{display:block;padding:32px 25px}.cta-box .button{margin-top:15px}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
 @media(max-width:430px){nav{gap:10px}nav a{font-size:9px}.logo{font-size:19px}.mark{width:32px;height:32px}}
+
+/* Continuous premium light sweep across every image */
+.image-shine{display:block;position:relative;overflow:hidden;isolation:isolate;max-width:100%}
+.image-shine>img{display:block}
+.image-shine::after{content:"";position:absolute;inset:-35% auto -35% -75%;width:48%;pointer-events:none;z-index:3;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.04) 28%,rgba(255,255,255,.34) 49%,rgba(255,255,255,.10) 58%,transparent 100%);transform:skewX(-18deg) translateX(0);animation:shopglowSweep 4.8s ease-in-out infinite}
+.image-shine:nth-of-type(2n)::after{animation-delay:1.25s}
+.image-shine:nth-of-type(3n)::after{animation-delay:2.4s}
+@keyframes shopglowSweep{0%,12%{transform:skewX(-18deg) translateX(0);opacity:0}20%{opacity:1}62%{transform:skewX(-18deg) translateX(430%);opacity:.9}75%,100%{transform:skewX(-18deg) translateX(430%);opacity:0}}
+.about-banner{position:relative}
+.about-banner::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.12) 49%,transparent 62%);background-size:220% 100%;animation:bannerSweep 6s ease-in-out infinite}
+.about-banner>*{position:relative;z-index:2}
+@keyframes bannerSweep{0%,18%{background-position:180% 0}72%,100%{background-position:-30% 0}}
+@media(prefers-reduced-motion:reduce){.image-shine::after,.about-banner::after{animation:none;opacity:0}}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="logo" href="/Shopglow/"><span class="mark">S</span><span>Shop<i>Glow</i></span></a><nav><a href="/Shopglow/">Home</a><a href="#founder">Founder</a><a href="#team">The team</a><a href="#values">Our values</a></nav></div></header>
 <main>
@@ -25,4 +39,23 @@ header{position:sticky;top:0;z-index:5;background:#f4f3eee8;backdrop-filter:blur
 <section class="team" id="team"><div class="wrap"><div class="section-label mono">02 / The people behind the work</div><h2>Small, focused teams.<br><em>Big-picture thinking.</em></h2><p class="team-intro">We work as a collaborative team of independent specialists. The right mix of creative and technical skills comes together around each brief, so every project gets the attention and expertise it needs.</p><div class="team-grid"><article class="team-card"><span class="number mono">01 / CREATIVE</span><h3>Design & experience</h3><p>Visual direction, user journeys, interface design, and the details that make a brand feel consistent and memorable.</p></article><article class="team-card"><span class="number mono">02 / DEVELOPMENT</span><h3>Web & commerce</h3><p>Responsive websites, Shopify storefronts, custom builds, and application interfaces made to work across devices.</p></article><article class="team-card"><span class="number mono">03 / ENGINEERING</span><h3>Systems & technology</h3><p>Backend development, APIs, integrations, and practical systems that connect the experience behind the scenes.</p></article></div></div></section>
 <section class="values" id="values"><div class="wrap values-grid"><div><div class="section-label mono">03 / What guides us</div><h2>Make it useful.<br><em>Make it matter.</em></h2></div><div class="value-list"><div class="value"><strong>Clarity before complexity</strong><p>We start by understanding the real goal, then choose the simplest effective way to reach it.</p></div><div class="value"><strong>Craft in every detail</strong><p>From structure to small interactions, we care about how the whole experience comes together.</p></div><div class="value"><strong>Collaboration over silos</strong><p>Design and technology work better when people share context and solve problems together.</p></div><div class="value"><strong>Built for what comes next</strong><p>We think about maintainability, growth, and the next stage—not only launch day.</p></div></div></div></section>
 <section class="cta"><div class="wrap"><div class="cta-box"><div><span class="mono">Have a project in mind?</span><h2>Let's build it<br>together.</h2><p>Tell us what you want to create. We'll bring the right people and skills around the idea.</p></div><a class="button" href="mailto:hello@shopglow.studio">Start a conversation ↗</a></div></div></section>
-</main><footer class="footer"><div class="wrap footer-row"><a class="logo" href="/Shopglow/"><span class="mark">S</span><span>Shop<i>Glow</i></span></a><small>© 2026 ShopGlow. Digital commerce, thoughtfully made.</small><div class="footer-links"><a href="/Shopglow/">Home</a><a href="#founder">Founder</a><a href="#team">The team</a></div></div></footer></body></html>
+</main><footer class="footer"><div class="wrap footer-row"><a class="logo" href="/Shopglow/"><span class="mark">S</span><span>Shop<i>Glow</i></span></a><small>© 2026 ShopGlow. Digital commerce, thoughtfully made.</small><div class="footer-links"><a href="/Shopglow/">Home</a><a href="#founder">Founder</a><a href="#team">The team</a></div></div></footer><script>
+(function(){
+ function addImageShine(){
+  document.querySelectorAll('img').forEach(function(img){
+   if(img.closest('.image-shine')) return;
+   var wrap=document.createElement('span');
+   wrap.className='image-shine';
+   var cs=getComputedStyle(img);
+   wrap.style.width=img.style.width||cs.width;
+   if(img.style.height) wrap.style.height=img.style.height;
+   if(cs.borderRadius!=='0px') wrap.style.borderRadius=cs.borderRadius;
+   img.parentNode.insertBefore(wrap,img);
+   wrap.appendChild(img);
+  });
+ }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',addImageShine);
+ else addImageShine();
+})();
+</script>
+</body></html>
