@@ -21,10 +21,38 @@ footer{background:#0b142b;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 @media(max-width:760px){.wrap{width:calc(100% - 34px)}.nav{height:68px}nav{gap:15px;font-size:10px}.nav .btn{display:none}.hero{padding:72px 0 55px}.section{padding:55px 0}.package{grid-template-columns:1fr}.features{grid-template-columns:1fr}.service-grid{grid-template-columns:1fr}.service{min-height:0}.steps{grid-template-columns:1fr 1fr}.cta-box{display:block;padding:30px 25px}.cta-box .btn{margin-top:12px}.foot{align-items:flex-start;flex-direction:column}.footlinks{flex-wrap:wrap}}
 @media(max-width:390px){.brand{font-size:21px}nav{gap:10px}nav a{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.image-shine:after{animation:none;display:none}}
+
+/* Integrated portfolio section */
+#portfolio-section{--panel:#fff;--text:var(--navy);--muted:var(--muted);--green:var(--gold);--line:var(--line);color:var(--navy);scroll-margin-top:90px}
+#portfolio-section .section-head{text-align:center;max-width:700px;margin:0 auto 30px}
+#portfolio-section .kicker{color:var(--gold);font:500 10px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+#portfolio-section .section-head h2{font:400 clamp(34px,5vw,52px)/1.08 Georgia,serif;margin:10px 0;letter-spacing:-.04em}
+#portfolio-section .section-head p{font-size:13px;color:var(--muted)}
+#portfolio-section .sgp-controls{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin:0 0 24px}
+#portfolio-section .sgp-controls input,#portfolio-section .sgp-controls select{width:100%;min-width:0;min-height:50px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--navy);font:600 12px Manrope,sans-serif;padding:0 42px 0 14px;outline:none}
+#portfolio-section .sgp-controls input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23c9a45a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 14px center}
+#portfolio-section .sgp-controls select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23c9a45a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:right 14px center}
+#portfolio-section .sgp-controls input:focus,#portfolio-section .sgp-controls select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c9a45a20}
+#portfolio-section .sgp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#portfolio-section .sgp-card{min-width:0;padding:23px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 12px 35px #101d3b08;transition:transform .2s,border-color .2s}
+#portfolio-section .sgp-card:hover{transform:translateY(-4px);border-color:#c9a45a88}
+#portfolio-section .sgp-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#portfolio-section .sgp-store-icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:#c9a45a18;border:1px solid #c9a45a40;font-size:26px}
+#portfolio-section .sgp-type{font:500 9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#98753a;border:1px solid #c9a45a55;padding:5px 10px;border-radius:30px}
+#portfolio-section .sgp-meta{font:500 9px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8a9099;margin-bottom:7px}
+#portfolio-section .sgp-card h3{font-size:17px;margin:0 0 8px;color:var(--navy)}
+#portfolio-section .sgp-desc{font-size:11px;color:var(--muted);min-height:42px;margin:0 0 18px}
+#portfolio-section .sgp-visit{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #c9a45a66;border-radius:10px;color:#98753a;font-size:11px;font-weight:800;transition:.2s}
+#portfolio-section .sgp-visit svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#portfolio-section .sgp-visit:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+#portfolio-section .sgp-note{font-size:10px;color:#858b95;text-align:center;margin:20px 0 0}
+.nav-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.nav-link{display:inline-flex;align-items:center;gap:8px}.nav-link:hover{color:var(--gold)}.btn-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){#portfolio-section .sgp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#portfolio-section .sgp-controls{grid-template-columns:1fr}.nav{gap:12px}nav{gap:13px}.nav-link{gap:5px;font-size:10px}.nav-icon{width:15px;height:15px}}
+@media(max-width:430px){#portfolio-section .sgp-grid{grid-template-columns:1fr}.brand{font-size:20px}nav{gap:9px}.nav-link{font-size:9px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html">Shop<b>Glow</b></a><nav><a class="active" href="index.html">Products</a><a href="about.html">About Us</a></nav><a class="btn" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project.">Start a project ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html">Shop<b>Glow</b></a><nav aria-label="Main navigation"><a class="nav-link active" href="index.html" aria-label="Products" title="Products"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9h18M8 4v5m8-5v5M8 14h3m2 0h3m-8 3h3"/></svg><span>Products</span></a><a class="nav-link" href="#portfolio-section" aria-label="Portfolio" title="Portfolio"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4V2h8v2M3 10h18"/></svg><span>Portfolio</span></a><a class="nav-link" href="about.html" aria-label="About Us" title="About Us"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg><span>About Us</span></a></nav><a class="btn" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project."><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.2c.6 2.2 2.1 3.7 4.3 4.3l1.2-1.2 2 .9c-.1 1.1-.9 2-2 2-3.8-.2-7.2-3.6-7.4-7.4 0-1.1.9-1.9 2-2l.9 2z"/></svg><span>Start a project</span></a></div></header>
 <main>
 <section class="hero wrap"><div class="mono eyebrow">DIGITAL COMMERCE FOR FASHION BRANDS</div><h1>Build a store your brand <em>deserves.</em></h1><p>From a polished Shopify storefront to custom digital products, ShopGlow brings design and development together to help fashion brands move forward online.</p><div class="hero-actions"><a class="btn gold" href="#packages">Explore packages ↓</a><a class="btn" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project.">Talk about your project ↗</a></div></section>
 <section class="section wrap" id="packages"><div class="section-head"><div><div class="mono">01 / Start with the essentials</div><h2>Store launch package</h2></div><span class="rule"></span></div>
@@ -34,7 +62,54 @@ footer{background:#0b142b;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 <article class="service"><div class="symbol">▤</div><h3>Apps & digital products</h3><p>Mobile apps, customer-facing tools, and digital products designed to extend your brand experience.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project.">Custom quote ↗</a></article>
 <article class="service"><div class="symbol">⟷</div><h3>Backend & integrations</h3><p>APIs, dashboards, automations, and connected systems that support your operations.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project.">Custom quote ↗</a></article>
 </div></section>
-<section class="section wrap"><div class="process"><div class="mono">03 / How we work</div><h2>From first conversation<br>to a confident launch.</h2><div class="steps"><div class="step"><b>01</b><h3>Discover</h3><p>We learn about your brand, goals, and requirements.</p></div><div class="step"><b>02</b><h3>Plan</h3><p>We agree on the scope, direction, and project details.</p></div><div class="step"><b>03</b><h3>Build</h3><p>Design and development come together around your brief.</p></div><div class="step"><b>04</b><h3>Handover</h3><p>We test the experience and prepare it for launch.</p></div></div></div></section>
+<main><section class="section" id="portfolio-section"><div class="wrap">
+<div class="section-head"><span class="kicker">OUR WORK</span><h2>Selected work</h2><p>Explore selected stores and digital projects.</p></div>
+<div class="sgp-controls">
+<input id="sgp-search" type="search" placeholder="Search stores or categories..." aria-label="Search stores or categories">
+<select id="sgp-owner" aria-label="Filter by creator"><option value="">All Creators</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option><option>Amira El Shoura</option></select>
+<select id="sgp-category" aria-label="Filter by category"><option value="">All Categories</option><option value="Clothing">Clothing</option><option value="Real Estate">Real Estate</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Sports & Fitness">Sports & Fitness</option><option value="Lifestyle">Lifestyle</option><option value="Home & Lifestyle">Home & Lifestyle</option><option value="E-commerce">E-commerce</option><option value="Beauty & Fashion">Beauty & Fashion</option><option value="Digital & Business">Digital & Business</option><option value="Fashion & Lifestyle">Fashion & Lifestyle</option><option value="Education & Institutions">Education & Institutions</option><option value="Organizations">Organizations</option><option value="Travel & Tourism">Travel & Tourism</option><option value="Home Appliances">Home Appliances</option><option value="Wellness & Lifestyle">Wellness & Lifestyle</option><option value="Food & Cooking">Food & Cooking</option></select>
+</div>
+<div class="sgp-grid" id="sgp-grid"></div>
+<p class="sgp-note">Select a project to open it in a new tab.</p>
+</div></section>
+</main><section class="section wrap"><div class="process"><div class="mono">03 / How we work</div><h2>From first conversation<br>to a confident launch.</h2><div class="steps"><div class="step"><b>01</b><h3>Discover</h3><p>We learn about your brand, goals, and requirements.</p></div><div class="step"><b>02</b><h3>Plan</h3><p>We agree on the scope, direction, and project details.</p></div><div class="step"><b>03</b><h3>Build</h3><p>Design and development come together around your brief.</p></div><div class="step"><b>04</b><h3>Handover</h3><p>We test the experience and prepare it for launch.</p></div></div></div></section>
 <section class="cta wrap"><div class="cta-box"><div><div class="mono">HAVE A PROJECT IN MIND?</div><h2>Let's build something<br>worth coming back to.</h2><p>Share a little about your fashion brand and what you want to create. We'll take it from there.</p></div><a class="btn gold" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20building%20an%20online%20store%20for%20my%20fashion%20brand.%20I%27d%20like%20to%20discuss%20my%20project.">Start a project on WhatsApp ↗</a></div></section>
 </main><footer><div class="wrap foot"><a class="brand" href="index.html">Shop<b>Glow</b></a><small>© 2026 ShopGlow. Digital experiences, thoughtfully made.</small><div class="footlinks"><a href="index.html">Products</a><a href="about.html">About Us</a></div></div></footer>
+<script>
+(()=>{
+const items=[
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"https://zone-hoodie-showcase.vercel.app/",desc:"A fashion and hoodie showcase featured in our portfolio."},
+{name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
+{name:"2T-Boutique",owner:"Mohamed Ataa",category:"Fashion",type:"store",url:"https://2t-boutique.com/",desc:"A fashion boutique e-commerce store."},
+{name:"By Nadines",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A fashion brand project featured in our portfolio."},
+{name:"Trendy You 55",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A fashion project in the creator's portfolio; the link opens the portfolio page."},
+{name:"Nathalie",owner:"Abdullah Hussein",category:"Fashion & Lifestyle",type:"portfolio",url:"https://nathalie.com/",desc:"A project from Abdullah Hussein's portfolio."},
+{name:"Alrashudi",owner:"Osama Fares",category:"Real Estate",type:"portfolio",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
+{name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",category:"Beauty",type:"store",url:"https://missprettycosmetics.com/",desc:"A cosmetics and beauty store."},
+{name:"Nebri Fit",owner:"Mohamed Ataa",category:"Sports & Fitness",type:"portfolio",url:"https://omarataa.com/",desc:"A fitness and sportswear project from the designer's portfolio."},
+{name:"Buscar Brand",owner:"Mohamed Ataa",category:"Lifestyle",type:"portfolio",url:"https://omarataa.com/",desc:"A brand project featured in our portfolio."},
+{name:"Awlait",owner:"Mohamed Ataa",category:"Home & Lifestyle",type:"portfolio",url:"https://omarataa.com/",desc:"A project from the designer's portfolio."},
+{name:"Saritaa Store",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://omarataa.com/",desc:"A store design featured in the portfolio; the link opens the creator's portfolio."},
+{name:"Miss J Shop",owner:"Mohamed Ataa",category:"Beauty & Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A store project featured in the portfolio; the link opens the creator's portfolio."},
+{name:"Azurine Eg",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://omarataa.com/",desc:"A store project featured in the portfolio; the link opens the creator's portfolio."},
+{name:"EpicAdv",owner:"Abdullah Hussein",category:"Digital & Business",type:"portfolio",url:"https://epicadv.com/",desc:"A digital project from Abdullah Hussein's portfolio."},
+{name:"Regents College of Business",owner:"Abdullah Hussein",category:"Education & Institutions",type:"portfolio",url:"https://regentsbusiness.edu/",desc:"An educational and institutional website, not a store."},
+{name:"ACCMA",owner:"Abdullah Hussein",category:"Organizations",type:"portfolio",url:"https://accma.org/",desc:"An organization website, not a store."},
+{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"Travel & Tourism",type:"portfolio",url:"https://viamortourism.com/",desc:"A travel and tourism project featured in the portfolio."},
+{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"Home Appliances",type:"concept",url:"https://homeappliances-demo.com/",desc:"A home-appliance store demo presented as a sample project."},
+{name:"Real Sage",owner:"Osama Fares",category:"Wellness & Lifestyle",type:"portfolio",url:"https://real-sage-kappa.vercel.app/",desc:"A store and interface project from Osama Fares's portfolio."},
+{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"Food & Cooking",type:"portfolio",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"A culinary showcase project, not a traditional store."},
+{name:"Lashes20",owner:"Osama Fares",category:"Beauty",type:"portfolio",url:"https://lashes20.com/",desc:"A beauty project from Osama Fares's portfolio; store status requires verification."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+function render(){
+const q=(document.getElementById("sgp-search").value||"").toLowerCase().trim();
+const owner=document.getElementById("sgp-owner").value,cat=document.getElementById("sgp-category").value;
+const list=items.filter(x=>(!owner||x.owner===owner)&&(!cat||x.category===cat)&&(!q||(x.name+" "+x.category+" "+x.owner+" "+x.desc).toLowerCase().includes(q)));
+document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>{const icons={"Fashion":"👗","Beauty":"💄","Sports & Fitness":"🏃","Lifestyle":"✨","Home & Lifestyle":"🏡","E-commerce":"🛍️","Beauty & Fashion":"💎","Digital & Business":"💻","Fashion & Lifestyle":"👜","Education & Institutions":"🎓","Organizations":"🏢","Travel & Tourism":"✈️","Home Appliances":"🏠","Wellness & Lifestyle":"🌿","Food & Cooking":"🍽️","Clothing":"👕","Real Estate":"🏘️"};const icon=icons[x.category]||"🛒";return '<article class="sgp-card"><div class="sgp-card-top"><span class="sgp-store-icon" aria-hidden="true">'+icon+'</span><span class="sgp-type">'+(x.type==="store"?"Store":x.type==="concept"?"Concept":"Project")+'</span></div><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p><a class="sgp-visit" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(x.type==="store"?"Visit Store: ":"View Project: ")+esc(x.name)+'"><span>'+(x.type==="store"?"Visit Store":"View Project")+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></article>'}).join(""):'<p>No matching results.</p>';
+}
+["sgp-search","sgp-owner","sgp-category"].forEach(id=>document.getElementById(id).addEventListener(id==="sgp-search"?"input":"change",render));
+render();
+})();;
+</script>
 </body></html>
