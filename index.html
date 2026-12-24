@@ -45,6 +45,7 @@ footer{background:#0b142b;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 #portfolio-section .sgp-visit{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #c9a45a66;border-radius:10px;color:#98753a;font-size:11px;font-weight:800;transition:.2s}
 #portfolio-section .sgp-visit svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #portfolio-section .sgp-visit:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+#portfolio-section .sgp-unavailable{display:inline-flex;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:#858b95;font-size:10px;font-weight:700;cursor:not-allowed}
 #portfolio-section .sgp-note{font-size:10px;color:#858b95;text-align:center;margin:20px 0 0}
 .nav-icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.nav-link{display:inline-flex;align-items:center;gap:8px}.nav-link:hover{color:var(--gold)}.btn-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){#portfolio-section .sgp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#portfolio-section .sgp-controls{grid-template-columns:1fr}.nav{gap:12px}nav{gap:13px}.nav-link{gap:5px;font-size:10px}.nav-icon{width:15px;height:15px}}
@@ -78,35 +79,35 @@ footer{background:#0b142b;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 <script>
 (()=>{
 const items=[
-{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"https://zone-hoodie-showcase.vercel.app/",desc:"A fashion and hoodie showcase featured in our portfolio."},
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
 {name:"2T-Boutique",owner:"Mohamed Ataa",category:"Fashion",type:"store",url:"https://2t-boutique.com/",desc:"A fashion boutique e-commerce store."},
-{name:"By Nadines",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A fashion brand project featured in our portfolio."},
-{name:"Trendy You 55",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A fashion project in the creator's portfolio; the link opens the portfolio page."},
-{name:"Nathalie",owner:"Abdullah Hussein",category:"Fashion & Lifestyle",type:"portfolio",url:"https://nathalie.com/",desc:"A project from Abdullah Hussein's portfolio."},
+{name:"By Nadines",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://bynadines.com/",desc:"A fashion and cosmetics store."},
+{name:"Trendy You 55",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://trendyyou55.com/",desc:"A makeup and beauty store."},
+{name:"Nathalie",owner:"Abdullah Hussein",category:"Fashion & Lifestyle",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
 {name:"Alrashudi",owner:"Osama Fares",category:"Real Estate",type:"portfolio",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
 {name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",category:"Beauty",type:"store",url:"https://missprettycosmetics.com/",desc:"A cosmetics and beauty store."},
-{name:"Nebri Fit",owner:"Mohamed Ataa",category:"Sports & Fitness",type:"portfolio",url:"https://omarataa.com/",desc:"A fitness and sportswear project from the designer's portfolio."},
-{name:"Buscar Brand",owner:"Mohamed Ataa",category:"Lifestyle",type:"portfolio",url:"https://omarataa.com/",desc:"A brand project featured in our portfolio."},
-{name:"Awlait",owner:"Mohamed Ataa",category:"Home & Lifestyle",type:"portfolio",url:"https://omarataa.com/",desc:"A project from the designer's portfolio."},
-{name:"Saritaa Store",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://omarataa.com/",desc:"A store design featured in the portfolio; the link opens the creator's portfolio."},
-{name:"Miss J Shop",owner:"Mohamed Ataa",category:"Beauty & Fashion",type:"portfolio",url:"https://omarataa.com/",desc:"A store project featured in the portfolio; the link opens the creator's portfolio."},
-{name:"Azurine Eg",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://omarataa.com/",desc:"A store project featured in the portfolio; the link opens the creator's portfolio."},
-{name:"EpicAdv",owner:"Abdullah Hussein",category:"Digital & Business",type:"portfolio",url:"https://epicadv.com/",desc:"A digital project from Abdullah Hussein's portfolio."},
-{name:"Regents College of Business",owner:"Abdullah Hussein",category:"Education & Institutions",type:"portfolio",url:"https://regentsbusiness.edu/",desc:"An educational and institutional website, not a store."},
-{name:"ACCMA",owner:"Abdullah Hussein",category:"Organizations",type:"portfolio",url:"https://accma.org/",desc:"An organization website, not a store."},
-{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"Travel & Tourism",type:"portfolio",url:"https://viamortourism.com/",desc:"A travel and tourism project featured in the portfolio."},
-{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"Home Appliances",type:"concept",url:"https://homeappliances-demo.com/",desc:"A home-appliance store demo presented as a sample project."},
-{name:"Real Sage",owner:"Osama Fares",category:"Wellness & Lifestyle",type:"portfolio",url:"https://real-sage-kappa.vercel.app/",desc:"A store and interface project from Osama Fares's portfolio."},
-{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"Food & Cooking",type:"portfolio",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"A culinary showcase project, not a traditional store."},
-{name:"Lashes20",owner:"Osama Fares",category:"Beauty",type:"portfolio",url:"https://lashes20.com/",desc:"A beauty project from Osama Fares's portfolio; store status requires verification."}
+{name:"Nebri Fit",owner:"Mohamed Ataa",category:"Sports & Fitness",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Buscar Brand",owner:"Mohamed Ataa",category:"Lifestyle",type:"portfolio",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},
+{name:"Awlait",owner:"Mohamed Ataa",category:"Home & Lifestyle",type:"portfolio",url:"https://awlait.com/",desc:"A home and lifestyle store."},
+{name:"Saritaa Store",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Miss J Shop",owner:"Mohamed Ataa",category:"Beauty & Fashion",type:"portfolio",url:"https://miss-j.shop/",desc:"An accessories store."},
+{name:"Azurine Eg",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://azurine-eg.com/",desc:"An accessories store."},
+{name:"EpicAdv",owner:"Abdullah Hussein",category:"Digital & Business",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Regents College of Business",owner:"Abdullah Hussein",category:"Education & Institutions",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"ACCMA",owner:"Abdullah Hussein",category:"Organizations",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"Travel & Tourism",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"Home Appliances",type:"concept",url:"",desc:"Concept project. Preview link is currently unavailable."},
+{name:"Real Sage",owner:"Osama Fares",category:"Wellness & Lifestyle",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"Food & Cooking",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Lashes20",owner:"Osama Fares",category:"Beauty",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function render(){
 const q=(document.getElementById("sgp-search").value||"").toLowerCase().trim();
 const owner=document.getElementById("sgp-owner").value,cat=document.getElementById("sgp-category").value;
 const list=items.filter(x=>(!owner||x.owner===owner)&&(!cat||x.category===cat)&&(!q||(x.name+" "+x.category+" "+x.owner+" "+x.desc).toLowerCase().includes(q)));
-document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>{const icons={"Fashion":"👗","Beauty":"💄","Sports & Fitness":"🏃","Lifestyle":"✨","Home & Lifestyle":"🏡","E-commerce":"🛍️","Beauty & Fashion":"💎","Digital & Business":"💻","Fashion & Lifestyle":"👜","Education & Institutions":"🎓","Organizations":"🏢","Travel & Tourism":"✈️","Home Appliances":"🏠","Wellness & Lifestyle":"🌿","Food & Cooking":"🍽️","Clothing":"👕","Real Estate":"🏘️"};const icon=icons[x.category]||"🛒";return '<article class="sgp-card"><div class="sgp-card-top"><span class="sgp-store-icon" aria-hidden="true">'+icon+'</span><span class="sgp-type">'+(x.type==="store"?"Store":x.type==="concept"?"Concept":"Project")+'</span></div><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p><a class="sgp-visit" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(x.type==="store"?"Visit Store: ":"View Project: ")+esc(x.name)+'"><span>'+(x.type==="store"?"Visit Store":"View Project")+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></article>'}).join(""):'<p>No matching results.</p>';
+document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>{const icons={"Fashion":"👗","Beauty":"💄","Sports & Fitness":"🏃","Lifestyle":"✨","Home & Lifestyle":"🏡","E-commerce":"🛍️","Beauty & Fashion":"💎","Digital & Business":"💻","Fashion & Lifestyle":"👜","Education & Institutions":"🎓","Organizations":"🏢","Travel & Tourism":"✈️","Home Appliances":"🏠","Wellness & Lifestyle":"🌿","Food & Cooking":"🍽️","Clothing":"👕","Real Estate":"🏘️"};const icon=icons[x.category]||"🛒";return '<article class="sgp-card"><div class="sgp-card-top"><span class="sgp-store-icon" aria-hidden="true">'+icon+'</span><span class="sgp-type">'+(x.type==="store"?"Store":x.type==="concept"?"Concept":"Project")+'</span></div><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p>(x.url?'<a class="sgp-visit" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(x.type==="store"?"Visit Store: ":"View Project: ")+esc(x.name)+'"><span>'+(x.type==="store"?"Visit Store":"View Project")+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'<span class="sgp-unavailable">Preview unavailable</span>')</article>'}).join(""):'<p>No matching results.</p>';
 }
 ["sgp-search","sgp-owner","sgp-category"].forEach(id=>document.getElementById(id).addEventListener(id==="sgp-search"?"input":"change",render));
 render();
