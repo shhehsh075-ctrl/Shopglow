@@ -45,6 +45,18 @@ footer{background:#0b2119;color:#fff4df;padding:34px 0}.foot{display:flex;justif
 @media(max-width:560px){.christmas-tree{right:7px;bottom:8px;transform:scale(.76);transform-origin:bottom right}.scroll-reveal{transform:translateY(20px)}}
 @media(prefers-reduced-motion:reduce){.christmas-tree{animation:none}.scroll-reveal{opacity:1;transform:none;transition:none}}
 
+
+/* Rebuilt snowfall + mobile floating navigation */
+.snow-layer{position:fixed!important;inset:0!important;width:100vw;height:100vh;overflow:hidden;pointer-events:none!important;z-index:9999!important;isolation:isolate}
+.real-snowflake{position:absolute;top:-24px;display:block;border-radius:50%;background:rgba(255,255,255,.98);box-shadow:0 0 5px 1px rgba(130,155,170,.55);animation:shopglowSnowFall linear infinite;will-change:transform}
+.real-snowflake:after{content:"";position:absolute;left:50%;top:55%;width:1px;height:180%;background:rgba(255,255,255,.72);transform:translateX(-50%);border-radius:2px}
+@keyframes shopglowSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0)}100%{transform:translate3d(var(--sway),115vh,0) rotate(240deg)}}
+header.is-floating{position:fixed!important;top:9px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(850px,calc(100% - 24px))!important;margin:0!important;padding:6px 11px!important;border-radius:22px!important;z-index:10000!important}
+header.is-floating:before{border:1px solid #e2d5bb!important;border-radius:22px!important;box-shadow:0 14px 38px rgba(16,41,31,.18)!important}
+header.is-floating .nav{height:52px!important}
+@media(max-width:560px){header.is-floating{width:calc(100% - 18px)!important;top:7px!important;padding:5px 9px!important}}
+@media(prefers-reduced-motion:reduce){.real-snowflake{animation-duration:22s!important}}
+
 </style>
 </head>
 <body>
@@ -83,8 +95,39 @@ footer{background:#0b2119;color:#fff4df;padding:34px 0}.foot{display:flex;justif
 </main>
 <footer><div class="wrap foot"><a class="brand" href="index.html"><span class="brand-mark">S</span>Shop<b>Glow</b></a><small>© 2026 ShopGlow. Thoughtfully made for brands with a spark.</small><div class="footlinks"><a href="#packages">Services</a><a href="#portfolio-section">Portfolio</a><a href="about.html">About</a></div></div></footer>
 <script>
-(()=>{const header=document.getElementById("site-header");if(!header)return;let ticking=false;const update=()=>{const y=Math.max(window.scrollY||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);header.classList.toggle("is-floating",y>90);ticking=false;};const onScroll=()=>{if(!ticking){requestAnimationFrame(update);ticking=true;}};window.addEventListener("scroll",onScroll,{passive:true});document.addEventListener("scroll",onScroll,{passive:true});window.addEventListener("pageshow",update);window.addEventListener("resize",update,{passive:true});update();})();
-(()=>{const layer=document.getElementById("snow-layer");if(!layer)return;layer.innerHTML="";const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");canvas.style.cssText="position:fixed;inset:0;width:100vw;height:100vh;display:block;pointer-events:none";layer.appendChild(canvas);const ctx=canvas.getContext("2d",{alpha:true});if(!ctx)return;let w=0,h=0,dpr=1,flakes=[];function makeFlake(initial){return{x:Math.random()*w,y:initial?Math.random()*h:-24,r:1.2+Math.random()*2.1,tail:5+Math.random()*13,speed:1.1+Math.random()*2.8,drift:-.65+Math.random()*1.3,phase:Math.random()*6.28,opacity:.62+Math.random()*.38};}function resize(){dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);flakes=Array.from({length:Math.max(95,Math.round(w*h/6000))},()=>makeFlake(true));}function draw(){ctx.clearRect(0,0,w,h);for(let i=0;i<flakes.length;i++){const p=flakes[i];p.phase+=.018;p.y+=p.speed;p.x+=p.drift+Math.sin(p.phase)*.28;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+1.5,p.y+p.tail);ctx.strokeStyle="rgba(255,255,255,"+p.opacity+")";ctx.lineWidth=p.r;ctx.lineCap="round";ctx.shadowColor="rgba(122,151,168,.95)";ctx.shadowBlur=6;ctx.stroke();ctx.beginPath();ctx.arc(p.x,p.y,Math.max(1,p.r*.72),0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,"+p.opacity+")";ctx.fill();if(p.y>h+24||p.x<-30||p.x>w+30)flakes[i]=makeFlake(false);}ctx.shadowBlur=0;requestAnimationFrame(draw);}resize();window.addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);})();
+(()=> {
+ const header=document.getElementById("site-header");
+ if(!header) return;
+ const update=()=>{
+  const y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+  header.classList.toggle("is-floating",y>70);
+ };
+ window.addEventListener("scroll",update,{passive:true});
+ window.addEventListener("touchmove",update,{passive:true});
+ window.addEventListener("pageshow",update);
+ window.addEventListener("resize",update,{passive:true});
+ update();
+})();
+(()=> {
+ const layer=document.getElementById("snow-layer");
+ if(!layer) return;
+ layer.replaceChildren();
+ const count=window.matchMedia("(max-width: 600px)").matches?54:88;
+ for(let i=0;i<count;i++){
+  const flake=document.createElement("i");
+  flake.className="real-snowflake";
+  const size=2+Math.random()*3.2;
+  const duration=7+Math.random()*11;
+  flake.style.left=(Math.random()*100)+"vw";
+  flake.style.width=size+"px";
+  flake.style.height=(size*2.4)+"px";
+  flake.style.opacity=(.48+Math.random()*.48).toFixed(2);
+  flake.style.animationDuration=duration+"s";
+  flake.style.animationDelay=(-Math.random()*duration)+"s";
+  flake.style.setProperty("--sway",(Math.random()*100-50)+"px");
+  layer.appendChild(flake);
+ }
+})(); 
 const items=[
 {name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
