@@ -80,6 +80,13 @@ footer{background:#0b142b;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 </main><footer><div class="wrap foot"><a class="brand" href="index.html">Shop<b>Glow</b></a><small>© 2026 ShopGlow. Digital experiences, thoughtfully made.</small><div class="footlinks"><a href="index.html">Products</a><a href="about.html">About Us</a></div></div></footer>
 <script>
 (()=>{
+const header=document.querySelector("header");
+const updateHeader=()=>header.classList.toggle("is-floating",window.scrollY>45);
+window.addEventListener("scroll",updateHeader,{passive:true});
+updateHeader();
+})();
+
+(()=>{
 const items=[
 {name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
