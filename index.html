@@ -143,9 +143,9 @@ body[data-holiday-season="off"] .holiday-season{display:none!important}
    <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></label>
    <label>Project type<select name="project" required><option value="">Choose a project type</option><option>Shopify store</option><option>Landing page</option><option>Custom development</option><option>Restaurant website</option><option>Other</option></select></label>
    <label>Project details<textarea name="details" required maxlength="1500" placeholder="A few details about what you want to build..."></textarea></label>
-   <button class="btn contact-submit" type="submit">Send project inquiry ↗</button>
-   <p class="contact-status" id="contact-status" role="status" aria-live="polite">The inquiry form is ready; email delivery will be activated once the ShopGlow inbox is connected.</p>
-   <p class="contact-secondary">Prefer WhatsApp? <a href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Message ShopGlow here</a>.</p>
+   <button class="btn contact-submit" type="submit">Continue to WhatsApp ↗</button>
+   <p class="contact-status" id="contact-status" role="status" aria-live="polite">Your project details will be prepared in WhatsApp so you can review and send them to ShopGlow.</p>
+   <p class="contact-secondary">Need help? <a href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Message ShopGlow here</a>.</p>
   </form>
  </div>
 </dialog>
@@ -164,7 +164,19 @@ body[data-holiday-season="off"] .holiday-season{display:none!important}
  dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
  form.addEventListener('submit',event=>{
   event.preventDefault();
-  status.textContent="Your details are validated, but the receiving email hasn't been connected yet. Please use the WhatsApp link below until the ShopGlow inbox is configured.";
+  if(!form.reportValidity())return;
+  const data=new FormData(form);
+  const labels={name:"Name",email:"Email",project:"Project type",budget:"Budget",message:"Project details",phone:"Phone"};
+  const lines=["Hello ShopGlow! I'd like to discuss a project.",""];
+  for(const [key,value] of data.entries()){
+   const clean=String(value).trim();
+   if(!clean)continue;
+   const label=labels[key]||key.replace(/[-_]/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+   lines.push(label+": "+clean);
+  }
+  const url="https://wa.me/201002656943?text="+encodeURIComponent(lines.join("\\n"));
+  status.textContent="Opening WhatsApp with your project details. Review the message and tap Send.";
+  window.open(url,"_blank","noopener,noreferrer");
  });
 })();
 </script>
