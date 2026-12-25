@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10291f">
 <meta name="description" content="ShopGlow creates thoughtful e-commerce experiences for fashion, beauty, and restaurant brands. A little more magic for your next launch.">
-<title>ShopGlow — Make Your Season Shine</title>
+<title>ShopGlow — Make Your Brand Shine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
@@ -68,12 +68,41 @@ header.is-floating .nav{height:52px!important}
  #site-header.is-floating .nav{height:50px!important}
 }
 
+
+/* Contact form + project terms */
+.package-terms{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:#fbf7ee;color:var(--pine);font-size:11px;line-height:1.8}
+.package-terms strong{display:block;margin-bottom:3px;font-size:11px}
+.payment-policy{margin:22px 0 0;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--white);font-size:12px;color:var(--muted)}
+.payment-policy strong{color:var(--pine)}
+.contact-dialog{width:min(560px,calc(100% - 28px));max-width:none;max-height:min(90vh,800px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--cream);color:var(--ink);box-shadow:0 24px 90px #10291f44}
+.contact-dialog::backdrop{background:#07150dcc;backdrop-filter:blur(5px)}
+.contact-panel{padding:26px}
+.contact-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:18px}
+.contact-head h2{font:500 30px 'Playfair Display',serif;color:var(--pine);margin:5px 0}
+.contact-close{border:1px solid var(--line);background:var(--white);border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--pine)}
+.contact-form{display:grid;gap:12px}
+.contact-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:var(--pine)}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--white);padding:12px 13px;color:var(--ink);font:400 13px 'DM Sans',sans-serif}
+.contact-form textarea{min-height:100px;resize:vertical}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{outline:2px solid #d8b66b80;border-color:var(--gold)}
+.contact-submit{border:0;cursor:pointer}
+.contact-status{font-size:11px;color:var(--muted);min-height:18px;margin:0}
+.contact-secondary{font-size:11px;color:var(--muted);margin:0}
+.contact-secondary a{color:var(--red);font-weight:800}
+body[data-theme="dark"] .package-terms,body[data-theme="dark"] .payment-policy{background:#202d25;border-color:#46564a;color:#c5d0c7}
+body[data-theme="dark"] .package-terms strong,body[data-theme="dark"] .payment-policy strong{color:#e7eee8}
+body[data-theme="dark"] .contact-dialog{background:#111915;border-color:#46564a;color:#edf2ed}
+body[data-theme="dark"] .contact-head h2,body[data-theme="dark"] .contact-form label{color:#e7eee8}
+body[data-theme="dark"] .contact-close,body[data-theme="dark"] .contact-form input,body[data-theme="dark"] .contact-form select,body[data-theme="dark"] .contact-form textarea{background:#202d25;border-color:#46564a;color:#edf2ed}
+body[data-holiday-season="off"] .holiday-season{display:none!important}
+@media(max-width:560px){.contact-panel{padding:21px}.contact-head h2{font-size:26px}}
+
 </style>
 <link rel="stylesheet" href="assets/css/shared.css?v=5">
 </head>
-<body>
-<div class="christmas-tree" aria-hidden="true"><span class="tree-star">✦</span><i class="tree-top"></i><i class="tree-mid"></i><i class="tree-low"></i><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="trunk"></i><span class="tree-label">MERRY CHRISTMAS</span></div>
-<div class="topline">A little holiday magic for your next big launch <span>✦</span> Season's greetings from ShopGlow</div>
+<body data-holiday-season="on">
+<div class="christmas-tree holiday-season" aria-hidden="true"><span class="tree-star">✦</span><i class="tree-top"></i><i class="tree-mid"></i><i class="tree-low"></i><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="trunk"></i><span class="tree-label">MERRY CHRISTMAS</span></div>
+<div class="topline holiday-season">A little holiday magic for your next big launch <span>✦</span> Season's greetings from ShopGlow</div>
 <header id="site-header"><div class="wrap nav">
 <a class="brand" href="index.html"><span class="brand-mark">S</span>Shop<b>Glow</b></a>
 <nav aria-label="Main navigation">
@@ -81,16 +110,16 @@ header.is-floating .nav{height:52px!important}
 <a href="#portfolio-section"><svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4V2h8v2M3 10h18"/></svg><span>Portfolio</span></a>
 <a href="about.html"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 3.5-6 8-6s7.2 2 8 6"/></svg><span>About</span></a>
 <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button></nav>
-<a class="nav-cta" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project."><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5Z"/></svg>Start a project</a>
+<button class="nav-cta open-contact" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg>Start a project</button>
 </div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy">
-<div class="holiday-tag"><i></i> Holiday edition · 2026</div>
-<h1>Make your brand<br>shine <em>this season.</em></h1>
+<div class="holiday-tag holiday-season"><i></i> Holiday edition · 2026</div>
+<h1>Make your brand<br>shine.</h1>
 <p>Thoughtful e-commerce experiences for fashion, beauty, and restaurant brands. We bring your next big idea to life with design and development that feels unmistakably yours.</p>
-<div class="hero-actions"><a class="btn gold" href="#packages">Explore our services ↓</a><a class="btn light" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project.">Let's talk ↗</a></div>
+<div class="hero-actions"><a class="btn gold" href="#packages">Explore our services ↓</a><button class="btn light open-contact" type="button">Let's talk ↗</button></div>
 <div class="hero-note">DESIGN-LED. BRAND-FOCUSED. BUILT TO GROW.</div>
-</div><div class="hero-art hero-portrait-wrap"><img class="hero-portrait scroll-reveal" src="assets/images/christmas-portrait.webp" alt="ShopGlow creator in a festive winter setup at his computer" fetchpriority="high"><div class="portrait-glow" aria-hidden="true"></div></div></div></section>
+</div><div class="hero-art hero-portrait-wrap"><img class="hero-portrait scroll-reveal" src="assets/images/christmas-portrait.webp" alt="ShopGlow creator in a festive winter setup at his computer" fetchpriority="high" decoding="async"><div class="portrait-glow" aria-hidden="true"></div></div></div></section>
 <div class="trust-strip"><div class="wrap trust-inner"><span><b>✦</b> Fashion & apparel</span><span><b>✦</b> Beauty & personal care</span><span><b>✦</b> Restaurants & food</span><span><b>✦</b> Built with purpose</span></div></div>
 <section class="section wrap" id="sectors"><div class="section-head"><div><div class="eyebrow">Our specialties</div><h2 class="serif">Three worlds.<br>One thoughtful approach.</h2></div><p>We focus on the industries we understand best, creating digital experiences shaped around the way each business sells and serves.</p></div><div class="service-grid">
 <article class="service"><div class="symbol">✧</div><h3>Fashion & Apparel</h3><p>Distinctive online stores for clothing, footwear, accessories, and independent fashion labels.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20building%20a%20fashion%20brand.">Explore fashion projects ↗</a></article>
@@ -98,44 +127,78 @@ header.is-floating .nav{height:52px!important}
 <article class="service"><div class="symbol">✳</div><h3>Restaurants & Food</h3><p>Modern digital experiences for restaurants and food brands, from clear menus to online ordering journeys.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20working%20on%20a%20restaurant%20or%20food%20brand.">Explore restaurant projects ↗</a></article>
 </div></section>
 <section class="section wrap" id="packages"><div class="section-head"><div><div class="eyebrow">01 / Shopify</div><h2 class="serif">The essentials, beautifully done.</h2></div><span class="section-index">ONE CLEAR PRICE · NO TIERS</span></div>
-<article class="package"><div><div class="eyebrow">Complete Shopify store setup</div><h3>A ready-to-manage storefront built around your brand.</h3><p class="desc">A complete Shopify setup for brands that want a professionally designed store, carefully organized products, and essential settings prepared for launch.</p><div class="price">$375 <small>/ one-time project price</small></div><ul class="features"><li>Complete Shopify store creation</li><li>Professional storefront design</li><li>Upload of up to 30 products</li><li>Product page setup</li><li>Essential store pages</li><li>Collections, sections, and navigation menus</li><li>Shopping cart setup</li><li>Coupons and discount setup</li><li>Social media account links</li><li>Shipping and payment setup for the target market, where supported</li><li>Store testing before handover</li><li>Store ownership transfer</li><li>14 days of technical support</li></ul><a class="btn" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20the%20Complete%20Shopify%20Store%20Setup%20for%20%24375.">Choose Shopify setup ↗</a><p class="note">Not included: domain, Shopify subscription, paid themes and apps, marketing, advertising, and analytics. Payment-provider and other third-party fees are billed separately.</p></div><aside class="package-aside"><div><div class="eyebrow">Clear scope. One price.</div><h4>Everything essential to get your store ready.</h4><p>We organize the storefront, add your products, configure the core shopping experience, test the setup, and transfer store ownership to you.</p></div><div><div class="eyebrow">Before we start</div><p>You'll provide product names, descriptions, prices, images, brand assets, and the details needed for shipping and payment setup.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20the%20Shopify%20Store%20Setup.">Discuss your store ↗</a></div></aside></article>
-<article class="package" id="landing-page"><div><div class="eyebrow">Custom landing page</div><h3>One focused page. One clear next step.</h3><p class="desc">A custom-designed and developed, single-page experience that presents one product or service clearly and guides visitors toward the next step.</p><div class="price">$299 <small>/ one-time project price</small></div><ul class="features"><li>Custom single-page design</li><li>One product or service presentation</li><li>Responsive mobile and desktop layout</li><li>Content sections arranged around your offer</li><li>Clear call-to-action</li><li>Contact or inquiry form</li><li>Social media links</li><li>Relevant shipping and payment information, where applicable</li><li>Page testing before handover</li><li>14 days of technical support</li></ul><a class="btn" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27m%20interested%20in%20the%20Custom%20Landing%20Page%20for%20%24299.">Choose landing page ↗</a><p class="note">Not included: domain, paid themes and apps, marketing, advertising, and analytics. Third-party service fees are billed separately.</p></div><aside class="package-aside"><div><div class="eyebrow">One page. One clear goal.</div><h4>Designed to make your offer easy to understand.</h4><p>We build a focused presentation for a single product or service, with a clear structure and a direct next step for visitors.</p></div><div><div class="eyebrow">Before we start</div><p>You'll provide the product or service details, images, brand assets, and the content needed for the page.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20custom%20landing%20page.">Discuss your page ↗</a></div></aside></article></section>
-<section class="section portfolio" id="portfolio-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A few things we've made</div><h2 class="serif">Selected work</h2></div><p>Explore selected stores and digital projects from our collaborators.</p></div><div class="sgp-controls"><input id="sgp-search" type="search" placeholder="Search stores or categories..." aria-label="Search stores or categories"><select id="sgp-owner" aria-label="Filter by creator"><option value="">All Creators</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option><option>Amira El Shoura</option></select><select id="sgp-category" aria-label="Filter by category"><option value="">All Categories</option><option value="Clothing">Clothing</option><option value="Real Estate">Real Estate</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Sports & Fitness">Sports & Fitness</option><option value="Lifestyle">Lifestyle</option><option value="Home & Lifestyle">Home & Lifestyle</option><option value="E-commerce">E-commerce</option><option value="Beauty & Fashion">Beauty & Fashion</option><option value="Digital & Business">Digital & Business</option><option value="Fashion & Lifestyle">Fashion & Lifestyle</option><option value="Education & Institutions">Education & Institutions</option><option value="Organizations">Organizations</option><option value="Travel & Tourism">Travel & Tourism</option><option value="Home Appliances">Home Appliances</option><option value="Wellness & Lifestyle">Wellness & Lifestyle</option><option value="Food & Cooking">Food & Cooking</option></select></div><div class="sgp-grid" id="sgp-grid"></div><p class="sgp-note">Select a project to open it in a new tab.</p></div></section>
+<article class="package"><div><div class="eyebrow">Complete Shopify store setup</div><h3>A ready-to-manage storefront built around your brand.</h3><p class="desc">A complete Shopify setup for brands that want a professionally designed store, carefully organized products, and essential settings prepared for launch.</p><div class="price">$375 <small>/ one-time project price</small></div><div class="package-terms"><strong>Estimated delivery: 5–7 business days</strong>Payment: 50% deposit to start · 50% before final handover.</div><ul class="features"><li>Complete Shopify store creation</li><li>Professional storefront design</li><li>Upload of up to 30 products</li><li>Product page setup</li><li>Essential store pages</li><li>Collections, sections, and navigation menus</li><li>Shopping cart setup</li><li>Coupons and discount setup</li><li>Social media account links</li><li>Shipping and payment setup for the target market, where supported</li><li>Store testing before handover</li><li>Store ownership transfer</li><li>14 days of technical support</li></ul><button class="btn open-contact" type="button" data-project="Shopify store">Choose Shopify setup ↗</button><p class="note">Not included: domain, Shopify subscription, paid themes and apps, marketing, advertising, and analytics. Payment-provider and other third-party fees are billed separately.</p></div><aside class="package-aside"><div><div class="eyebrow">Clear scope. One price.</div><h4>Everything essential to get your store ready.</h4><p>We organize the storefront, add your products, configure the core shopping experience, test the setup, and transfer store ownership to you.</p></div><div><div class="eyebrow">Before we start</div><p>You'll provide product names, descriptions, prices, images, brand assets, and the details needed for shipping and payment setup.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20the%20Shopify%20Store%20Setup.">Discuss your store ↗</a></div></aside></article>
+<article class="package" id="landing-page"><div><div class="eyebrow">Custom landing page</div><h3>One focused page. One clear next step.</h3><p class="desc">A custom-designed and developed, single-page experience that presents one product or service clearly and guides visitors toward the next step.</p><div class="price">$299 <small>/ one-time project price</small></div><div class="package-terms"><strong>Estimated delivery: 3–5 business days</strong>Payment: 50% deposit to start · 50% before final handover.</div><ul class="features"><li>Custom single-page design</li><li>One product or service presentation</li><li>Responsive mobile and desktop layout</li><li>Content sections arranged around your offer</li><li>Clear call-to-action</li><li>Contact or inquiry form</li><li>Social media links</li><li>Relevant shipping and payment information, where applicable</li><li>Page testing before handover</li><li>14 days of technical support</li></ul><button class="btn open-contact" type="button" data-project="Landing page">Choose landing page ↗</button><p class="note">Not included: domain, paid themes and apps, marketing, advertising, and analytics. Third-party service fees are billed separately.</p></div><aside class="package-aside"><div><div class="eyebrow">One page. One clear goal.</div><h4>Designed to make your offer easy to understand.</h4><p>We build a focused presentation for a single product or service, with a clear structure and a direct next step for visitors.</p></div><div><div class="eyebrow">Before we start</div><p>You'll provide the product or service details, images, brand assets, and the content needed for the page.</p><a class="quote" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20custom%20landing%20page.">Discuss your page ↗</a></div></aside></article><div class="payment-policy"><strong>Custom development projects</strong>Payment is split across three milestones: 40% to begin, 30% after design approval, and 30% before final handover.</div></section>
+<section class="section portfolio" id="portfolio-section"><div class="wrap"><div class="section-head"><div><div class="eyebrow">A few things we've made</div><h2 class="serif">Selected work</h2></div><p>Explore selected stores and digital projects from our collaborators.</p></div><div class="sgp-controls"><input id="sgp-search" type="search" placeholder="Search stores or categories..." aria-label="Search stores or categories"><select id="sgp-owner" aria-label="Filter by creator"><option value="">All Creators</option><option>Mohamed Ataa</option><option>Abdullah Hussein</option><option>Osama Fares</option><option>Amira El Shoura</option></select><select id="sgp-category" aria-label="Filter by category"><option value="">All Categories</option><option value="Clothing">Clothing</option><option value="Real Estate">Real Estate</option><option value="Fashion">Fashion</option><option value="Beauty">Beauty</option><option value="Sports & Fitness">Sports & Fitness</option><option value="Lifestyle">Lifestyle</option><option value="Home & Lifestyle">Home & Lifestyle</option><option value="E-commerce">E-commerce</option><option value="Beauty & Fashion">Beauty & Fashion</option><option value="Digital & Business">Digital & Business</option><option value="Fashion & Lifestyle">Fashion & Lifestyle</option><option value="Education & Institutions">Education & Institutions</option><option value="Organizations">Organizations</option><option value="Travel & Tourism">Travel & Tourism</option><option value="Home Appliances">Home Appliances</option><option value="Wellness & Lifestyle">Wellness & Lifestyle</option><option value="Restaurants & Food">Restaurants & Food</option></select></div><div class="sgp-grid" id="sgp-grid"></div><p class="sgp-note">Select a project to open it in a new tab.</p></div></section>
 <section class="section wrap"><div class="process"><div class="eyebrow" style="color:var(--gold)">How we work</div><h2 class="serif">From first conversation<br>to a confident launch.</h2><div class="steps"><div class="step"><b>01</b><h3>Discover</h3><p>We learn about your brand, goals, and requirements.</p></div><div class="step"><b>02</b><h3>Plan</h3><p>We agree on the scope, direction, and project details.</p></div><div class="step"><b>03</b><h3>Build</h3><p>Design and development come together around your brief.</p></div><div class="step"><b>04</b><h3>Handover</h3><p>We test the experience and prepare it for launch.</p></div></div></div></section>
-<section class="cta wrap"><div class="cta-box"><div><div class="eyebrow">Have a project in mind?</div><h2 class="serif">Let's make something<br>worth celebrating.</h2><p>Tell us whether you're building a fashion brand, a beauty business, or a restaurant experience. We'll take it from there.</p></div><a class="btn gold" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project.">Start a project on WhatsApp ↗</a></div></section>
+<section class="cta wrap"><div class="cta-box"><div><div class="eyebrow">Have a project in mind?</div><h2 class="serif">Let's make something<br>worth celebrating.</h2><p>Tell us whether you're building a fashion brand, a beauty business, or a restaurant experience. We'll take it from there.</p></div><button class="btn gold open-contact" type="button">Start a project ↗</button></div></section>
 </main>
 <footer><div class="wrap foot"><a class="brand" href="index.html"><span class="brand-mark">S</span>Shop<b>Glow</b></a><small>© 2026 ShopGlow. Thoughtfully made for brands with a spark.</small><div class="footlinks"><a href="#packages">Services</a><a href="#portfolio-section">Portfolio</a><a href="about.html">About</a></div></div></footer>
+
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+ <div class="contact-panel">
+  <div class="contact-head"><div><div class="eyebrow">LET'S TALK</div><h2 id="contact-title">Tell us about your project.</h2></div><button class="contact-close" type="button" aria-label="Close contact form">×</button></div>
+  <form class="contact-form" id="contact-form">
+   <label>Your name<input name="name" autocomplete="name" required maxlength="100" placeholder="Full name"></label>
+   <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com"></label>
+   <label>Project type<select name="project" required><option value="">Choose a project type</option><option>Shopify store</option><option>Landing page</option><option>Custom development</option><option>Restaurant website</option><option>Other</option></select></label>
+   <label>Project details<textarea name="details" required maxlength="1500" placeholder="A few details about what you want to build..."></textarea></label>
+   <button class="btn contact-submit" type="submit">Send project inquiry ↗</button>
+   <p class="contact-status" id="contact-status" role="status" aria-live="polite">The inquiry form is ready; email delivery will be activated once the ShopGlow inbox is connected.</p>
+   <p class="contact-secondary">Prefer WhatsApp? <a href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Message ShopGlow here</a>.</p>
+  </form>
+ </div>
+</dialog>
+<script>
+(()=>{
+ const dialog=document.getElementById('contact-dialog');
+ if(!dialog)return;
+ const form=document.getElementById('contact-form');
+ const status=document.getElementById('contact-status');
+ document.querySelectorAll('.open-contact').forEach(button=>button.addEventListener('click',()=>{
+  const select=form.elements.project;
+  if(button.dataset.project)select.value=button.dataset.project;
+  dialog.showModal();
+ }));
+ dialog.querySelector('.contact-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ form.addEventListener('submit',event=>{
+  event.preventDefault();
+  status.textContent="Your details are validated, but the receiving email hasn't been connected yet. Please use the WhatsApp link below until the ShopGlow inbox is configured.";
+ });
+})();
+</script>
 <script>
 const items=[
-{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
-{name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
-{name:"2T-Boutique",owner:"Mohamed Ataa",category:"Fashion",type:"store",url:"https://2t-boutique.com/",desc:"A fashion boutique e-commerce store."},
-{name:"By Nadines",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://bynadines.com/",desc:"A fashion and cosmetics store."},
-{name:"Trendy You 55",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://trendyyou55.com/",desc:"A makeup and beauty store."},
-{name:"Nathalie",owner:"Abdullah Hussein",category:"Fashion & Lifestyle",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Alrashudi",owner:"Osama Fares",category:"Real Estate",type:"portfolio",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
-{name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",category:"Beauty",type:"store",url:"https://missprettycosmetics.com/",desc:"A cosmetics and beauty store."},
-{name:"Nebri Fit",owner:"Mohamed Ataa",category:"Sports & Fitness",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Buscar Brand",owner:"Mohamed Ataa",category:"Lifestyle",type:"portfolio",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},
-{name:"Awlait",owner:"Mohamed Ataa",category:"Home & Lifestyle",type:"portfolio",url:"https://awlait.com/",desc:"A home and lifestyle store."},
-{name:"Saritaa Store",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Miss J Shop",owner:"Mohamed Ataa",category:"Beauty & Fashion",type:"portfolio",url:"https://miss-j.shop/",desc:"An accessories store."},
-{name:"Azurine Eg",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://azurine-eg.com/",desc:"An accessories store."},
-{name:"EpicAdv",owner:"Abdullah Hussein",category:"Digital & Business",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Regents College of Business",owner:"Abdullah Hussein",category:"Education & Institutions",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"ACCMA",owner:"Abdullah Hussein",category:"Organizations",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"Travel & Tourism",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"Home Appliances",type:"concept",url:"",desc:"Concept project. Preview link is currently unavailable."},
+{name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An online storefront for abaya and fashion collections."},
+{name:"2T-Boutique",owner:"Mohamed Ataa",category:"Fashion",type:"store",url:"https://2t-boutique.com/",desc:"A boutique e-commerce experience for fashion products."},
+{name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",category:"Beauty",type:"store",url:"https://missprettycosmetics.com/",desc:"An online cosmetics storefront focused on beauty products."},
+{name:"By Nadines",owner:"Mohamed Ataa",category:"Fashion",type:"portfolio",url:"https://bynadines.com/",desc:"A fashion and cosmetics e-commerce storefront."},
+{name:"Trendy You 55",owner:"Mohamed Ataa",category:"Beauty",type:"portfolio",url:"https://trendyyou55.com/",desc:"A makeup and beauty-focused online store."},
+{name:"Lashes20",owner:"Osama Fares",category:"Beauty",type:"portfolio",url:"",desc:"A beauty project focused on lash products; preview link unavailable."},
+{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"Restaurants & Food",type:"portfolio",url:"https://osama-fares.github.io/Osama-s-Culinary-Canvas/",desc:"A food-focused digital project exploring culinary presentation."},
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},,
+{name:"Nathalie",owner:"Abdullah Hussein",category:"Fashion & Lifestyle",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Alrashudi",owner:"Osama Fares",category:"Real Estate",type:"portfolio",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},,
+{name:"Nebri Fit",owner:"Mohamed Ataa",category:"Sports & Fitness",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Buscar Brand",owner:"Mohamed Ataa",category:"Lifestyle",type:"portfolio",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},,
+{name:"Awlait",owner:"Mohamed Ataa",category:"Home & Lifestyle",type:"portfolio",url:"https://awlait.com/",desc:"A home and lifestyle store."},,
+{name:"Saritaa Store",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Miss J Shop",owner:"Mohamed Ataa",category:"Beauty & Fashion",type:"portfolio",url:"https://miss-j.shop/",desc:"An accessories store."},,
+{name:"Azurine Eg",owner:"Mohamed Ataa",category:"E-commerce",type:"portfolio",url:"https://azurine-eg.com/",desc:"An accessories store."},,
+{name:"EpicAdv",owner:"Abdullah Hussein",category:"Digital & Business",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Regents College of Business",owner:"Abdullah Hussein",category:"Education & Institutions",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"ACCMA",owner:"Abdullah Hussein",category:"Organizations",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Viamor Tourism",owner:"Abdullah Hussein",category:"Travel & Tourism",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},,
+{name:"Home Appliances Store",owner:"Abdullah Hussein",category:"Home Appliances",type:"concept",url:"",desc:"Concept project. Preview link is currently unavailable."},,
 {name:"Real Sage",owner:"Osama Fares",category:"Wellness & Lifestyle",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Osama's Culinary Canvas",owner:"Osama Fares",category:"Food & Cooking",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Lashes20",owner:"Osama Fares",category:"Beauty",type:"portfolio",url:"",desc:"Project preview link is currently unavailable."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function render(){
 const q=(document.getElementById("sgp-search").value||"").toLowerCase().trim();
 const owner=document.getElementById("sgp-owner").value,cat=document.getElementById("sgp-category").value;
 const list=items.filter(x=>(!owner||x.owner===owner)&&(!cat||x.category===cat)&&(!q||(x.name+" "+x.category+" "+x.owner+" "+x.desc).toLowerCase().includes(q)));
-document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>{const icons={"Fashion":"👗","Beauty":"💄","Sports & Fitness":"🏃","Lifestyle":"✨","Home & Lifestyle":"🏡","E-commerce":"🛍️","Beauty & Fashion":"💎","Digital & Business":"💻","Fashion & Lifestyle":"👜","Education & Institutions":"🎓","Organizations":"🏢","Travel & Tourism":"✈️","Home Appliances":"🏠","Wellness & Lifestyle":"🌿","Food & Cooking":"🍽️","Clothing":"👕","Real Estate":"🏘️"};const icon=icons[x.category]||"🛒";return '<article class="sgp-card"><div class="sgp-card-top"><span class="sgp-store-icon" aria-hidden="true">'+icon+'</span><span class="sgp-type">'+(x.type==="store"?"Store":x.type==="concept"?"Concept":"Project")+'</span></div><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p>'+(x.url?'<a class="sgp-visit" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(x.type==="store"?"Visit Store: ":"View Project: ")+esc(x.name)+'"><span>'+(x.type==="store"?"Visit Store":"View Project")+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'<span class="sgp-unavailable">Preview unavailable</span>')+'</article>'}).join(""):'<p>No matching results.</p>';
+document.getElementById("sgp-grid").innerHTML=list.length?list.map(x=>{const icons={"Restaurants & Food":"🍽️","Fashion":"👗","Beauty":"💄","Sports & Fitness":"🏃","Lifestyle":"✨","Home & Lifestyle":"🏡","E-commerce":"🛍️","Beauty & Fashion":"💎","Digital & Business":"💻","Fashion & Lifestyle":"👜","Education & Institutions":"🎓","Organizations":"🏢","Travel & Tourism":"✈️","Home Appliances":"🏠","Wellness & Lifestyle":"🌿","Food & Cooking":"🍽️","Clothing":"👕","Real Estate":"🏘️"};const icon=icons[x.category]||"🛒";return '<article class="sgp-card"><div class="sgp-card-top"><span class="sgp-store-icon" aria-hidden="true">'+icon+'</span><span class="sgp-type">'+(x.type==="store"?"Store":x.type==="concept"?"Concept":"Project")+'</span></div><div class="sgp-meta">'+esc(x.owner)+' · '+esc(x.category)+'</div><h3>'+esc(x.name)+'</h3><p class="sgp-desc">'+esc(x.desc)+'</p>'+(x.url?'<a class="sgp-visit" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+(x.type==="store"?"Visit Store: ":"View Project: ")+esc(x.name)+'"><span>'+(x.type==="store"?"Visit Store":"View Project")+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>':'<span class="sgp-unavailable">Preview unavailable</span>')+'</article>'}).join(""):'<p>No matching results.</p>';
 }
 ["sgp-search","sgp-owner","sgp-category"].forEach(id=>document.getElementById(id).addEventListener(id==="sgp-search"?"input":"change",render));
 render();
