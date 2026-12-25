@@ -32,7 +32,7 @@
   window.addEventListener("resize",update,{passive:true});
   update();
  }
- const targets=document.querySelectorAll("main > section, .service, .package, .sgp-card, .step, .team-card, .value, .cta-box, .trust-inner span");
+ const targets=document.querySelectorAll("main > section, .service, .package, .sgp-card, .step, .team-card, .value, .cta-box, .trust-inner span, .hero-portrait");
  if(!("IntersectionObserver" in window)){targets.forEach(el=>el.classList.add("is-visible"));return;}
  const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
   if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target);}
