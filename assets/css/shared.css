@@ -2,11 +2,11 @@
 :root{--sg-pine:#10291f;--sg-red:#a52d36;--sg-gold:#d8b66b;--sg-cream:#fbf7ee;--sg-line:#e7decd}
 html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{overflow-x:hidden}
-#site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;margin:0!important;padding:12px 0!important;z-index:1000!important;transition:padding .28s ease,width .28s ease,transform .28s ease}
+#site-header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;margin:0 auto!important;padding:12px 0!important;z-index:1000!important;border-radius:0!important;transition:width .42s cubic-bezier(.22,.8,.25,1),margin .42s cubic-bezier(.22,.8,.25,1),padding .42s cubic-bezier(.22,.8,.25,1),border-radius .42s cubic-bezier(.22,.8,.25,1),top .42s cubic-bezier(.22,.8,.25,1),box-shadow .42s ease;will-change:width,padding,border-radius}
 #site-header:before{content:"";position:absolute;inset:0;background:rgba(251,247,238,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--sg-line);z-index:-1;transition:all .28s ease}
-#site-header.is-floating{position:fixed!important;top:9px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(850px,calc(100% - 24px))!important;margin:0!important;padding:6px 11px!important;border-radius:22px!important;z-index:10000!important}
-#site-header.is-floating:before{border:1px solid #e2d5bb;border-radius:22px;box-shadow:0 14px 38px rgba(16,41,31,.18)}
-#site-header .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:height .28s ease}
+#site-header.is-floating{position:sticky!important;top:8px!important;left:auto!important;right:auto!important;transform:none!important;width:min(850px,calc(100% - 24px))!important;margin:0 auto!important;padding:6px 11px!important;border-radius:22px!important;z-index:1000!important}
+#site-header.is-floating:before{border:1px solid #e2d5bb;border-radius:22px;box-shadow:0 14px 38px rgba(16,41,31,.18);transition:border-radius .42s ease,box-shadow .42s ease,border-color .42s ease}
+#site-header .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:height .42s cubic-bezier(.22,.8,.25,1),gap .42s ease}
 #site-header.is-floating .nav{height:52px}
 #site-header .brand{display:inline-flex;align-items:center;gap:9px}
 #site-header nav{display:flex;align-items:center}
