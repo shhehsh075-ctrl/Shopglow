@@ -109,3 +109,11 @@ body[data-theme="dark"] input,body[data-theme="dark"] select{background:#202d25;
 body[data-theme="dark"] footer{background:#070c09!important}
 body[data-theme="dark"] .cta-box{background:#1b2820;border-color:#46564a}
 body[data-theme="dark"] .christmas-tree{filter:brightness(.85)}
+
+/* Homepage creator portrait: reveal with the hero content */
+.hero-portrait-wrap{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;overflow:visible}
+.hero-portrait{position:relative;z-index:1;display:block;width:min(100%,490px);height:auto;max-height:660px;object-fit:contain;object-position:center bottom;border-radius:28px;box-shadow:0 24px 70px rgba(36,42,33,.18);opacity:0;clip-path:inset(12% 8% 12% 8% round 26px);transform:translateY(28px) scale(.965);filter:blur(8px) saturate(.82);transition:opacity 1.15s ease,transform 1.25s cubic-bezier(.2,.75,.2,1),clip-path 1.25s cubic-bezier(.2,.75,.2,1),filter 1.25s ease}
+.hero-portrait.is-visible{opacity:1;clip-path:inset(0 0 0 0 round 28px);transform:translateY(0) scale(1);filter:blur(0) saturate(1)}
+.portrait-glow{position:absolute;inset:12% 5%;border-radius:50%;background:radial-gradient(ellipse,rgba(190,153,93,.2),transparent 68%);filter:blur(28px)}
+@media(max-width:760px){.hero-portrait{width:min(100%,390px);max-height:none;border-radius:22px}.hero-portrait.is-visible{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.hero-portrait{transition:none;opacity:1;clip-path:none;transform:none;filter:none}}
