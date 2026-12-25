@@ -171,10 +171,10 @@ body[data-holiday-season="off"] .holiday-season{display:none!important}
   for(const [key,value] of data.entries()){
    const clean=String(value).trim();
    if(!clean)continue;
-   const label=labels[key]||key.replace(/[-_]/g," ").replace(/\\b\\w/g,c=>c.toUpperCase());
+   const label=labels[key]||key.replace(/[-_]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
    lines.push(label+": "+clean);
   }
-  const url="https://wa.me/201002656943?text="+encodeURIComponent(lines.join("\\n"));
+  const url="https://wa.me/201002656943?text="+encodeURIComponent(lines.join("\n"));
   status.textContent="Opening WhatsApp with your project details. Review the message and tap Send.";
   window.open(url,"_blank","noopener,noreferrer");
  });
