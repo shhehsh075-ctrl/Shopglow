@@ -37,3 +37,17 @@ footer .footlinks a:hover{color:var(--sg-gold)}
  footer .footlinks{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-reveal{opacity:1;transform:none;transition:none}}
+
+/* Individual navigation mini-widgets nested inside the main header pill */
+#site-header nav{display:flex;align-items:center;gap:8px;padding:5px;border:1px solid rgba(216,182,107,.24);border-radius:18px;background:rgba(255,255,255,.34);transition:background .4s ease,border-color .4s ease,padding .4s ease,gap .4s ease}
+#site-header nav a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid rgba(216,182,107,.28);border-radius:13px;background:rgba(255,255,255,.72);color:var(--sg-pine);text-decoration:none;white-space:nowrap;box-shadow:0 2px 7px rgba(16,41,31,.035);transition:background .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease,transform .3s ease,padding .4s ease,min-height .4s ease}
+#site-header nav a:hover{background:#fff;border-color:var(--sg-gold);box-shadow:0 5px 14px rgba(16,41,31,.08);transform:translateY(-1px)}
+#site-header nav a.active{background:#f7efe0;border-color:#dfc78f;color:var(--sg-red)}
+#site-header.is-floating nav{gap:6px;padding:4px;background:rgba(255,255,255,.55);border-color:rgba(216,182,107,.38)}
+#site-header.is-floating nav a{min-height:34px;padding:0 11px;border-radius:11px}
+@media(max-width:560px){
+ #site-header nav{gap:6px;padding:4px;border-radius:15px}
+ #site-header nav a{min-width:36px;min-height:36px;padding:0 9px;border-radius:11px}
+ #site-header.is-floating nav{gap:5px;padding:3px}
+ #site-header.is-floating nav a{min-height:32px;padding:0 8px}
+}
