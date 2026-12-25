@@ -53,6 +53,21 @@ header.is-floating .nav{height:52px!important}
 @media(max-width:560px){header.is-floating{width:calc(100% - 18px)!important;top:7px!important;padding:5px 9px!important}}
 @media(prefers-reduced-motion:reduce){}
 
+
+/* Shared ShopGlow navigation system */
+#site-header{position:sticky;top:0;z-index:1000;padding:12px 0;transition:padding .28s ease,width .28s ease,transform .28s ease}
+#site-header:before{content:"";position:absolute;inset:0;background:rgba(251,247,238,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid #e7decd;z-index:-1;transition:all .28s ease}
+#site-header.is-floating{position:fixed!important;top:9px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(850px,calc(100% - 24px))!important;margin:0!important;padding:6px 11px!important;border-radius:22px!important;z-index:10000!important}
+#site-header.is-floating:before{border:1px solid #e2d5bb!important;border-radius:22px!important;box-shadow:0 14px 38px rgba(16,41,31,.18)!important}
+#site-header .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:height .28s ease}
+#site-header.is-floating .nav{height:52px!important}
+@media(max-width:560px){
+ #site-header{padding:10px 0}
+ #site-header .nav{height:58px}
+ #site-header.is-floating{width:calc(100% - 18px)!important;top:7px!important;padding:5px 9px!important}
+ #site-header.is-floating .nav{height:50px!important}
+}
+
 </style>
 </head>
 <body>
@@ -94,7 +109,7 @@ header.is-floating .nav{height:52px!important}
  const header=document.getElementById("site-header");
  if(!header) return;
  const update=()=>{
-  const y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+  const y=Math.max(window.pageYOffset||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);
   header.classList.toggle("is-floating",y>70);
  };
  window.addEventListener("scroll",update,{passive:true});
