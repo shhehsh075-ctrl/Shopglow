@@ -69,6 +69,7 @@ header.is-floating .nav{height:52px!important}
 }
 
 </style>
+<link rel="stylesheet" href="assets/css/shared.css?v=1">
 </head>
 <body>
 <div class="christmas-tree" aria-hidden="true"><span class="tree-star">✦</span><i class="tree-top"></i><i class="tree-mid"></i><i class="tree-low"></i><i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="trunk"></i><span class="tree-label">MERRY CHRISTMAS</span></div>
@@ -105,19 +106,6 @@ header.is-floating .nav{height:52px!important}
 </main>
 <footer><div class="wrap foot"><a class="brand" href="index.html"><span class="brand-mark">S</span>Shop<b>Glow</b></a><small>© 2026 ShopGlow. Thoughtfully made for brands with a spark.</small><div class="footlinks"><a href="#packages">Services</a><a href="#portfolio-section">Portfolio</a><a href="about.html">About</a></div></div></footer>
 <script>
-(()=> {
- const header=document.getElementById("site-header");
- if(!header) return;
- const update=()=>{
-  const y=Math.max(window.pageYOffset||0,document.documentElement.scrollTop||0,document.body.scrollTop||0);
-  header.classList.toggle("is-floating",y>70);
- };
- window.addEventListener("scroll",update,{passive:true});
- window.addEventListener("touchmove",update,{passive:true});
- window.addEventListener("pageshow",update);
- window.addEventListener("resize",update,{passive:true});
- update();
-})();
 const items=[
 {name:"Zone Hoodie Showcase",owner:"Osama Fares",category:"Clothing",type:"portfolio",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",category:"Fashion",type:"store",url:"https://abayati-talqi.com/",desc:"An abaya and fashion e-commerce store."},
@@ -154,17 +142,6 @@ render();
 })();;
 
 
-// Reveal each content block smoothly as the visitor scrolls down.
-(()=> {
- const targets=document.querySelectorAll('main > section, .trust-inner span, .service, .package, .sgp-card, .step, .cta-box');
- if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
- const observer=new IntersectionObserver((entries,obs)=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}
-  });
- },{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
- targets.forEach((el,index)=>{el.classList.add('scroll-reveal');if(el.matches('.service,.step,.trust-inner span'))el.style.transitionDelay=(index%4)*75+'ms';observer.observe(el);});
-})();
-
 </script>
+<script src="assets/js/shared.js?v=1"></script>
 </body></html>
