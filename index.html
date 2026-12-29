@@ -94,6 +94,74 @@ footer{background:var(--navy);color:var(--cream);padding:23px 0}
 .band-title{font-size:clamp(58px,14vw,90px)}.foot{justify-content:center;text-align:center}.footlinks{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee span{animation:none}}
+
+/* ShopGlow visual refresh - same sections, content and project links */
+:root{--blue:#5556e8;--blue-dark:#4142cf;--navy:#080a2d;--cream:#f6efdf;--paper:#fffdf7;--ink:#10112b;--muted:#69697d;--line:#ded7c9}
+body{background-color:var(--cream);background-image:radial-gradient(#5556e80d .7px,transparent .7px);background-size:13px 13px}
+header{height:76px;background:rgba(246,239,223,.8);border:0;backdrop-filter:blur(22px)}
+.nav{height:58px;margin-top:9px;padding:0 15px 0 20px;border:1px solid #ffffffa8;border-radius:999px;background:rgba(255,253,247,.78);box-shadow:0 10px 35px #090b3510}
+.brand{font-size:23px;letter-spacing:-1.7px}nav{gap:30px}nav a{position:relative;padding:8px 0}
+nav a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:var(--blue);transition:right .25s}nav a:hover:after{right:0}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 21px;letter-spacing:.04em}
+.hero{min-height:625px;padding-top:30px;padding-bottom:25px}
+.hero:before,.hero:after{width:510px;height:320px;top:-232px;opacity:.95}
+.hero-center{padding:48px 0 30px}.spark{font-size:40px;text-shadow:0 0 28px #5758ed55}
+.hero h1{font-size:clamp(112px,19vw,245px);line-height:.62;letter-spacing:-.075em;margin:22px 0 34px;text-shadow:5px 7px 0 #090b3508}
+.hero-sub{display:inline-block;padding:11px 17px;border:1px solid #5758ed55;border-radius:99px;background:#fffaf066;font-size:9px}
+.hero-line{max-width:760px;margin:58px auto 0;background:linear-gradient(90deg,transparent,var(--navy),transparent)}
+.hero-meta,.hero-foot{font-size:8px;letter-spacing:.16em}
+.marquee{height:36px;background:var(--navy);color:#d2d2ff}
+.intro{padding-top:100px;padding-bottom:100px;gap:76px}
+.intro-art{min-height:390px;border-radius:48% 48% 22px 22px;box-shadow:18px 18px 0 #5556e817}
+.intro-art:before{width:285px;border-width:1.5px}.intro-logo{letter-spacing:-.07em;text-shadow:0 7px 0 #080a2d20}
+.intro-copy h2{font-size:clamp(52px,5.6vw,76px);letter-spacing:-.045em}
+.intro-copy p:not(.eyebrow){font-size:13px;line-height:2.05}
+.intro-tags{gap:12px 22px}.intro-tags span{padding:8px 11px;border:1px solid #5556e84a;border-radius:99px;background:#fffaf055}
+.band{padding:54px 0 34px;position:relative;overflow:hidden}
+.band:after{content:"✳";position:absolute;right:5%;top:2px;font-size:160px;line-height:1;color:#ffffff12;pointer-events:none}
+.band-title{position:relative;z-index:1;font-size:clamp(68px,11vw,132px);letter-spacing:-.055em}.band-foot{margin-top:36px}
+.work{padding-top:82px;padding-bottom:95px}.work-head{margin-bottom:38px;gap:60px}
+.work-head h2{font-size:clamp(58px,7vw,88px);letter-spacing:-.045em}
+.work-head p{font-size:13px;line-height:2}
+.searchbar{max-width:560px;margin:28px 0 38px}
+.searchbar input{min-height:52px;border-radius:999px;padding:0 22px;background:rgba(255,253,247,.8);border-color:#d6cebd;transition:border-color .2s,box-shadow .2s}
+.searchbar input:focus{border-color:var(--blue);box-shadow:0 0 0 4px #5556e817}
+.project-grid{gap:48px 27px}.project{padding:10px;border:1px solid #ded7c988;border-radius:18px;background:rgba(255,253,247,.64);transition:transform .3s,border-color .3s,box-shadow .3s}
+.project:hover{transform:translateY(-7px);border-color:#5556e866;box-shadow:0 18px 45px #090b3512}
+.project-visual{min-height:310px;aspect-ratio:1.42;border-radius:12px}
+.project-visual:before{width:70%;border-color:#ffffff99;transition:transform .5s}
+.project:hover .project-visual:before{transform:rotate(-8deg) scaleY(.62) scale(1.08)}
+.project-name-art{letter-spacing:-.045em;text-shadow:0 5px 20px #090b3530;transition:transform .35s}
+.project:hover .project-name-art{transform:scale(1.045)}
+.project-index{padding:7px 9px;border:1px solid #ffffff55;border-radius:99px;background:#080a2d22}
+.creator-glass{padding:10px 15px;background:#ffffff30;border-color:#ffffff80}
+.project-details{padding:18px 8px 12px}.project-topline{font-size:8px}
+.project h3{font-size:clamp(31px,3.6vw,45px);letter-spacing:-.035em;margin:14px 0 9px}
+.project p{font-size:11px;line-height:1.9;min-height:42px}
+.project-action{padding:9px 0 3px;border-bottom:1px solid #5556e855;transition:letter-spacing .2s}
+.project-action:hover{letter-spacing:.13em;text-decoration:none}
+.closing{padding:88px 0;background:var(--blue);position:relative;overflow:hidden}
+.closing:before,.closing:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;pointer-events:none}
+.closing:before{left:-160px;top:-140px}.closing:after{right:-160px;bottom:-180px}
+.closing h2{font-size:clamp(64px,9vw,108px);letter-spacing:-.045em}.closing p{line-height:1.9}
+.closing .pill{margin-top:15px;background:var(--cream);color:var(--navy)}
+.closing .pill:hover{background:var(--navy);color:var(--cream)}
+footer{padding:28px 0}.footlinks a{transition:color .2s}.footlinks a:hover{color:#aaaaff}
+@media(max-width:720px){
+ header{height:68px}.nav{height:52px;margin-top:8px;padding:0 10px 0 15px}nav{gap:15px;font-size:10px}nav a:nth-child(2){display:none}
+ .pill{min-height:38px;padding:0 14px;font-size:9px}
+ .hero{min-height:500px;padding-top:20px}.hero:before,.hero:after{width:300px;height:240px;top:-170px}
+ .hero h1{font-size:clamp(105px,25vw,165px);margin:25px 0 30px}.hero-center{padding:40px 0 25px}
+ .hero-sub{font-size:7px;letter-spacing:.12em}.hero-line{margin-top:42px}.hero-meta,.hero-foot{font-size:7px}
+ .intro{padding:62px 0;gap:34px}.intro-art{min-height:270px}.intro-copy h2{font-size:clamp(50px,12vw,68px)}
+ .band{padding:43px 0 26px}.band-title{font-size:clamp(65px,15vw,100px)}
+ .work{padding:58px 0 70px}.work-head{gap:15px}.project-grid{gap:25px}
+ .project{padding:7px;border-radius:15px}.project-visual{min-height:255px;border-radius:10px}
+ .project-details{padding:15px 7px 10px}.project h3{font-size:36px}
+ .closing{padding:68px 0}.closing h2{font-size:clamp(57px,13vw,82px)}
+}
+@media(hover:none){.project:hover{transform:none;box-shadow:none}}
+
 </style>
 </head>
 <body>
