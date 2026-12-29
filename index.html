@@ -1,73 +1,170 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#5658ed">
-<meta name="description" content="ShopGlow creative portfolio: brand identities, online stores and digital experiences.">
-<title>ShopGlow® — Creative Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5758ed">
+<meta name="description" content="ShopGlow is a creative digital studio building distinctive brand experiences and online stores.">
+<title>ShopGlow® | Creative Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#5758ed;--blue2:#4243d6;--navy:#090b35;--cream:#f7efdf;--paper:#f3ead9;--ink:#11112b;--muted:#55546a;--line:#d9d0c0;--white:#fffaf0}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.5;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1180px,calc(100% - 54px));margin:auto}.condensed{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;letter-spacing:-.035em;text-transform:uppercase}.mono,.eyebrow{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em;font-size:9px}.eyebrow{color:var(--blue)}
-header{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:1px solid #17173a20}.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:22px;font-weight:800;letter-spacing:-1.4px}.brand span{color:var(--blue)}nav{display:flex;align-items:center;gap:27px;font-size:11px;font-weight:700}nav a:hover{color:var(--blue)}.nav-cta{background:var(--navy);color:var(--cream);padding:11px 17px;border-radius:99px;font-size:10px;font-weight:700}
-.cover{min-height:570px;background:var(--cream);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:24px 0 20px;overflow:hidden}.cover:before,.cover:after{content:"";position:absolute;width:440px;height:300px;background:var(--blue);border-radius:0 0 50% 50%;top:-190px;left:-110px}.cover:after{left:auto;right:-110px;transform:scaleX(-1)}.cover-top,.cover-bottom{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:1}.cover-center{text-align:center;position:relative;z-index:1;padding:40px 0}.spark{font-size:36px;color:var(--blue);display:block;margin-bottom:4px}.cover h1{font-size:clamp(92px,17vw,205px);line-height:.68;margin:8px 0;color:var(--blue);letter-spacing:-.055em}.cover h1 span{display:block}.cover h1 i{font-style:normal}.cover-sub{display:block;margin-top:26px;font:500 10px 'DM Mono',monospace;letter-spacing:.2em}.cover-rule{height:1px;background:var(--navy);margin-top:55px;position:relative}.cover-rule:before,.cover-rule:after{content:"";position:absolute;top:-12px;color:var(--navy);font-size:18px}.cover-rule:before{left:0}.cover-rule:after{right:0}
-.marquee{height:28px;background:var(--navy);color:#aeb0ff;overflow:hidden;display:flex;align-items:center;white-space:nowrap}.marquee-track{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;animation:marquee 28s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
-.about{padding:68px 0 72px;display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}.about-graphic{min-height:310px;background:var(--blue);border-radius:48% 48% 20px 20px;display:grid;place-items:center;position:relative;overflow:hidden}.about-graphic:before,.about-graphic:after{content:"";position:absolute;color:#fff1;font-size:210px}.about-graphic:after{font-size:90px;right:30px;bottom:8px;color:#fff8}.about-logo{color:var(--cream);font:900 clamp(60px,10vw,100px)/.78 'Barlow Condensed';text-align:center;z-index:1}.about-copy h2{font:800 clamp(40px,5vw,62px)/.9 'Barlow Condensed';text-transform:uppercase;color:var(--blue);margin:12px 0}.about-copy p{font-size:13px;line-height:1.9;color:var(--muted);max-width:600px}.about-meta{border-top:1px solid var(--blue);margin-top:23px;padding-top:14px;display:flex;gap:28px;flex-wrap:wrap;font:500 9px 'DM Mono',monospace;text-transform:uppercase}
-.section-divider{background:var(--blue);color:var(--cream);min-height:220px;padding:42px 0 25px;display:flex;flex-direction:column;justify-content:space-between}.divider-title{text-align:center;font:800 clamp(58px,10vw,112px)/.78 'Barlow Condensed';text-transform:uppercase;letter-spacing:-.035em}.divider-title span{display:block}.divider-foot{display:flex;align-items:center;gap:18px}.divider-foot:before{content:"";height:1px;background:var(--navy);flex:1}.divider-foot:after{content:"";font-size:16px;color:var(--navy)}
-.projects{background:var(--cream);padding:55px 0 65px}.project-intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:end;margin-bottom:34px}.project-intro h2{font:800 clamp(42px,6vw,68px)/.85 'Barlow Condensed';color:var(--blue);margin:10px 0 0;text-transform:uppercase}.project-intro p{max-width:560px;color:var(--muted);font-size:12px;line-height:1.8;margin:0}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 28px}.filters input,.filters select{border:1px solid var(--line);border-radius:0;background:#fffaf0;padding:12px 14px;font-size:11px;color:var(--ink);min-width:155px;outline:none}.filters input{flex:1;min-width:220px}.filters input:focus,.filters select:focus{border-color:var(--blue)}
-.project-list{display:grid;gap:35px}.project{display:grid;grid-template-columns:.75fr 1.25fr;gap:32px;align-items:center;padding:0 0 34px;border-bottom:1px solid var(--line)}.project-info{padding:12px 0}.project-meta{display:flex;justify-content:space-between;gap:12px;color:var(--blue);font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}.project h3{font:800 clamp(34px,4.5vw,54px)/.9 'Barlow Condensed';text-transform:uppercase;margin:20px 0 10px}.project p{font-size:12px;line-height:1.8;color:var(--muted);max-width:340px}.project-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px;font:500 9px 'DM Mono',monospace;text-transform:uppercase}.project-bottom a{color:var(--blue);font-weight:500}.project-art{min-height:270px;aspect-ratio:1.45;background:var(--blue);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px;color:var(--cream)}.project-art:before{content:"";position:absolute;width:65%;aspect-ratio:1;border:1px solid #fff8;border-radius:50%;transform:rotate(-20deg) scaleY(.55)}.project-art:after{content:"";position:absolute;top:15px;right:20px;font-size:35px;color:var(--navy)}
-.creator-glass{position:absolute;z-index:3;right:14px;bottom:14px;max-width:calc(100% - 28px);padding:9px 13px;border:1px solid #ffffff55;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px #090b3525;color:#fff;font:500 8px "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.art-index,.art-caption{position:absolute;left:18px;top:16px;font:500 8px 'DM Mono',monospace;letter-spacing:.12em}.art-caption{top:auto;bottom:15px}.art-word{position:relative;z-index:1;font:900 clamp(35px,6vw,70px)/.82 'Barlow Condensed';text-align:center;text-transform:uppercase;max-width:90%;overflow-wrap:anywhere}.project:nth-child(3n+2) .project-art{background:var(--navy)}.project:nth-child(3n+2) .project-art:before{border-radius:0;transform:rotate(45deg);width:50%}.project:nth-child(3n) .project-art{background:#7777f2}.project:nth-child(3n) .project-art:after{color:#fff}.empty{padding:35px;text-align:center;color:var(--muted)}
-.closing{background:var(--blue);color:var(--cream);padding:65px 0;text-align:center}.closing .spark{color:var(--navy)}.closing h2{font:800 clamp(48px,8vw,90px)/.8 'Barlow Condensed';text-transform:uppercase;margin:8px 0}.closing p{font-size:11px;letter-spacing:.08em}.contact-link{display:inline-block;margin-top:20px;background:var(--navy);color:var(--cream);padding:14px 22px;border-radius:99px;font-size:10px;font-weight:700}
-footer{background:var(--navy);color:var(--cream);padding:22px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.foot small{font:500 8px 'DM Mono',monospace;letter-spacing:.08em}.footlinks{display:flex;gap:18px;font-size:10px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:none}
-@media(max-width:700px){.wrap{width:calc(100% - 34px)}.nav{height:60px}nav{gap:15px}nav a:nth-child(2){display:none}.cover{min-height:460px}.cover:before,.cover:after{width:270px;height:220px;top:-155px}.cover h1{font-size:clamp(90px,23vw,145px)}.cover-sub{font-size:8px}.cover-rule{margin-top:38px}.about{grid-template-columns:1fr;gap:25px;padding:45px 0}.about-graphic{min-height:230px}.project-intro{grid-template-columns:1fr;gap:14px}.project{grid-template-columns:1fr;gap:12px}.project-art{min-height:235px;order:-1}.project h3{margin-top:13px}.project-bottom{margin-top:18px}.section-divider{min-height:175px}.divider-title{font-size:clamp(58px,14vw,85px)}.filters{display:grid;grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.foot{justify-content:center;text-align:center}.footlinks{justify-content:center}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}}
+:root{--blue:#5758ed;--blue-dark:#4243d6;--navy:#090b35;--cream:#f7efdf;--paper:#fffaf0;--ink:#11112b;--muted:#666477;--line:#d9d0c0;--white:#fffaf0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.wrap{width:min(1180px,calc(100% - 52px));margin-inline:auto}
+.condensed{font-family:'Barlow Condensed',Impact,sans-serif;font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+.mono,.eyebrow{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em;font-size:9px}
+.eyebrow{color:var(--blue)}
+header{height:70px;position:sticky;top:0;z-index:20;background:rgba(247,239,223,.92);backdrop-filter:blur(18px);border-bottom:1px solid #11112b18}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-1.5px}.brand span{color:var(--blue)}
+nav{display:flex;align-items:center;gap:27px;font-size:11px;font-weight:700}
+nav a{transition:color .2s}nav a:hover{color:var(--blue)}
+.pill{background:var(--navy);color:var(--cream);padding:11px 18px;border-radius:99px;font-size:10px;font-weight:700;transition:transform .2s,background .2s}
+.pill:hover{transform:translateY(-2px);background:var(--blue)}
+.hero{min-height:590px;display:flex;flex-direction:column;justify-content:space-between;padding:25px 0 20px;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:440px;height:300px;background:var(--blue);border-radius:0 0 50% 50%;top:-205px;left:-110px}
+.hero:after{left:auto;right:-110px;transform:scaleX(-1)}
+.hero-meta,.hero-foot{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hero-center{position:relative;z-index:1;text-align:center;padding:40px 0}
+.spark{display:block;color:var(--blue);font-size:34px;line-height:1;margin-bottom:16px}
+.hero h1{font:900 clamp(100px,18vw,220px)/.67 'Barlow Condensed';letter-spacing:-.065em;color:var(--blue);margin:13px 0 25px;text-transform:uppercase}
+.hero h1 span{display:block}
+.hero-sub{font:500 10px 'DM Mono',monospace;letter-spacing:.2em}
+.hero-line{height:1px;background:var(--navy);margin-top:55px}
+.marquee{height:30px;background:var(--navy);color:#b9baff;overflow:hidden;white-space:nowrap;display:flex;align-items:center}
+.marquee span{font:500 9px 'DM Mono',monospace;letter-spacing:.18em;animation:move 30s linear infinite}
+@keyframes move{to{transform:translateX(-30%)}}
+.intro{padding:76px 0;display:grid;grid-template-columns:.8fr 1.2fr;gap:58px;align-items:center}
+.intro-art{min-height:330px;background:var(--blue);border-radius:48% 48% 18px 18px;display:grid;place-items:center;position:relative;overflow:hidden}
+.intro-art:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff75;border-radius:50%;transform:scaleY(.6) rotate(-25deg)}
+.intro-art:after{content:"✳";position:absolute;font-size:105px;color:#fff3;right:24px;bottom:8px}
+.intro-logo{z-index:1;color:var(--cream);font:900 clamp(65px,9vw,105px)/.76 'Barlow Condensed';text-align:center}
+.intro-copy h2{font:800 clamp(43px,5vw,66px)/.87 'Barlow Condensed';color:var(--blue);margin:12px 0;text-transform:uppercase}
+.intro-copy p{max-width:590px;color:var(--muted);font-size:13px;line-height:1.9}
+.intro-tags{display:flex;gap:24px;flex-wrap:wrap;border-top:1px solid var(--blue);padding-top:16px;margin-top:24px;font:500 9px 'DM Mono',monospace;text-transform:uppercase}
+.band{background:var(--blue);color:var(--cream);padding:40px 0 25px}
+.band-title{text-align:center;font:900 clamp(60px,10vw,116px)/.78 'Barlow Condensed';letter-spacing:-.04em;text-transform:uppercase}
+.band-foot{display:flex;align-items:center;gap:16px;margin-top:28px}.band-foot:after{content:"";height:1px;background:var(--navy);flex:1}
+.work{padding:60px 0 75px}
+.work-head{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:end;margin-bottom:32px}
+.work-head h2{font:900 clamp(48px,6vw,76px)/.82 'Barlow Condensed';color:var(--blue);margin:10px 0;text-transform:uppercase}
+.work-head p{max-width:560px;color:var(--muted);font-size:12px;line-height:1.9;margin:0}
+.searchbar{display:flex;gap:10px;margin:24px 0 32px}
+.searchbar input{width:100%;background:var(--paper);border:1px solid var(--line);padding:14px 16px;color:var(--ink);outline:none;font-size:12px}
+.searchbar input:focus{border-color:var(--blue)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}
+.project{min-width:0}
+.project-visual{min-height:290px;aspect-ratio:1.4;background:var(--blue);position:relative;display:grid;place-items:center;overflow:hidden;padding:25px;color:var(--cream);isolation:isolate}
+.project-visual:before{content:"";position:absolute;width:65%;aspect-ratio:1;border:1px solid #ffffff80;border-radius:50%;transform:rotate(-20deg) scaleY(.56);z-index:-1}
+.project:nth-child(4n+2) .project-visual{background:var(--navy)}
+.project:nth-child(4n+3) .project-visual{background:#7777f2}
+.project:nth-child(4n) .project-visual{background:#292b78}
+.project-name-art{font:900 clamp(40px,6vw,76px)/.82 'Barlow Condensed';text-transform:uppercase;text-align:center;overflow-wrap:anywhere;max-width:90%}
+.project-index{position:absolute;top:16px;left:17px;font:500 8px 'DM Mono',monospace;letter-spacing:.12em}
+.creator-glass{position:absolute;right:13px;bottom:13px;max-width:calc(100% - 26px);padding:9px 13px;border:1px solid #ffffff66;border-radius:99px;background:#ffffff26;backdrop-filter:blur(16px);color:white;font:500 8px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-details{padding:15px 2px 0}
+.project-topline{display:flex;justify-content:space-between;gap:10px;color:var(--blue);font:500 8px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}
+.project h3{font:800 clamp(28px,3.5vw,42px)/.9 'Barlow Condensed';text-transform:uppercase;margin:12px 0 8px}
+.project p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;min-height:40px}
+.project-action{display:inline-flex;margin-top:17px;color:var(--blue);font:500 9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em}
+.project-action:hover{text-decoration:underline}
+.project-action.disabled{color:#777;cursor:default}
+.no-results{grid-column:1/-1;padding:40px 10px;text-align:center;color:var(--muted);font-size:13px}
+.closing{background:var(--blue);color:var(--cream);padding:68px 0;text-align:center}
+.closing .spark{color:var(--navy)}
+.closing h2{font:900 clamp(54px,8vw,96px)/.8 'Barlow Condensed';text-transform:uppercase;margin:10px 0 18px}
+.closing p{font-size:11px;letter-spacing:.08em}
+footer{background:var(--navy);color:var(--cream);padding:23px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot small{font:500 8px 'DM Mono',monospace;letter-spacing:.08em}
+.footlinks{display:flex;gap:18px;font-size:10px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:720px){
+.wrap{width:calc(100% - 34px)}header{height:62px}nav{gap:14px}nav a:nth-child(2){display:none}
+.hero{min-height:470px}.hero:before,.hero:after{width:270px;height:220px;top:-155px}.hero h1{font-size:clamp(94px,23vw,150px)}.hero-sub{font-size:8px}.hero-line{margin-top:38px}
+.intro{grid-template-columns:1fr;gap:27px;padding:48px 0}.intro-art{min-height:240px}
+.work-head{grid-template-columns:1fr;gap:12px}.project-grid{grid-template-columns:1fr;gap:30px}.project-visual{min-height:245px}
+.band-title{font-size:clamp(58px,14vw,90px)}.foot{justify-content:center;text-align:center}.footlinks{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee span{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#top">SHOP<span>GLOW</span>®</a><nav><a href="#about">Studio</a><a href="#work">Projects</a><a href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Contact ↗</a></nav><a class="nav-cta" href="#work">Explore work</a></div></header>
+<header><div class="wrap nav">
+<a class="brand" href="#top">SHOP<span>GLOW</span>®</a>
+<nav><a href="#studio">Studio</a><a href="#work">Projects</a><a href="#contact">Contact ↗</a></nav>
+<a class="pill" href="#work">Explore work</a>
+</div></header>
 <main id="top">
-<section class="cover"><div class="wrap cover-top mono"><span>SHOPGLOW® / CREATIVE STUDIO</span><span>SELECTED WORK · 2026</span><span>DESIGN WITH PURPOSE</span></div><div class="wrap cover-center"><span class="spark"></span><p class="eyebrow">A CURATED DIGITAL COLLECTION</p><h1><span>PORT</span><span><i>FOLIO</i></span></h1><span class="cover-sub">BRAND IDENTITY · E-COMMERCE · DIGITAL EXPERIENCES</span><div class="cover-rule"></div></div><div class="wrap cover-bottom mono"><span>CREATIVE WORKS</span><span>SCROLL TO EXPLORE ↓</span><span>SHOPGLOW STUDIO</span></div></section>
-<div class="marquee"><div class="marquee-track"> SHOPGLOW® &nbsp;  SELECTED WORK &nbsp;  BRAND IDENTITY &nbsp;  DIGITAL DESIGN &nbsp;  ONLINE STORES &nbsp;  SHOPGLOW® &nbsp;  SELECTED WORK &nbsp;  BRAND IDENTITY &nbsp;  DIGITAL DESIGN &nbsp;  ONLINE STORES &nbsp;  SHOPGLOW® &nbsp;  SELECTED WORK &nbsp;  BRAND IDENTITY &nbsp;  DIGITAL DESIGN &nbsp;  ONLINE STORES &nbsp;</div></div>
-<section class="wrap about reveal" id="about"><div class="about-graphic"><div class="about-logo">SHOP<br>GLOW®</div></div><div class="about-copy"><p class="eyebrow"> / ABOUT SHOPGLOW</p><h2>DESIGN THAT<br>MAKES BRANDS<br>STAND OUT.</h2><p>ShopGlow is a creative digital studio bringing thoughtful design and technology together. We create distinctive brand experiences, online stores and custom digital solutions that help ambitious businesses show up with clarity and confidence.</p><div class="about-meta"><span>Independent digital studio</span><span>Design · Development</span><span>Est. 2026</span></div></div></section>
-<section class="section-divider"><div class="wrap"><div class="divider-title"><span>SELECTED</span><span>PROJECTS</span></div><div class="divider-foot mono"><span>SHOPGLOW® PORTFOLIO</span></div></div></section>
-<section class="projects" id="work"><div class="wrap"><div class="project-intro"><div><p class="eyebrow">01 / THE COLLECTION</p><h2>WORK<br>WE MADE.</h2></div><p>A selection of storefronts and digital projects from our collaborators. Explore selected digital projects and visit live websites to experience the work.</p></div><div class="filters"><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"></div><div class="project-list" id="project-list"></div></div></section>
-<section class="section-divider"><div class="wrap"><div class="divider-title"><span>MORE THAN</span><span>A PRETTY SITE.</span></div><div class="divider-foot mono"><span>THOUGHTFUL DIGITAL EXPERIENCES</span></div></div></section>
-<section class="closing"><div class="wrap"><span class="spark"></span><h2>THANKS FOR<br>WATCHING.</h2><p>HAVE A PROJECT IN MIND? LET'S MAKE IT REAL.</p><a class="contact-link" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">START A CONVERSATION ↗</a></div></section>
+<section class="hero">
+<div class="wrap hero-meta mono"><span>SHOPGLOW® / CREATIVE STUDIO</span><span>SELECTED WORK · 2026</span><span>DESIGN WITH PURPOSE</span></div>
+<div class="wrap hero-center"><span class="spark">✳</span><p class="eyebrow">A CURATED DIGITAL COLLECTION</p><h1><span>PORT</span><span>FOLIO</span></h1><span class="hero-sub">BRAND IDENTITY · E-COMMERCE · DIGITAL EXPERIENCES</span><div class="hero-line"></div></div>
+<div class="wrap hero-foot mono"><span>CREATIVE WORKS</span><span>SCROLL TO EXPLORE ↓</span><span>SHOPGLOW STUDIO</span></div>
+</section>
+<div class="marquee"><span>SHOPGLOW®　 SELECTED WORK　 BRAND IDENTITY　 DIGITAL DESIGN　 ONLINE STORES　 SHOPGLOW®　 SELECTED WORK　 BRAND IDENTITY　 DIGITAL DESIGN　 ONLINE STORES　 SHOPGLOW®　 SELECTED WORK　 BRAND IDENTITY　 DIGITAL DESIGN　 ONLINE STORES　</span></div>
+<section class="wrap intro reveal" id="studio">
+<div class="intro-art"><div class="intro-logo">SHOP<br>GLOW®</div></div>
+<div class="intro-copy"><p class="eyebrow">/ ABOUT SHOPGLOW</p><h2>DESIGN THAT<br>MAKES BRANDS<br>STAND OUT.</h2><p>ShopGlow is a creative digital studio bringing thoughtful design and technology together. We create distinctive brand experiences, online stores and custom digital solutions that help ambitious businesses show up with clarity and confidence.</p><div class="intro-tags"><span>Independent digital studio</span><span>Design · Development</span><span>Est. 2026</span></div></div>
+</section>
+<section class="band"><div class="wrap"><div class="band-title">SELECTED<br>PROJECTS</div><div class="band-foot mono"><span>SHOPGLOW® PORTFOLIO</span></div></div></section>
+<section class="work" id="work"><div class="wrap">
+<div class="work-head"><div><p class="eyebrow">01 / THE COLLECTION</p><h2>WORK<br>WE MADE.</h2></div><p>A selection of storefronts and digital projects from our collaborators. Explore live websites where available and discover the work behind each brand.</p></div>
+<div class="searchbar"><input id="search" type="search" placeholder="Search projects..." aria-label="Search projects"></div>
+<div class="project-grid" id="project-grid"></div>
+</div></section>
+<section class="closing" id="contact"><div class="wrap"><span class="spark">✳</span><h2>HAVE A PROJECT?<br>LET'S MAKE IT REAL.</h2><p>THOUGHTFUL DIGITAL EXPERIENCES START WITH A CONVERSATION.</p><a class="pill" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">START A CONVERSATION ↗</a></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#top">SHOP<span>GLOW</span>®</a><small>© 2026 SHOPGLOW. ALL RIGHTS RESERVED.</small><div class="footlinks"><a href="#about">Studio</a><a href="#work">Projects</a><a href="https://wa.me/201002656943" target="_blank" rel="noopener">Contact</a></div></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#top">SHOP<span>GLOW</span>®</a><small>© 2026 SHOPGLOW. ALL RIGHTS RESERVED.</small><div class="footlinks"><a href="#studio">Studio</a><a href="#work">Projects</a><a href="#contact">Contact</a></div></div></footer>
 <script>
-// Portfolio restoration: preserve the full project collection.
 const projects=[
+{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories storefront with a refined, modern shopping experience."},
+{name:"Buscar Brand",owner:"Mohamed Ataa",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store built around a distinct brand identity."},
+{name:"Miss J Shop",owner:"Mohamed Ataa",url:"https://miss-j.shop/",desc:"An online accessories store with a clean product-focused layout."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",url:"https://abayati-talqi.com/",desc:"An online storefront for abaya and fashion collections."},
 {name:"2T-Boutique",owner:"Mohamed Ataa",url:"https://2t-boutique.com/",desc:"A boutique e-commerce experience for fashion products."},
 {name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",url:"https://missprettycosmetics.com/",desc:"An online cosmetics storefront focused on beauty products."},
 {name:"By Nadines",owner:"Mohamed Ataa",url:"https://bynadines.com/",desc:"A fashion and cosmetics e-commerce storefront."},
 {name:"Trendy You 55",owner:"Mohamed Ataa",url:"https://trendyyou55.com/",desc:"A makeup and beauty-focused online store."},
-{name:"Lashes20",owner:"Osama Fares",url:"",desc:"A beauty project focused on lash products; preview link unavailable."},
+{name:"Lashes20",owner:"Osama Fares",url:"",desc:"A beauty project focused on lash products."},
 {name:"Osama Fares Portfolio",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"A portfolio showcasing web projects and digital work."},
 {name:"Osama's Culinary Canvas",owner:"Osama Fares",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"A food-focused digital project exploring culinary presentation."},
-{name:"Zone Hoodie Showcase",owner:"Osama Fares",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
-{name:"Nathalie",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Alrashudi",owner:"Osama Fares",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
-{name:"Nebri Fit",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Buscar Brand",owner:"Mohamed Ataa",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",url:"",desc:"A fashion and hoodie showcase."},
+{name:"Nathalie",owner:"Abdullah Hussein",url:"",desc:"A digital project from the ShopGlow collaborators."},
+{name:"Alrashudi",owner:"Osama Fares",url:"https://alrashudi.sa/",desc:"A real estate website."},
+{name:"Nebri Fit",owner:"Mohamed Ataa",url:"",desc:"A fitness and lifestyle digital project."},
+{name:"EpicAdv",owner:"Abdullah Hussein",url:"",desc:"A digital project from the ShopGlow collaborators."},
+{name:"Regents College of Business",owner:"Abdullah Hussein",url:"",desc:"An educational website concept."},
+{name:"ACCMA",owner:"Abdullah Hussein",url:"",desc:"A digital project from the ShopGlow collaborators."},
+{name:"Viamor Tourism",owner:"Abdullah Hussein",url:"",desc:"A tourism-focused digital project."},
+{name:"Home Appliances Store",owner:"Abdullah Hussein",url:"",desc:"An online store concept for home appliances."},
+{name:"Real Sage",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"A digital portfolio and web project showcase."},
 {name:"Awlait",owner:"Mohamed Ataa",url:"https://awlait.com/",desc:"A home and lifestyle store."},
-{name:"Saritaa Store",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Miss J Shop",owner:"Mohamed Ataa",url:"https://miss-j.shop/",desc:"An accessories store."},
-{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories store."},
-{name:"EpicAdv",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Regents College of Business",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
-{name:"ACCMA",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Viamor Tourism",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
-{name:"Home Appliances Store",owner:"Abdullah Hussein",url:"",desc:"Concept project. Preview link is currently unavailable."},
-{name:"Real Sage",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"Project preview link is currently unavailable."}
+{name:"Saritaa Store",owner:"Mohamed Ataa",url:"",desc:"An online retail project."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function render(){const q=document.getElementById('search').value.toLowerCase().trim();const list=projects.filter(p=>!q||(p.name+' '+p.desc).toLowerCase().includes(q));document.getElementById('project-list').innerHTML=list.length?list.map((p,i)=>'<article class="project reveal"><div class="project-info"><div class="project-meta"><span>PROJECT / '+String(i+1).padStart(2,'0')+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-bottom">'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">EXPLORE PROJECT ↗</a>':'<span>PREVIEW COMING SOON</span>')+'</div></div><div class="project-art"><span class="art-index">SG / '+String(i+1).padStart(2,'0')+'</span><span class="art-word">'+esc(p.name)+'</span><span class="art-caption">SHOPGLOW®</span><span class="creator-glass">MADE BY · '+esc(p.owner)+'</span></div></article>').join(''):'<p class="empty">No projects match this search. Try another filter.</p>';observe();} 
-document.getElementById('search').addEventListener('input',render);
-let observer;function observe(){if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el));}
-render();observe();
+const grid=document.getElementById("project-grid");
+function renderProjects(){
+ const q=document.getElementById("search").value.toLowerCase().trim();
+ const shown=projects.filter(p=>(p.name+" "+p.desc+" "+p.owner).toLowerCase().includes(q));
+ grid.innerHTML=shown.length?shown.map((p,i)=>'<article class="project reveal"><div class="project-visual"><span class="project-index">SG / '+String(i+1).padStart(2,"0")+'</span><span class="project-name-art">'+esc(p.name)+'</span><span class="creator-glass">MADE BY · '+esc(p.owner)+'</span></div><div class="project-details"><div class="project-topline"><span>SELECTED PROJECT</span><span>'+String(i+1).padStart(2,"0")+' / '+String(shown.length).padStart(2,"0")+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+(p.url?'<a class="project-action" href="'+esc(p.url)+'" target="_blank" rel="noopener">EXPLORE PROJECT ↗</a>':'<span class="project-action disabled">PROJECT DETAILS AVAILABLE ON REQUEST</span>')+'</div></article>').join(""):'<p class="no-results">No projects match your search. Try another name.</p>';
+ observeReveals();
+}
+let observer;
+function observeReveals(){
+ if(!("IntersectionObserver" in window)){document.querySelectorAll(".reveal").forEach(e=>e.classList.add("visible"));return}
+ if(observer)observer.disconnect();
+ observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.08});
+ document.querySelectorAll(".reveal:not(.visible)").forEach(e=>observer.observe(e));
+}
+document.getElementById("search").addEventListener("input",renderProjects);
+renderProjects();
 </script>
-</body></html>
+</body>
+</html>
