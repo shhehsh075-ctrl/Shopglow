@@ -40,16 +40,29 @@ footer{background:var(--navy);color:var(--cream);padding:22px 0}.foot{display:fl
 <script>
 // Portfolio restoration: preserve the full project collection.
 const projects=[
-{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories store."}
-{name:"BUSCAR",owner:"ShopGlow",url:"https://buscarbrand.com/",desc:"A fashion brand website."},,
 {name:"Abayati Talqi",owner:"Amira El Shoura",url:"https://abayati-talqi.com/",desc:"An online storefront for abaya and fashion collections."},
 {name:"2T-Boutique",owner:"Mohamed Ataa",url:"https://2t-boutique.com/",desc:"A boutique e-commerce experience for fashion products."},
 {name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",url:"https://missprettycosmetics.com/",desc:"An online cosmetics storefront focused on beauty products."},
 {name:"By Nadines",owner:"Mohamed Ataa",url:"https://bynadines.com/",desc:"A fashion and cosmetics e-commerce storefront."},
 {name:"Trendy You 55",owner:"Mohamed Ataa",url:"https://trendyyou55.com/",desc:"A makeup and beauty-focused online store."},
+{name:"Lashes20",owner:"Osama Fares",url:"",desc:"A beauty project focused on lash products; preview link unavailable."},
+{name:"Osama Fares Portfolio",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"A portfolio showcasing web projects and digital work."},
+{name:"Osama's Culinary Canvas",owner:"Osama Fares",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"A food-focused digital project exploring culinary presentation."},
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
+{name:"Nathalie",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Alrashudi",owner:"Osama Fares",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
+{name:"Nebri Fit",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
 {name:"Buscar Brand",owner:"Mohamed Ataa",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},
 {name:"Awlait",owner:"Mohamed Ataa",url:"https://awlait.com/",desc:"A home and lifestyle store."},
+{name:"Saritaa Store",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
 {name:"Miss J Shop",owner:"Mohamed Ataa",url:"https://miss-j.shop/",desc:"An accessories store."},
+{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories store."},
+{name:"EpicAdv",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Regents College of Business",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"ACCMA",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Viamor Tourism",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Home Appliances Store",owner:"Abdullah Hussein",url:"",desc:"Concept project. Preview link is currently unavailable."},
+{name:"Real Sage",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"Project preview link is currently unavailable."}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){const q=document.getElementById('search').value.toLowerCase().trim();const list=projects.filter(p=>!q||(p.name+' '+p.desc).toLowerCase().includes(q));document.getElementById('project-list').innerHTML=list.length?list.map((p,i)=>'<article class="project reveal"><div class="project-info"><div class="project-meta"><span>PROJECT / '+String(i+1).padStart(2,'0')+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p><div class="project-bottom">'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">EXPLORE PROJECT ↗</a>':'<span>PREVIEW COMING SOON</span>')+'</div></div><div class="project-art"><span class="art-index">SG / '+String(i+1).padStart(2,'0')+'</span><span class="art-word">'+esc(p.name)+'</span><span class="art-caption">SHOPGLOW®</span><span class="creator-glass">MADE BY · '+esc(p.owner)+'</span></div></article>').join(''):'<p class="empty">No projects match this search. Try another filter.</p>';observe();} 
