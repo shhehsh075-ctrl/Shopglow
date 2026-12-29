@@ -56,7 +56,7 @@ async function getPageSpeed(url: string) {
   if (!key) return null;
   const endpoint = new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
   endpoint.searchParams.set("url", url); endpoint.searchParams.set("strategy", "mobile");
-  endpoint.searchParams.set("category", "PERFORMANCE"); endpoint.searchParams.set("category", "SEO");
+  endpoint.searchParams.append("category", "PERFORMANCE"); endpoint.searchParams.append("category", "SEO");
   endpoint.searchParams.set("key", key);
   try {
     const r = await fetch(endpoint, { signal: AbortSignal.timeout(25000) });
@@ -104,7 +104,7 @@ export async function discoverBatch(job: any, cursor: string | null) {
 }
 export async function auditCandidate(c: Candidate) {
   const site = c.website_url ? await inspectWebsite(c.website_url) : null;
-  let opportunity: Opportunity = "no_website";
+  let opportunity: Opportunity | null = "no_website";
   let confidence = c.website_url ? "medium" : "low";
   let evidence: Record<string, unknown> = { provider_evidence: c.evidence ?? {} };
   let pageSpeed: {performance:number;seo:number}|null = null;
@@ -118,7 +118,7 @@ export async function auditCandidate(c: Candidate) {
       else { opportunity = "weak_website"; confidence = "low"; }
     }
   }
-  const score = scoreLead({ opportunity, confidence, websiteStatus: site?.status, pageSpeed });
+  const score = opportunity ? scoreLead({ opportunity, confidence, websiteStatus: site?.status, pageSpeed }) : 0;
   const identity = (c.business_name + "|" + (site?.url ?? c.website_url ?? c.city + c.state)).toLowerCase().replace(/[^a-z0-9|]/g,"");
   const dedupeKey = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity));
   const dedupe = Array.from(new Uint8Array(dedupeKey)).map(x=>x.toString(16).padStart(2,"0")).join("");
