@@ -89,9 +89,9 @@ export async function discoverBatch(job: any, cursor: string | null) {
   if (!response.ok) throw new Error(`LEAD_PROVIDER_HTTP_${response.status}`);
   const payload = await response.json();
   if (!Array.isArray(payload.businesses)) throw new Error("INVALID_PROVIDER_RESPONSE: expected businesses[]");
-  const candidates: Candidate[] = payload.businesses.slice(0, 50).map((b: any) => ({
+  const candidates: Candidate[] = payload.businesses.slice(0, 50).filter((b: any) => allowedCategories.includes(b.category)).map((b: any) => ({
     business_name: clean(b.business_name ?? b.name, 180),
-    category: allowedCategories.includes(b.category) ? b.category : null,
+    category: b.category as Category,
     country: "US", state: clean(b.state, 80), city: clean(b.city, 100),
     website_url: normalizeUrl(clean(b.website_url ?? b.website, 1000)),
     public_business_email: clean(b.public_business_email ?? b.business_email, 254).toLowerCase() || null,
@@ -99,7 +99,7 @@ export async function discoverBatch(job: any, cursor: string | null) {
     source_name: clean(b.source_name ?? "Licensed provider", 100),
     source_url: normalizeUrl(clean(b.source_url, 1000)) ?? "",
     evidence: b.evidence && typeof b.evidence === "object" ? b.evidence : {},
-  })).filter((b: Candidate) => b.business_name && b.source_url && allowedCategories.includes(b.category));
+  })).filter((b: Candidate) => b.business_name && b.source_url);
   return { candidates, nextCursor: typeof payload.next_cursor === "string" ? payload.next_cursor : null, exhausted: !payload.next_cursor };
 }
 export async function auditCandidate(c: Candidate) {
