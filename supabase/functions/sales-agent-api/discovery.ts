@@ -4,6 +4,7 @@ type Candidate = {
   business_name: string; category: Category; country?: string; state?: string; city?: string;
   website_url?: string | null; public_business_email?: string | null; public_contact_page?: string | null;
   source_name: string; source_url: string; evidence?: Record<string, unknown>;
+  public_need_evidence?: { url?: string; excerpt?: string; published_at?: string };
 };
 const allowedCategories: Category[] = ["fashion", "restaurants", "beauty"];
 const clean = (v: unknown, max = 500) => typeof v === "string" ? v.trim().slice(0, max) : "";
@@ -99,6 +100,7 @@ export async function discoverBatch(job: any, cursor: string | null) {
     source_name: clean(b.source_name ?? "Licensed provider", 100),
     source_url: normalizeUrl(clean(b.source_url, 1000)) ?? "",
     evidence: b.evidence && typeof b.evidence === "object" ? b.evidence : {},
+    public_need_evidence: b.public_need_evidence && typeof b.public_need_evidence === "object" ? b.public_need_evidence : undefined,
   })).filter((b: Candidate) => b.business_name && b.source_url);
   return { candidates, nextCursor: typeof payload.next_cursor === "string" ? payload.next_cursor : null, exhausted: !payload.next_cursor };
 }
