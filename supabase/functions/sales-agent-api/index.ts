@@ -99,7 +99,7 @@ Deno.serve(async (req: Request) => {
         scanned++;
         if (!job.categories.includes(candidate.category)) continue;
         const lead = await auditCandidate(candidate);
-        if (!job.opportunity_types.includes(lead.opportunity_type)) continue;
+        if (!lead.opportunity_type || !job.opportunity_types.includes(lead.opportunity_type)) continue;
         const row = { job_id: jobId, user_id: auth.user.id, business_name: lead.business_name,
           category: lead.category, country: "US", state: lead.state || null, city: lead.city || null,
           website_url: lead.website_url, website_status: lead.website_status, opportunity_type: lead.opportunity_type,
