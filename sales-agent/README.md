@@ -2,67 +2,55 @@
 
 A separate prospect-research and website-audit workspace for ShopGlow. It does not modify the public storefront.
 
-## What the dashboard is designed to do
+## Discovery pipeline now implemented in the development branch
 
-1. Start a server-side research job from **Start Search**.
-2. Search the United States only, initially across Fashion, Restaurants, and Beauty.
-3. Work toward a target of up to 1,000 qualified prospects, with a 60-minute job window and visible progress.
-4. Deduplicate candidates, verify whether an official website exists, check whether it is reachable, and audit it.
-5. Classify evidence-backed opportunities: no website, unavailable/broken website, measurable website improvements, or a public request for web-development help.
-6. Prepare an individualized draft for each qualified lead.
-7. Keep sending behind a human approval step and a suppression/opt-out check.
+1. Authenticated US-only scan-job creation, owner checks, and a 60-minute deadline.
+2. Provider adapter with cursor pagination and batches capped at 50 candidates.
+3. Category filtering for Fashion, Restaurants, and Beauty.
+4. Website reachability checks with redirect limits, short timeouts, and private-host blocking.
+5. PageSpeed mobile performance checks when a server-side key is configured.
+6. Evidence-based opportunity classification, confidence labels, lead scoring, and deduplication.
+7. Owner-scoped lead storage and progress reporting.
+8. Public-need evidence support, requiring a source URL and a meaningful excerpt.
+9. Human approval remains required; this system does not send outreach.
 
-## Important: current implementation status
+## Important deployment status
 
-- [x] Isolated development branch: `sales-agent-foundation`.
-- [x] Dashboard UI: `sales-agent/index.html`.
-- [x] Initial database schema: `sales-agent/schema.sql`.
-- [ ] Backend API and worker are not deployed yet.
-- [ ] No lead-data provider is connected yet.
-- [ ] No PageSpeed API key is configured yet.
-- [ ] No email provider or sending domain is connected.
+- [x] Isolated development branch: sales-agent-foundation.
+- [x] Dashboard authentication UI and API calls.
+- [x] Discovery and website-audit engine code.
+- [x] Provider adapter contract and database migration for worker cursors/deadlines.
+- [ ] Supabase migration has not been applied.
+- [ ] Edge Function has not been deployed.
+- [ ] A licensed business-data provider has not been selected or connected.
+- [ ] PageSpeed key has not been configured.
+- [ ] No live search has been run and no leads have been collected.
 
-The dashboard intentionally shows a backend-not-connected state until the server API is deployed. Clicking Start Search before that will return a clear setup message, not pretend that a scan ran.
+This is a code implementation, not a live or deployed search service yet.
 
-## Why the scanner does not scrape Google Maps
+## Provider selection is the remaining data dependency
 
-Google's current Maps Platform terms prohibit exporting, extracting, or scraping Maps content for use outside its services, including copying business names and addresses into an external prospect database. Use a business-data provider whose license explicitly permits prospect research, or another permitted public source. If a Google Maps integration is ever used, keep its content within the permitted Google Maps experience and follow its attribution and storage restrictions.
+The engine expects a licensed provider whose written terms allow US business prospecting and CRM retention. Read [PROVIDER-CONTRACT.md](PROVIDER-CONTRACT.md) for the exact request and response shape. Do not assume that an API returning business results also permits storing those results in a lead database. For example, Brave Search API terms prohibit storing search results, so it is not suitable as the persistent lead database without a different written agreement. Yelp Fusion also documents that its business search omits businesses with no reviews, so it cannot be treated as a complete source for this use case.
 
-Official policy: https://developers.google.com/maps/documentation/places/web-service/policies
+Never scrape Google Maps or export its listing content into the CRM. Official policy: https://developers.google.com/maps/documentation/places/web-service/policies
 
-## Backend API contract
+## Dashboard setup
 
-The dashboard expects a protected API at a configurable base URL:
+1. Deploy the Sales Agent Edge Function and apply the migrations to the intended Supabase project after checking the target project.
+2. Copy config.example.js to config.js and fill in the Supabase project URL and public publishable/anon key. config.js is git-ignored. Never put a service-role key or provider key in it.
+3. Configure server-side Supabase secrets and a licensed provider adapter using PROVIDER-CONTRACT.md.
+4. Sign in with a Supabase Auth account.
+5. Start a small test run first.
 
-- `POST /scan-jobs` with `market, state, target, categories, opportunity_types, require_human_approval, max_runtime_minutes`; returns `{ "job_id": "..." }`.
-- `GET /scan-jobs/:id`; returns `status, target, scanned, qualified, no_website, site_issues, events[]`.
-- `GET /leads?job_id=...`; returns `{ "leads": [...] }`.
+The dashboard currently drives bounded worker batches while the page remains open. Closing the tab pauses the batch loop. A persistent scheduled worker/queue still needs to be configured before claiming that jobs continue independently of the browser.
 
-The worker must continue independently of the browser session, use a queue, apply provider rate limits, and stop at the target or runtime limit. It must not rely on a browser tab staying open.
+## Opportunity confidence
 
-## Discovery and audit rules
-
-- Do not automate the Google Maps website or export Maps content into the lead database.
-- Connect only a source whose terms explicitly allow this business-prospecting use and the required data retention.
-- Treat a missing website field as a *candidate signal*, not proof. Search for the official domain from another permitted source and record the evidence.
-- For website checks, use a controlled HTTP checker and Google PageSpeed Insights only after an official domain has been identified. Store only the audit outputs allowed by the relevant API terms.
-- Never bypass logins, CAPTCHAs, access controls, or robots restrictions.
-- Do not collect personal/private contact details. Use public business contact channels.
-- Deduplicate on a normalized business/domain identity before counting a lead toward the target.
+- No website: a provider record without a website is only a low-confidence candidate. It is not described as independently verified absence.
+- Broken website: based on a failed reachability check; temporary network failures are kept at medium confidence.
+- Weak website: only classified when PageSpeed returns a low mobile performance score.
+- Public need: requires a source URL and a meaningful public excerpt.
 
 ## Outreach safeguards
 
-Drafts are individualized using verified facts, such as the business category, official site status, and a specific observed usability/performance issue. Never invent a problem or claim that a site is missing without evidence.
-
-Do not auto-send unsolicited Instagram/Facebook DMs. Any email integration must use accurate sender details, non-deceptive subject lines, a valid postal address, a working opt-out, and a suppression list; opt-outs must be honored. Keep approval before sending enabled by default.
-
-## Configuration needed before live scanning
-
-1. Deploy a protected backend and worker.
-2. Choose a licensed US business-data provider and document its API terms and response schema.
-3. Configure secrets server-side only (provider API key, PageSpeed key, database service key).
-4. Add authenticated dashboard access and owner-only job permissions.
-5. Run a small test batch, verify evidence and deduplication, then increase the target.
-6. Connect an approved outreach provider only after review of applicable rules.
-
-Never put provider, database service-role, or email credentials in the browser code.
+The API does not send messages. Any future sending integration needs an approval workflow, suppression checks, accurate sender identity, and applicable compliance. Do not automate unsolicited Instagram/Facebook DMs. Email outreach must support opt-outs and honor them.
