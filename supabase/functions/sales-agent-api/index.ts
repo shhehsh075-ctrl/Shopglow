@@ -95,7 +95,7 @@ Deno.serve(async (req: Request) => {
       let siteIssues = Number(job.site_issues ?? 0);
       let saved = 0;
       for (const candidate of batch.candidates) {
-        if (scanned >= Number(job.target)) break;
+        if (qualified >= Number(job.target)) break;
         scanned++;
         if (!job.categories.includes(candidate.category)) continue;
         const lead = await auditCandidate(candidate);
@@ -110,7 +110,7 @@ Deno.serve(async (req: Request) => {
         const { error: saveError } = await db.from("sales_leads").upsert(row, { onConflict: "dedupe_key", ignoreDuplicates: true });
         if (!saveError) { saved++; qualified++; if (lead.opportunity_type === "no_website") noWebsite++; if (["broken_website","weak_website"].includes(lead.opportunity_type)) siteIssues++; }
       }
-      const done = scanned >= Number(job.target) || batch.exhausted;
+      const done = qualified >= Number(job.target) || batch.exhausted;
       const { error: updateError } = await db.from("scan_jobs").update({
         scanned, qualified, no_website: noWebsite, site_issues: siteIssues,
         provider_cursor: batch.nextCursor, status: done ? "completed" : "running",
