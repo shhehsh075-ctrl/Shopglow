@@ -29,8 +29,8 @@ export default {async fetch(request){
   const geo=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=United%20States&q="+encodeURIComponent(query),{headers:{"User-Agent":"ShopGlowLeadFinder/1.0 (public business discovery)","Accept-Language":"en"}});
   if(!geo.ok)return json({error:"Free geocoding service is temporarily unavailable."},502);
   const places=await geo.json();if(!places.length)return json({error:"Could not locate that state or city."},404);
-  const area=places[0];const s=selectorFor(category);
-  const q='[out:json][timeout:45];area('+Number(area.osm_id)+(Number(area.osm_type)===0?';':'')+')->.searchArea;(nwr(area.searchArea)'+s+'["name"]["phone"];);out center tags;';
+  const area=places[0];const s=selectorFor(category);const areaId=Number(area.osm_id)+(area.osm_type==="relation"?3600000000:area.osm_type==="way"?2400000000:0);
+  const q='[out:json][timeout:45];area('+areaId+')->.searchArea;(nwr(area.searchArea)'+s+'["name"]["phone"];);out center tags;';
   const over=await fetch("https://overpass-api.de/api/interpreter",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8","User-Agent":"ShopGlowLeadFinder/1.0"},body:"data="+encodeURIComponent(q)});
   if(!over.ok)return json({error:"Free map search is busy. Try again later or narrow the city."},503);
   const data=await over.json();const elements=Array.isArray(data.elements)?data.elements:[];
