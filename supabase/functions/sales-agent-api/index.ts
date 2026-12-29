@@ -107,8 +107,8 @@ Deno.serve(async (req: Request) => {
           evidence_confidence: lead.evidence_confidence, issue_summary: lead.issue_summary,
           lead_score: lead.lead_score, public_business_email: lead.public_business_email,
           public_contact_page: lead.public_contact_page, dedupe_key: lead.dedupe_key };
-        const { error: saveError } = await db.from("sales_leads").upsert(row, { onConflict: "dedupe_key", ignoreDuplicates: true });
-        if (!saveError) { saved++; qualified++; if (lead.opportunity_type === "no_website") noWebsite++; if (["broken_website","weak_website"].includes(lead.opportunity_type)) siteIssues++; }
+        const { data: inserted, error: saveError } = await db.from("sales_leads").upsert(row, { onConflict: "dedupe_key", ignoreDuplicates: true }).select("id").maybeSingle();
+        if (!saveError && inserted) { saved++; qualified++; if (lead.opportunity_type === "no_website") noWebsite++; if (["broken_website","weak_website"].includes(lead.opportunity_type)) siteIssues++; }
       }
       const done = qualified >= Number(job.target) || batch.exhausted;
       const { error: updateError } = await db.from("scan_jobs").update({
