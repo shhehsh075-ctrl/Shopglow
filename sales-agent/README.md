@@ -1,72 +1,68 @@
 # ShopGlow AI Sales Agent
 
-A separate, backend-first prospect research and website-audit system for ShopGlow. This project is intentionally isolated from the public ShopGlow website.
+A separate prospect-research and website-audit workspace for ShopGlow. It does not modify the public storefront.
 
-## Initial scope
+## What the dashboard is designed to do
 
-- Market: United States only.
-- Prospect groups:
-  - Businesses with no discoverable website.
-  - Businesses whose public website is unavailable or has measurable technical/usability issues.
-  - Businesses publicly advertising that they need a website, redesign, or web-development help.
-- First milestone: discover, deduplicate, audit, score, and save prospects.
-- Outreach is a later milestone and must use approved channels, platform permissions, suppression lists, and human review where required.
+1. Start a server-side research job from **Start Search**.
+2. Search the United States only, initially across Fashion, Restaurants, and Beauty.
+3. Work toward a target of up to 1,000 qualified prospects, with a 60-minute job window and visible progress.
+4. Deduplicate candidates, verify whether an official website exists, check whether it is reachable, and audit it.
+5. Classify evidence-backed opportunities: no website, unavailable/broken website, measurable website improvements, or a public request for web-development help.
+6. Prepare an individualized draft for each qualified lead.
+7. Keep sending behind a human approval step and a suppression/opt-out check.
 
-## Lead pipeline
+## Important: current implementation status
 
-1. **Discover** candidates from permitted business-data sources and public business directories whose terms allow this use.
-2. **Normalize** business names, domains, locations, and publicly listed business contact details.
-3. **Deduplicate** using normalized domain and business identity.
-4. **Check website** availability and basic technical signals.
-5. **Audit** reachable websites with Google PageSpeed Insights (mobile and desktop) and record performance, accessibility, SEO, and best-practice signals.
-6. **Classify** the opportunity: no website, unavailable website, technical issues, or explicit website-development need.
-7. **Score** evidence quality and potential fit. Never label a site as “bad” from one score alone.
-8. **Review** before any outreach. Keep opt-outs and do-not-contact records.
+- [x] Isolated development branch: `sales-agent-foundation`.
+- [x] Dashboard UI: `sales-agent/index.html`.
+- [x] Initial database schema: `sales-agent/schema.sql`.
+- [ ] Backend API and worker are not deployed yet.
+- [ ] No lead-data provider is connected yet.
+- [ ] No PageSpeed API key is configured yet.
+- [ ] No email provider or sending domain is connected.
 
-## Suggested lead record
+The dashboard intentionally shows a backend-not-connected state until the server API is deployed. Clicking Start Search before that will return a clear setup message, not pretend that a scan ran.
 
-- business_name
-- website_url
-- website_status
-- country (US)
-- state
-- city
-- business_category
-- public_business_email (if available)
-- public_contact_page
-- source_name
-- source_url
-- audit_timestamp
-- mobile_performance_score
-- desktop_performance_score
-- accessibility_score
-- seo_score
-- issue_summary
-- opportunity_type
-- evidence_confidence
-- lead_score
-- outreach_status
-- do_not_contact
+## Why the scanner does not scrape Google Maps
 
-## Technical direction
+Google's current Maps Platform terms prohibit exporting, extracting, or scraping Maps content for use outside its services, including copying business names and addresses into an external prospect database. Use a business-data provider whose license explicitly permits prospect research, or another permitted public source. If a Google Maps integration is ever used, keep its content within the permitted Google Maps experience and follow its attribution and storage restrictions.
 
-- Frontend: a dedicated dashboard, separate from the ShopGlow marketing site.
-- Backend: a server-side application and database; do not put API keys in browser code.
-- Website audit: Google PageSpeed Insights API.
-- Discovery: pluggable providers; select only sources whose API terms permit business prospecting and storage.
-- Queue: rate-limited jobs with retries, caching, and daily quotas.
-- Safety: no login-wall bypassing, no CAPTCHA bypassing, no harvesting private/personal data, no automated Instagram/Facebook cold-DM behavior, and no deceptive outreach.
+Official policy: https://developers.google.com/maps/documentation/places/web-service/policies
 
-## Compliance notes
+## Backend API contract
 
-Commercial email to US businesses is still subject to CAN-SPAM. Messages must use accurate sender information and subject lines, include the required postal address and opt-out method, and honor opt-outs. Maintain a suppression list and do not contact businesses that have opted out. Review current legal requirements before enabling campaigns.
+The dashboard expects a protected API at a configurable base URL:
 
-## Milestones
+- `POST /scan-jobs` with `market, state, target, categories, opportunity_types, require_human_approval, max_runtime_minutes`; returns `{ "job_id": "..." }`.
+- `GET /scan-jobs/:id`; returns `status, target, scanned, qualified, no_website, site_issues, events[]`.
+- `GET /leads?job_id=...`; returns `{ "leads": [...] }`.
 
-- [x] Create isolated development branch.
-- [x] Define first-milestone scope and data model.
-- [ ] Build dashboard and lead database.
-- [ ] Connect an approved US business-data source.
-- [ ] Implement website availability checks and PageSpeed audits.
-- [ ] Implement evidence-based opportunity scoring.
-- [ ] Add human-reviewed, compliant outreach workflow.
+The worker must continue independently of the browser session, use a queue, apply provider rate limits, and stop at the target or runtime limit. It must not rely on a browser tab staying open.
+
+## Discovery and audit rules
+
+- Do not automate the Google Maps website or export Maps content into the lead database.
+- Connect only a source whose terms explicitly allow this business-prospecting use and the required data retention.
+- Treat a missing website field as a *candidate signal*, not proof. Search for the official domain from another permitted source and record the evidence.
+- For website checks, use a controlled HTTP checker and Google PageSpeed Insights only after an official domain has been identified. Store only the audit outputs allowed by the relevant API terms.
+- Never bypass logins, CAPTCHAs, access controls, or robots restrictions.
+- Do not collect personal/private contact details. Use public business contact channels.
+- Deduplicate on a normalized business/domain identity before counting a lead toward the target.
+
+## Outreach safeguards
+
+Drafts are individualized using verified facts, such as the business category, official site status, and a specific observed usability/performance issue. Never invent a problem or claim that a site is missing without evidence.
+
+Do not auto-send unsolicited Instagram/Facebook DMs. Any email integration must use accurate sender details, non-deceptive subject lines, a valid postal address, a working opt-out, and a suppression list; opt-outs must be honored. Keep approval before sending enabled by default.
+
+## Configuration needed before live scanning
+
+1. Deploy a protected backend and worker.
+2. Choose a licensed US business-data provider and document its API terms and response schema.
+3. Configure secrets server-side only (provider API key, PageSpeed key, database service key).
+4. Add authenticated dashboard access and owner-only job permissions.
+5. Run a small test batch, verify evidence and deduplication, then increase the target.
+6. Connect an approved outreach provider only after review of applicable rules.
+
+Never put provider, database service-role, or email credentials in the browser code.
