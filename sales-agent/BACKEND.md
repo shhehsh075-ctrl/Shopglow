@@ -1,34 +1,44 @@
 # Backend implementation notes
 
-## Current API function
+## API routes
 
-`supabase/functions/sales-agent-api/index.ts` provides authenticated routes:
-- POST `/sales-agent-api/scan-jobs` creates an owned US-only job (max target 1,000).
-- GET `/sales-agent-api/scan-jobs/:id` reads status for the owner.
-- GET `/sales-agent-api/leads?job_id=...` reads leads belonging to the owner's job.
-- POST `/sales-agent-api/worker/step` intentionally refuses to run until a licensed discovery provider is configured.
+The authenticated Edge Function provides:
+- POST /sales-agent-api/scan-jobs: creates an owned US-only job, target up to 1,000, with a 60-minute deadline.
+- GET /sales-agent-api/scan-jobs/:id: returns status and progress for the owner.
+- GET /sales-agent-api/leads?job_id=...: returns leads for the owner's job.
+- POST /sales-agent-api/worker/step: processes one bounded batch of up to 50 provider candidates.
 
-## Important execution architecture
+## Discovery engine
 
-Do not keep one Supabase Edge Function invocation open for an hour. The production design is a durable queue and bounded worker batches, repeatedly scheduled until the job reaches its target or 60-minute deadline. The dashboard is only the control surface; it must not be responsible for keeping the scan alive.
+discovery.ts implements:
+- A server-side provider adapter with cursor pagination.
+- Business/category normalization and input validation.
+- Website HTTP checks with redirect limits, timeouts, and local/private host blocking.
+- PageSpeed mobile performance/SEO checks when PAGESPEED_API_KEY is configured.
+- Evidence/confidence assignment, lead scoring, and stable deduplication.
+- Public website-help request evidence (source URL + excerpt).
 
-## Provider contract still required
+The adapter contract is documented in sales-agent/PROVIDER-CONTRACT.md. The provider must be contractually permitted to support commercial prospecting and CRM storage. No provider is currently connected.
 
-Before real discovery can run, select a provider whose current contract permits US business prospecting, data retention, and use in a CRM. Implement its adapter to return:
-`business_name, category, state, city, website_url, public_business_email, public_contact_page, source_name, source_url`.
+## Worker orchestration limitation
 
-Never treat a missing website field in one directory as proof that the business has no website. Verify against independent permitted sources. Use official domains for PageSpeed audits. Never scrape Google Maps or export Maps content into the lead database.
+The dashboard calls worker/step in bounded batches and polls the job. Keep the dashboard open while a run is active. This is not yet a durable background queue and will pause if the browser closes. Configure a trusted scheduler/queue to invoke bounded worker batches before claiming unattended operation. Do not keep a single Edge Function invocation open for an hour.
 
-## Required server secrets
+## Required server-side secrets
 
-- `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY` (server only)
-- `LEAD_PROVIDER_API_KEY` (after provider selection)
-- `PAGESPEED_API_KEY` (optional but recommended)
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY (server only)
+- LEAD_PROVIDER_API_URL
+- LEAD_PROVIDER_API_KEY
+- PAGESPEED_API_KEY (optional)
 
-Do not add any of these to frontend JavaScript or commit them to Git.
+Never put service-role or provider credentials in the dashboard. The browser may use only the public Supabase publishable/anon key.
+
+## Deployment state
+
+No migration has been applied and no Edge Function has been deployed in the Supabase project. The code is committed only to the sales-agent-foundation GitHub branch. Review the target Supabase project and migrations before deployment.
 
 ## Outreach
 
-This API deliberately does not send messages. Add draft generation after verified lead evidence exists. Sending needs a separate provider, approval workflow, suppression checks, accurate sender identity, and applicable legal compliance. No unsolicited automated Instagram/Facebook DMs.
+The API deliberately does not send messages. Draft generation and sending remain separate work. Sending requires a human approval workflow, suppression checks, accurate sender identity, and compliance review. No unsolicited automated Instagram/Facebook DMs.
