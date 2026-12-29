@@ -110,7 +110,7 @@ export async function auditCandidate(c: Candidate) {
   let pageSpeed: {performance:number;seo:number}|null = null;
   if (site) {
     evidence.website_check = site;
-    if (!site.reachable) { opportunity = "broken_website"; confidence = site.status === "unreachable" ? "medium" : "high"; }
+    if (!site.reachable && opportunity !== "public_need") { opportunity = "broken_website"; confidence = site.status === "unreachable" ? "medium" : "high"; }
     else {
       opportunity = "weak_website";
       pageSpeed = await getPageSpeed(site.final_url ?? site.url ?? c.website_url!);
