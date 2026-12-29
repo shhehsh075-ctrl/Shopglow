@@ -108,14 +108,24 @@ export async function auditCandidate(c: Candidate) {
   let confidence = c.website_url ? "medium" : "low";
   let evidence: Record<string, unknown> = { provider_evidence: c.evidence ?? {} };
   let pageSpeed: {performance:number;seo:number}|null = null;
+  const needUrl = normalizeUrl(clean(c.public_need_evidence?.url, 1000));
+  const needExcerpt = clean(c.public_need_evidence?.excerpt, 600);
+  if (needUrl && needExcerpt.length >= 30) {
+    opportunity = "public_need"; confidence = "high";
+    evidence.public_need = { url: needUrl, excerpt: needExcerpt, published_at: clean(c.public_need_evidence?.published_at, 80) || null };
+  }
   if (site) {
     evidence.website_check = site;
-    if (!site.reachable && opportunity !== "public_need") { opportunity = "broken_website"; confidence = site.status === "unreachable" ? "medium" : "high"; }
-    else {
-      opportunity = "weak_website";
+    if (!site.reachable && opportunity !== "public_need") {
+      opportunity = "broken_website";
+      confidence = site.status === "unreachable" ? "medium" : "high";
+    } else if (site.reachable && opportunity !== "public_need") {
       pageSpeed = await getPageSpeed(site.final_url ?? site.url ?? c.website_url!);
-      if (pageSpeed) { evidence.pagespeed = pageSpeed; confidence = "high"; }
-      else { opportunity = "weak_website"; confidence = "low"; }
+      if (pageSpeed && pageSpeed.performance < 50) {
+        opportunity = "weak_website"; evidence.pagespeed = pageSpeed; confidence = "high";
+      } else {
+        opportunity = null;
+      }
     }
   }
   const score = opportunity ? scoreLead({ opportunity, confidence, websiteStatus: site?.status, pageSpeed }) : 0;
