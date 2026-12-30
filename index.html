@@ -72,12 +72,17 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;right:10
 .search:focus{border-bottom-width:2px}.search::placeholder{color:#777}
 .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:62px 24px}
 .project{min-width:0}.project:nth-child(even){margin-top:95px}
-.project-shot{width:100%;height:clamp(280px,38vw,520px);display:block;position:relative;overflow:hidden;border:1px solid var(--ink);background:#deded8;padding:0;cursor:pointer;text-align:left}
-.project-shot img{width:100%;height:100%;display:block;object-fit:cover;object-position:top center;filter:grayscale(1);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
-.project-shot:hover img{transform:scale(1.035);filter:grayscale(.55)}
-.project-shot:after{content:"";position:absolute;inset:0;border:10px solid #f4f4f000;transition:border .3s;pointer-events:none}.project-shot:hover:after{border-color:#f4f4f044}
-.shot-label,.shot-number{position:absolute;z-index:2;bottom:14px;background:var(--paper);color:var(--ink);padding:8px 10px;font:9px var(--mono);text-transform:uppercase}
-.shot-label{left:14px}.shot-number{right:14px}
+.project-shot{width:100%;height:clamp(230px,29vw,390px);display:flex;position:relative;overflow:hidden;align-items:center;justify-content:center;border:1px solid #454545;background:#101010;padding:28px;cursor:pointer;text-align:left;transition:background .35s,border-color .35s}
+.project-shot:hover{background:#171717;border-color:#fff}
+.project-widget{width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
+.widget-top,.widget-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;font:9px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#888}
+.widget-symbol{position:absolute;right:4%;top:50%;transform:translateY(-50%);font:800 clamp(90px,14vw,190px)/.8 var(--display);letter-spacing:-.09em;color:#1e1e1e;transition:transform .5s,color .5s;pointer-events:none}
+.project-shot:hover .widget-symbol{transform:translateY(-50%) rotate(-8deg) scale(1.06);color:#292929}
+.widget-name{position:relative;z-index:2;max-width:80%;font:800 clamp(28px,4vw,54px)/.98 var(--display);letter-spacing:-.055em;color:#fff;overflow-wrap:anywhere}
+.widget-rule{width:42px;height:2px;background:#fff;margin:18px 0 12px}
+.widget-open{position:relative;z-index:2;color:#fff;font:9px var(--mono);text-transform:uppercase;letter-spacing:.05em}
+.project-shot:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff12;pointer-events:none}
+.shot-label,.shot-number{display:none}
 .project-info{display:flex;justify-content:space-between;align-items:start;gap:15px;padding-top:15px;border-top:1px solid var(--ink);margin-top:10px}
 .project-info h3{font:700 clamp(21px,2.5vw,32px)/1 var(--display);letter-spacing:-.06em;margin:0}
 .project-info p{font:10px/1.6 var(--mono);color:#666;max-width:240px;margin:8px 0 0}
@@ -118,7 +123,7 @@ footer{background:var(--paper);padding:24px 0}
 .section{padding:85px 0}.intro-grid,.about-grid{grid-template-columns:1fr;gap:35px}.intro-side{max-width:320px}.intro h2{font-size:clamp(42px,10vw,66px)}.intro-copy{font-size:13px;margin-top:24px}
 .services-head,.work-head{display:block}.services-head h2,.work-head h2{font-size:clamp(60px,15vw,100px)}.services-head p,.work-note{margin-top:25px}.service-grid{grid-template-columns:1fr}.service,.service+.service{padding:22px 0;min-height:0;border-right:0;border-bottom:1px solid var(--line)}.service-icon{margin:25px 0 18px}.service:last-child{border-bottom:0}
 .statement{padding:80px 0}.statement h2{font-size:clamp(39px,9vw,62px)}.statement-meta{flex-wrap:wrap;margin-top:38px}
-.work{padding:85px 0}.project-grid{grid-template-columns:1fr;gap:42px}.project:nth-child(even){margin-top:0}.project-shot{height:112vw;max-height:560px}.project-info h3{font-size:26px}.project-info p{max-width:200px}
+.work{padding:85px 0}.project-grid{grid-template-columns:1fr;gap:42px}.project:nth-child(even){margin-top:0}.project-shot{height:82vw;max-height:430px}.project-info h3{font-size:26px}.project-info p{max-width:200px}
 .about{padding:85px 0}.about h2{font-size:clamp(48px,11vw,70px)}.about-copy{font-size:13px}
 .contact{padding:85px 0 70px}.contact h2{font-size:clamp(65px,16vw,110px);margin:45px 0}.contact-bottom{align-items:start;flex-direction:column}.foot{justify-content:center;text-align:center}.footlinks{justify-content:center}
 #project-preview{padding:12px}.preview-title{font-size:19px}.preview-back{padding:11px 12px;font-size:8px}.preview-frame iframe{min-height:1000px}
@@ -145,8 +150,8 @@ nav a:after{background:#fff!important}
 .search{color:#fff!important;border-color:#aaa!important}
 .search::placeholder{color:#888!important}
 .project-shot{background:#161616!important;border-color:#555!important}
-.project-shot img{filter:grayscale(1)!important}
-.shot-label,.shot-number{background:#fff!important;color:#000!important}
+.project-shot:disabled{cursor:default;opacity:.72}
+.project-shot:disabled:hover{background:#101010;border-color:#454545}
 .project-link{color:#fff!important;border-color:#fff!important}
 .project-link:hover{background:#fff!important;color:#000!important}
 .about{border-color:#383838!important}
@@ -180,8 +185,8 @@ header{background:#080808ed!important;color:#fff!important;border-bottom:1px sol
 .project{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .project:hover{transform:translateY(-5px)}
 .project-shot{background:#171717!important;border-color:#454545!important}
-.project-shot img{filter:grayscale(1) contrast(1.04)!important;transition:transform .8s cubic-bezier(.2,.75,.2,1),filter .5s!important}
-.project-shot:hover img{transform:scale(1.045)!important;filter:grayscale(.75) contrast(1.08)!important}
+.project-shot:disabled .widget-open{color:#777}
+.project-shot:disabled:hover .widget-symbol{transform:translateY(-50%)}
 .project-shot:after{border-color:transparent!important;transition:border-color .35s!important}
 .project-shot:hover:after{border-color:#ffffff20!important}
 .project-info{border-color:#444!important}
@@ -215,7 +220,7 @@ header{background:#080808ed!important;color:#fff!important;border-bottom:1px sol
 <section class="section intro wrap reveal" id="studio"><div class="section-label"><b>01</b> The studio</div><div class="intro-grid"><div class="intro-side">GOOD DIGITAL WORK ISN'T JUST ABOUT HOW IT LOOKS. IT'S ABOUT WHAT IT MAKES POSSIBLE.</div><div><h2>We turn brand ambition into <em>digital presence.</em></h2><p class="intro-copy">ShopGlow is an independent creative studio bringing design and technology together. We create distinctive online stores, custom features and digital products that help brands connect with people and move their business forward.</p></div></div></section>
 <section class="section services reveal" id="services"><div class="wrap"><div class="section-label"><b>02</b> What we do</div><div class="services-head"><h2>Built for<br>what's next.</h2><p>From a first online storefront to a custom digital product, we shape the right tools around the brand.</p></div><div class="service-grid"><article class="service"><span class="service-num">01 / COMMERCE</span><div class="service-icon">↗</div><h3>Online stores</h3><p>Thoughtful e-commerce experiences designed around your products, customers and brand identity.</p></article><article class="service"><span class="service-num">02 / FEATURES</span><div class="service-icon">⌘</div><h3>Custom features</h3><p>Purpose-built functionality that makes your website more useful, distinctive and effective.</p></article><article class="service"><span class="service-num">03 / DIGITAL</span><div class="service-icon">＋</div><h3>Apps & systems</h3><p>Custom applications and digital systems that solve real business needs and support what's next.</p></article></div></div></section>
 <section class="statement reveal"><div class="wrap"><div class="section-label"><b>03</b> Our point of view</div><h2>Make it clear. Make it useful. Make it <span>impossible to mistake for anyone else.</span></h2><div class="statement-meta"><span>Design with intention</span><span>Technology with purpose</span><span>Details matter / Always</span></div></div></section>
-<section class="work" id="work"><div class="wrap"><div class="section-label"><b>04</b> Selected work</div><div class="work-head"><h2>Proof<br><span>of work.</span></h2><p class="work-note">A collection of online stores and digital projects. Each one brings a different idea, audience and challenge to life.</p></div><div class="work-tools"><span id="project-count">13 selected projects</span><input class="search" id="search" type="search" placeholder="Search projects ↗" aria-label="Search projects"></div><div class="project-grid" id="project-grid"></div></div></section>
+<section class="work" id="work"><div class="wrap"><div class="section-label"><b>04</b> Selected work</div><div class="work-head"><h2>Selected<br><span>work.</span></h2><p class="work-note">23 projects. One portfolio.</p></div><div class="work-tools"><span id="project-count">13 selected projects</span><input class="search" id="search" type="search" placeholder="Search projects ↗" aria-label="Search projects"></div><div class="project-grid" id="project-grid"></div></div></section>
 <section class="about section" id="about"><div class="wrap"><div class="section-label"><b>05</b> About ShopGlow</div><div class="about-grid"><h2>Small details.<br>Big picture.</h2><div class="about-copy"><p>We believe the best digital experiences balance a strong point of view with a clear purpose. Every decision, from the first layout to the final interaction, should make the experience better for the people using it.</p><p>ShopGlow brings creative direction and development together to help brands build a more confident digital presence.</p><div class="about-stats"><div class="stat"><b>01—01</b><span>One clear direction</span></div><div class="stat"><b>End to end</b><span>Design through delivery</span></div></div></div></div></div></section>
 <section class="contact" id="contact"><div class="wrap"><div class="contact-top"><div class="eyebrow">06 / Have a project in mind?</div><div class="eyebrow">Let's make something meaningful.</div></div><h2>Start<br><span>something.</span></h2><div class="contact-bottom"><p>Tell us what you're building, where you want to go and what you need to make it happen.</p><a class="contact-button" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Talk to ShopGlow ↗</a></div></div></section>
 </main>
@@ -249,7 +254,7 @@ const projects=[
 ];
 const grid=document.getElementById('project-grid'),search=document.getElementById('search'),count=document.getElementById('project-count');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){const q=search.value.toLowerCase().trim();const list=projects.filter(p=>(p.name+' '+p.owner+' '+p.desc).toLowerCase().includes(q));count.textContent=String(list.length).padStart(2,'0')+' selected projects';grid.innerHTML=list.length?list.map((p,i)=>'<article class="project reveal"><button class="project-shot" type="button" onclick="openProject('+projects.indexOf(p)+')" aria-label="Open preview of '+esc(p.name)+'"><img loading="lazy" src="https://s.wordpress.com/mshots/v1/'+encodeURIComponent(p.url)+'?w=1500" alt="'+esc(p.name)+' website preview"><span class="shot-label">'+esc(p.name)+'</span><span class="shot-number">'+String(i+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')+'</span></button><div class="project-info"><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p></div><button class="project-link" type="button" onclick="openProject('+projects.indexOf(p)+')">Explore project ↗</button></div></article>').join(''):'<p class="empty">No projects found. Try another search.</p>';observe()}
+function render(){const q=search.value.toLowerCase().trim();const list=projects.filter(p=>(p.name+' '+p.owner+' '+p.desc).toLowerCase().includes(q));count.textContent=String(list.length).padStart(2,'0')+' projects';grid.innerHTML=list.length?list.map((p,i)=>{const n=projects.indexOf(p);const symbol=esc(p.name.trim().charAt(0).toUpperCase());const action=p.url?'onclick="openProject('+n+')"' : '';return '<article class="project reveal"><button class="project-shot" type="button" '+action+' aria-label="'+esc(p.name)+ (p.url?' open project':' preview unavailable')+'" '+(!p.url?'disabled aria-disabled="true"':'')+'><span class="project-widget"><span class="widget-top"><span>SHOPGLOW / SELECTED</span><span>'+String(n+1).padStart(2,'0')+'</span></span><span class="widget-name">'+esc(p.name)+'</span><span><span class="widget-rule"></span><span class="widget-bottom"><span>'+esc(p.owner)+'</span><span class="widget-open">'+(p.url?'View project ↗':'Preview unavailable')+'</span></span></span></span><span class="widget-symbol">'+symbol+'</span></button><div class="project-info"><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.owner)+'</p></div>'+(p.url?'<button class="project-link" type="button" onclick="openProject('+n+')">View ↗</button>':'<span class="project-link" aria-label="Preview unavailable">Coming soon</span>')+'</div></article>'}).join(''):'<p class="empty">No projects found.</p>';observe()}
 let previewLoadCount=0,previewGuard;
 function openProject(index){const p=projects[index];if(!p)return;const modal=document.getElementById('project-preview'),frame=document.getElementById('preview-site');document.getElementById('preview-title').textContent=p.name;document.getElementById('preview-owner').textContent=p.owner+' / SHOPGLOW SELECTED WORK';previewLoadCount=0;frame.onload=()=>{previewLoadCount++;if(previewLoadCount>1){closeProject()}};frame.src=p.url;modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('preview-back').focus();clearTimeout(previewGuard);previewGuard=setTimeout(()=>{previewLoadCount=Math.max(previewLoadCount,1)},1800)}
 function closeProject(){const modal=document.getElementById('project-preview');if(modal.hidden)return;modal.hidden=true;const frame=document.getElementById('preview-site');frame.onload=null;frame.src='about:blank';document.body.style.overflow='';clearTimeout(previewGuard);document.getElementById('work').scrollIntoView({behavior:'smooth'})}
