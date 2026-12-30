@@ -8,9 +8,9 @@
 <title>ShopGlow® — Digital, With Character</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#080808;--ink:#f5f5f5;--line:#343434;--soft:#111111;--mono:'Space Mono',monospace;--display:'Manrope',sans-serif}
+:root{--paper:#080808;--ink:#f5f5f5;--line:#343434;--soft:#111111;--mono:'DM Sans',sans-serif;--display:'Outfit',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);overflow-x:hidden}
@@ -163,7 +163,7 @@ nav a:after{background:#fff!important}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* Typography and motion refinement */
-:root{--display:'Manrope',sans-serif;--mono:'Space Mono',monospace}
+:root{--display:'Outfit',sans-serif;--mono:'DM Sans',sans-serif}
 body{font-family:var(--display);letter-spacing:0!important;font-weight:400}
 h1,h2,h3,.brand,.services-head h2,.work-head h2,.contact h2,.intro h2,.statement h2{font-family:var(--display)!important;letter-spacing:-.045em!important;word-spacing:.02em}
 .hero h1{font-weight:800!important;line-height:.94!important;letter-spacing:-.055em!important;text-transform:none!important}
@@ -389,7 +389,7 @@ header{height:72px}
 <section class="contact" id="contact"><div class="wrap"><div class="contact-top"><div class="eyebrow">06 / Have a project in mind?</div><div class="eyebrow">Let's make something meaningful.</div></div><h2>Start<br><span>something.</span></h2><div class="contact-bottom"><p>Tell us what you're building, where you want to go and what you need to make it happen.</p><a class="contact-button" href="https://wa.me/201002656943?text=Hi%20ShopGlow%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Talk to ShopGlow ↗</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><small>© 2026 SHOPGLOW® / DIGITAL WITH CHARACTER</small><div class="footlinks"><a href="#top">Back to top ↑</a><a href="#work">Work</a><a href="#contact">Contact</a></div><small>INDEPENDENT BY DESIGN.</small></div></footer>
-<div id="project-preview" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title"><div class="preview-top"><div><h2 class="preview-title" id="preview-title">Project preview</h2><div class="preview-owner" id="preview-owner"></div></div><button class="preview-back" id="preview-back" type="button" onclick="closeProject()">← Back to portfolio</button></div><div class="preview-frame"><iframe id="preview-site" title="Project website preview" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
+
 <script>
 const projects=[
 {name:"Abayati Talqi",owner:"Amira El Shoura",url:"https://abayati-talqi.com/",desc:"An online storefront for abaya and fashion collections."},
@@ -418,13 +418,10 @@ const projects=[
 ];
 const grid=document.getElementById('project-grid'),search=document.getElementById('search'),count=document.getElementById('project-count');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){const q=search.value.toLowerCase().trim();const list=projects.filter(p=>(p.name+' '+p.owner+' '+p.desc).toLowerCase().includes(q));count.textContent=String(list.length).padStart(2,'0')+' projects';grid.innerHTML=list.length?list.map((p,i)=>{const n=projects.indexOf(p);const symbol=esc(p.name.trim().charAt(0).toUpperCase());const action=p.url?'onclick="openProject('+n+')"' : '';return '<article class="project reveal"><button class="project-shot" type="button" '+action+' aria-label="'+esc(p.name)+ (p.url?' open project':' preview unavailable')+'" '+(!p.url?'disabled aria-disabled="true"':'')+'><span class="project-widget"><span class="widget-top"><span>SHOPGLOW / SELECTED</span><span>'+String(n+1).padStart(2,'0')+'</span></span><span class="widget-name">'+esc(p.name)+'</span><span><span class="widget-rule"></span><span class="widget-bottom"><span>'+esc(p.owner)+'</span><span class="widget-open">'+(p.url?'View project ↗':'Preview unavailable')+'</span></span></span></span><span class="widget-symbol">'+symbol+'</span></button><div class="project-info"><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.owner)+'</p></div>'+(p.url?'<button class="project-link" type="button" onclick="openProject('+n+')">View ↗</button>':'<span class="project-link" aria-label="Preview unavailable">Coming soon</span>')+'</div></article>'}).join(''):'<p class="empty">No projects found.</p>';observe()}
+function render(){const q=search.value.toLowerCase().trim();const list=projects.filter(p=>(p.name+' '+p.owner+' '+p.desc).toLowerCase().includes(q));count.textContent=String(list.length).padStart(2,'0')+' projects';grid.innerHTML=list.length?list.map((p,i)=>{const n=projects.indexOf(p);const symbol=esc(p.name.trim().charAt(0).toUpperCase());const action=p.url?'href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer"' : '';return '<article class="project reveal">'+(p.url?'<a class="project-shot" '+action+' aria-label="'+esc(p.name)+' open in a new tab">':'<button class="project-shot" type="button" disabled aria-disabled="true" aria-label="'+esc(p.name)+' preview unavailable">')+'<span class="project-widget"><span class="widget-top"><span>SHOPGLOW / SELECTED</span><span>'+String(n+1).padStart(2,'0')+'</span></span><span class="widget-name">'+esc(p.name)+'</span><span><span class="widget-rule"></span><span class="widget-bottom"><span>'+esc(p.owner)+'</span><span class="widget-open">'+(p.url?'View project ↗':'Preview unavailable')+'</span></span></span></span><span class="widget-symbol">'+symbol+'</span>'+(p.url?'</a>':'</button>')+'<div class="project-info"><div><h3>'+esc(p.name)+'</h3><p>'+esc(p.owner)+'</p></div>'+(p.url?'<a class="project-link" href="'+esc(p.url)+'" target="_blank" rel="noopener noreferrer">View ↗</a>':'<span class="project-link" aria-label="Preview unavailable">Coming soon</span>')+'</div></article>'}).join(''):'<p class="empty">No projects found.</p>';observe()}
 let previewLoadCount=0,previewGuard;
-function openProject(index){const p=projects[index];if(!p)return;const modal=document.getElementById('project-preview'),frame=document.getElementById('preview-site');document.getElementById('preview-title').textContent=p.name;document.getElementById('preview-owner').textContent=p.owner+' / SHOPGLOW SELECTED WORK';previewLoadCount=0;frame.onload=()=>{previewLoadCount++;if(previewLoadCount>1){closeProject()}};frame.src=p.url;modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('preview-back').focus();clearTimeout(previewGuard);previewGuard=setTimeout(()=>{previewLoadCount=Math.max(previewLoadCount,1)},1800)}
-function closeProject(){const modal=document.getElementById('project-preview');if(modal.hidden)return;modal.hidden=true;const frame=document.getElementById('preview-site');frame.onload=null;frame.src='about:blank';document.body.style.overflow='';clearTimeout(previewGuard);document.getElementById('work').scrollIntoView({behavior:'smooth'})}
 let io;function observe(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'));return}if(io)io.disconnect();io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.07});document.querySelectorAll('.reveal:not(.in)').forEach(e=>io.observe(e))}
 search.addEventListener('input',render);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('project-preview').hidden)closeProject()});
 render();observe();
 </script>
 </body>
