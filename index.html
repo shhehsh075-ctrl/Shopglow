@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f4f4f0;--ink:#101010;--line:#c9c9c3;--soft:#e7e7e1;--mono:'IBM Plex Mono',monospace;--display:'Syne',sans-serif}
+:root{--paper:#080808;--ink:#f5f5f5;--line:#343434;--soft:#111111;--mono:'IBM Plex Mono',monospace;--display:'Syne',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);overflow-x:hidden}
@@ -124,6 +124,38 @@ footer{background:var(--paper);padding:24px 0}
 #project-preview{padding:12px}.preview-title{font-size:19px}.preview-back{padding:11px 12px;font-size:8px}.preview-frame iframe{min-height:1000px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.marquee-track{animation:none}}
+
+/* Final monochrome direction: black canvas, white typography */
+body,header,footer,.marquee,.section,.work,.about{background:#080808!important;color:#f5f5f5!important}
+.topline,.hero,.statement,.contact{background:#000!important;color:#fff!important}
+header{border-bottom:1px solid #383838!important}
+.brand-mark,.section-label b{background:#fff!important;color:#000!important}
+nav a:after{background:#fff!important}
+.nav-cta,.contact-button{border-color:#fff!important;color:#fff!important}
+.nav-cta:hover,.contact-button:hover{background:#fff!important;color:#000!important}
+.hero h1 span,.work-head h2 span,.contact h2 span{ -webkit-text-stroke-color:#fff!important}
+.hero:before{border-color:#ffffff30!important}
+.hero:after,.hero-bottom,.statement-meta,.work-tools,.project-info,.service-grid{border-color:#383838!important}
+.hero-bottom p,.hero-count,.hero-scroll,.services-head p,.service p,.work-note,.project-info p,.about-copy,.about-copy p,.intro-copy,.intro-side,.stat span,.foot small{color:#bdbdbd!important}
+.marquee{border-color:#383838!important}
+.section-label b{background:#fff!important;color:#000!important}
+.service{border-color:#383838!important}
+.service-icon{border-color:#fff!important}
+.statement h2 span{color:#777!important}
+.search{color:#fff!important;border-color:#aaa!important}
+.search::placeholder{color:#888!important}
+.project-shot{background:#161616!important;border-color:#555!important}
+.project-shot img{filter:grayscale(1)!important}
+.shot-label,.shot-number{background:#fff!important;color:#000!important}
+.project-link{color:#fff!important;border-color:#fff!important}
+.project-link:hover{background:#fff!important;color:#000!important}
+.about{border-color:#383838!important}
+.stat{border-color:#555!important}
+.preview-top{border-color:#555!important}
+.preview-back{background:#fff!important;color:#000!important;border-color:#fff!important}
+.preview-frame{background:#111!important;border-color:#555!important}
+#project-preview{background:#080808!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 </style>
 </head>
 <body>
@@ -143,19 +175,29 @@ footer{background:var(--paper);padding:24px 0}
 <div id="project-preview" hidden role="dialog" aria-modal="true" aria-labelledby="preview-title"><div class="preview-top"><div><h2 class="preview-title" id="preview-title">Project preview</h2><div class="preview-owner" id="preview-owner"></div></div><button class="preview-back" id="preview-back" type="button" onclick="closeProject()">← Back to portfolio</button></div><div class="preview-frame"><iframe id="preview-site" title="Project website preview" sandbox="allow-scripts allow-same-origin"></iframe></div></div>
 <script>
 const projects=[
-{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories storefront with a refined, modern shopping experience."},
-{name:"Buscar Brand",owner:"Mohamed Ataa",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store built around a distinct brand identity."},
-{name:"Miss J Shop",owner:"Mohamed Ataa",url:"https://miss-j.shop/",desc:"An online accessories store with a clean product-focused layout."},
 {name:"Abayati Talqi",owner:"Amira El Shoura",url:"https://abayati-talqi.com/",desc:"An online storefront for abaya and fashion collections."},
 {name:"2T-Boutique",owner:"Mohamed Ataa",url:"https://2t-boutique.com/",desc:"A boutique e-commerce experience for fashion products."},
 {name:"Miss Pretty Cosmetics",owner:"Mohamed Ataa",url:"https://missprettycosmetics.com/",desc:"An online cosmetics storefront focused on beauty products."},
 {name:"By Nadines",owner:"Mohamed Ataa",url:"https://bynadines.com/",desc:"A fashion and cosmetics e-commerce storefront."},
 {name:"Trendy You 55",owner:"Mohamed Ataa",url:"https://trendyyou55.com/",desc:"A makeup and beauty-focused online store."},
+{name:"Lashes20",owner:"Osama Fares",url:"",desc:"A beauty project focused on lash products; preview link unavailable."},
 {name:"Osama Fares Portfolio",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"A portfolio showcasing web projects and digital work."},
 {name:"Osama's Culinary Canvas",owner:"Osama Fares",url:"https://osama-s-culinary-canvas.vercel.app/",desc:"A food-focused digital project exploring culinary presentation."},
-{name:"Alrashudi",owner:"Osama Fares",url:"https://alrashudi.sa/",desc:"A real estate website."},
-{name:"Real Sage",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"A digital portfolio and web project showcase."},
-{name:"Awlait",owner:"Mohamed Ataa",url:"https://awlait.com/",desc:"A home and lifestyle store."}
+{name:"Zone Hoodie Showcase",owner:"Osama Fares",url:"",desc:"A fashion and hoodie showcase. Preview link is currently unavailable."},
+{name:"Nathalie",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Alrashudi",owner:"Osama Fares",url:"https://alrashudi.sa/",desc:"A real estate website, not a retail store."},
+{name:"Nebri Fit",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Buscar Brand",owner:"Mohamed Ataa",url:"https://buscarbrand.com/",desc:"A fashion and lifestyle store."},
+{name:"Awlait",owner:"Mohamed Ataa",url:"https://awlait.com/",desc:"A home and lifestyle store."},
+{name:"Saritaa Store",owner:"Mohamed Ataa",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Miss J Shop",owner:"Mohamed Ataa",url:"https://miss-j.shop/",desc:"An accessories store."},
+{name:"Azurine Eg",owner:"Mohamed Ataa",url:"https://azurine-eg.com/",desc:"An accessories store."},
+{name:"EpicAdv",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Regents College of Business",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"ACCMA",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Viamor Tourism",owner:"Abdullah Hussein",url:"",desc:"Project preview link is currently unavailable."},
+{name:"Home Appliances Store",owner:"Abdullah Hussein",url:"",desc:"Concept project. Preview link is currently unavailable."},
+{name:"Real Sage",owner:"Osama Fares",url:"https://real-sage-kappa.vercel.app/",desc:"Project preview link is currently unavailable."}
 ];
 const grid=document.getElementById('project-grid'),search=document.getElementById('search'),count=document.getElementById('project-count');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
