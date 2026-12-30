@@ -8,9 +8,9 @@
 <title>ShopGlow® — Digital, With Character</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#080808;--ink:#f5f5f5;--line:#343434;--soft:#111111;--mono:'IBM Plex Mono',monospace;--display:'Syne',sans-serif}
+:root{--paper:#080808;--ink:#f5f5f5;--line:#343434;--soft:#111111;--mono:'Space Mono',monospace;--display:'Manrope',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);overflow-x:hidden}
@@ -156,6 +156,54 @@ nav a:after{background:#fff!important}
 .preview-frame{background:#111!important;border-color:#555!important}
 #project-preview{background:#080808!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* Typography and motion refinement */
+:root{--display:'Manrope',sans-serif;--mono:'Space Mono',monospace}
+body{font-family:var(--display);letter-spacing:0!important;font-weight:400}
+h1,h2,h3,.brand,.services-head h2,.work-head h2,.contact h2,.intro h2,.statement h2{font-family:var(--display)!important;letter-spacing:-.045em!important;word-spacing:.02em}
+.hero h1{font-weight:800!important;line-height:.94!important;letter-spacing:-.055em!important;text-transform:none!important}
+.hero h1 span{margin-left:clamp(0px,7vw,110px)!important}
+.intro h2,.statement h2{line-height:1.12!important;letter-spacing:-.04em!important}
+.services-head h2,.work-head h2{line-height:.96!important;letter-spacing:-.055em!important}
+.contact h2{line-height:.94!important;letter-spacing:-.055em!important}
+.service h3,.project-info h3{letter-spacing:-.025em!important;line-height:1.18!important}
+nav,.eyebrow,.section-label,.topline,.hero-count,.hero-scroll,.service-num,.statement-meta,.work-tools span,.search,.project-info p,.project-link,.shot-label,.shot-number,.foot small,.footlinks,.preview-owner,.preview-back{font-family:var(--mono)!important;letter-spacing:.025em!important}
+p{letter-spacing:0!important;line-height:1.75}
+header{background:#080808ed!important;color:#fff!important;border-bottom:1px solid #333!important}
+.nav-cta{color:#fff!important;border-color:#777!important}
+.nav-cta:hover{background:#fff!important;color:#000!important}
+.marquee{background:#111!important;color:#fff!important;border-color:#333!important}
+.section-label b{background:#fff!important;color:#000!important}
+.intro-side,.intro-copy,.services-head p,.service p,.work-note,.project-info p,.about-copy,.stat span{color:#bcbcbc!important}
+.service-icon{transition:transform .35s ease,background .35s ease,color .35s ease}
+.service:hover .service-icon{transform:rotate(-12deg) scale(1.08);background:#fff;color:#000}
+.project{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.project:hover{transform:translateY(-5px)}
+.project-shot{background:#171717!important;border-color:#454545!important}
+.project-shot img{filter:grayscale(1) contrast(1.04)!important;transition:transform .8s cubic-bezier(.2,.75,.2,1),filter .5s!important}
+.project-shot:hover img{transform:scale(1.045)!important;filter:grayscale(.75) contrast(1.08)!important}
+.project-shot:after{border-color:transparent!important;transition:border-color .35s!important}
+.project-shot:hover:after{border-color:#ffffff20!important}
+.project-info{border-color:#444!important}
+.project-link{transition:background .25s,color .25s,padding .25s!important}
+.search{color:#fff!important;border-bottom-color:#777!important}
+.search:focus{border-bottom-color:#fff!important}
+.service-grid,.service{border-color:#333!important}
+.about{background:#101010!important;border-color:#333!important}
+.stat{border-color:#555!important}
+.reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1)!important}
+.reveal.in{opacity:1;transform:translate3d(0,0,0)}
+.marquee-track{animation-duration:42s!important}
+@media(max-width:760px){
+.hero h1{font-size:clamp(60px,14vw,108px)!important;line-height:1!important;letter-spacing:-.045em!important}
+.hero h1 span{margin-left:0!important}
+.services-head h2,.work-head h2{line-height:1!important}
+.intro h2,.statement h2{line-height:1.12!important}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+.reveal{opacity:1!important;transform:none!important}
+}
 </style>
 </head>
 <body>
